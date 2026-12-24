@@ -28,5 +28,5 @@ jobs:
         run: python -m pytest
       - name: Texts and page can be rebuilt from the committed results without any change
         run: |
-          python scripts/run_all.py --only excel page texts
+          python scripts/run_all.py --only page texts
           git diff --exit-code -- index.html README.md docs/src

@@ -267,7 +267,7 @@ function show(t) {
     const k = at(r.path, t), p = r.path[k], q = r.path[Math.min(k + 1, r.path.length - 1)];
     const s = r.state[at(r.state, t)][1], w = q[0] > p[0] && t > p[0] ? Math.min(1, (t - p[0]) / (q[0] - p[0])) : 0;
     let x = p[1], y = p[2];
-    if (s === 1 || s === 2) { const dx = q[1] - p[1], dy = q[2] - p[2], d = Math.abs(dx) + Math.abs(dy), first = p[2] !== 0 && Math.abs(dy) > 0.01 ? Math.abs(dy) : 0;
+    if (s === 1 || s === 2) { const dx = q[1] - p[1], dy = q[2] - p[2], d = Math.abs(dx) + Math.abs(dy), first = p[2] !== D.lane_y;
       const go = w * d; if (dx === 0 || dy === 0) { x += dx * w; y += dy * w; }
       else if (first) { y += dy * Math.min(1, go / Math.abs(dy)); x += dx * Math.max(0, (go - Math.abs(dy)) / Math.abs(dx)); }
       else { x += dx * Math.min(1, go / Math.abs(dx)); y += dy * Math.max(0, (go - Math.abs(dx)) / Math.abs(dy)); } }

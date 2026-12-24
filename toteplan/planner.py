@@ -15,6 +15,7 @@ LOOK = 60           # as in the simulation: a robot chooses its trip from this m
 AISLE_PER_ROBOT = 1.3
 RATE_GUESS = 50     # totes per robot and hour, only used to pick the number of aisles
 
+USUAL_PACE = 0.7    # on a normal day trips are not full, so a working robot moves about 70% of its best rate (simulated: see test_results.py)
 ROBOT_UTIL = 0.85   # plan robots 85% full: orders come unevenly, so a fully booked fleet is late. Checked in steps.step_scale
 
 
@@ -105,7 +106,7 @@ def evaluate(x: dict) -> dict:
     r["robot_labour"] = r["people_h"] * x["days_year"] * r["hour_cost"] * night
     r["manual_labour"] = r["manual_h"] * x["days_year"] * r["hour_cost"]
     r["maintenance"] = x["maint"] * r["equip"] + x["soft_fee"] * x["price_software"]
-    r["work_h_day"] = (x["lines_day"] / x["hits"] + r["refills_day"]) / r["rate"]
+    r["work_h_day"] = (x["lines_day"] / x["hits"] + r["refills_day"]) / (r["rate"] * USUAL_PACE)
     r["power"] = r["work_h_day"] * x["days_year"] * x["kw"] * x["kwh_price"]
     r["robot_rent"], r["manual_rent"] = r["area"] * x["rent"], r["manual_area"] * x["rent"]
     r["robot_year"] = r["robot_labour"] + r["maintenance"] + r["power"] + r["robot_rent"]

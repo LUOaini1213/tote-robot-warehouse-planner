@@ -1,11 +1,11 @@
 {
  "cases": 301,
- "largest_difference": 1.13344e-11,
- "formulas": 295,
+ "largest_difference": 1.22584e-13,
+ "formulas": 300,
  "spreadsheet_program": {
   "program": "Microsoft Excel 16.0",
   "cases": 20,
-  "largest_difference": 1.51293e-14,
-  "sha256": "0d448c1325185c8fec5e07f03b10aaaa2fdddb1a8018c6a8c29e57ba027bf9cf"
+  "largest_difference": 1.71689e-14,
+  "sha256": "623c6d85f8e0006f16ca707cb8a3c9cd918e62936e86beb7abde294b81640236"
  }
 }

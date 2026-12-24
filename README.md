@@ -8,6 +8,8 @@
 
 ![网页截图](docs/img/page_desktop.png)
 
+手机上也能看，见[手机截图](docs/img/page_mobile.png)。
+
 | 想看什么 | 在哪里 |
 |---|---|
 | 给客户的方案书，两页 | [中文](docs/proposal_zh.pdf)，[英文](docs/proposal_en.pdf) |
@@ -23,8 +25,8 @@
 
 1. **做得到。** 要 7 台机器人、2 个拣货台、2 个充电桩、6,300 个料箱位，占地 743 平方米，比人工仓少 34%。拿第一年每一天的真实订单放一遍，95.3% 的日子能把 16 点前到的订单在 18 点前拣完。
 2. **不划算。** 一次投入约 53.5 万英镑（约 487 万元）。每年省下人工和租金 5.6 万英镑，其中 3.2 万又花在维护、软件和电费上，净省 2.4 万。22 年才回本，而设备按 8 年算。
-3. **原因是机器人有一半时间闲着。** 设备要按忙日买，算下来全年只有 49% 的时间在干活。而这家客户一张订单有很多行，人推着车一小时也能拣 123 行，走的冤枉路不多。
-4. **单量变大也没用。** 单量涨到 3 倍，机器人要从 7 台加到 27 台，还是要 23 年。真正管用的是：人工一小时只能拣 60 行左右（仓大、走路多），再加上开两班，这时约 4.0 年回本。
+3. **原因是机器人有一半时间闲着。** 设备要按忙日买，算下来全年只有 49% 的时间在干活：一台机器人一直有活时一小时能搬约 68 箱，全年摊下来只搬 24 箱。而这家客户一张订单有很多行，人推着车一小时也能拣 123 行，走的冤枉路不多。
+4. **单量变大也没用。** 单量涨到 3 倍，机器人要从 7 台加到 27 台，还是要 24 年。真正管用的是：人工一小时只能拣 60 行左右（仓大、走路多），再加上开两班，这时约 4.1 年回本。
 5. **先做便宜的。** 把热销商品放到离起点近的通道，同样的人一小时多拣 9%，一年省约 0.6 万英镑。
 
 ## 订单长什么样
@@ -77,7 +79,7 @@
 | 每年：维护和软件、电费 | 3.2 | 0 |
 | **每年合计** | **12.7** | **15.1** |
 | 一次投入 | 53.5 | 0（用现有的货架） |
-| 8 年一共花 | 154.9 | 121.0 |
+| 8 年一共花 | 155.3 | 121.0 |
 
 两边用同样的订单、同样的存货、同样的面积算法；打包、收货、整箱区两边一样，都没有算。人工一小时 123 行是仿真算的，折成付薪小时是 105 行，公开的行业参考是 80 到 120 行（S08）；拣货台一直有活时一小时 228 行，一个大小相近的真实项目设计值是 200 到 350 次（S09）。出处编号对应 [来源表](data/sources.csv)。
 
@@ -85,12 +87,12 @@
 
 别的都不变，只改一个数：
 
-- 人工一小时拣不到 78 行，8 年内能回本；拣不到 57 行，5 年内能回本。
+- 人工一小时拣不到 77 行，8 年内能回本；拣不到 57 行，5 年内能回本。
 - 时薪从 12.71 英镑涨到 27 英镑，8 年内能回本。
 - 晚上也开一班，4 台机器人就够，15 年回本，还是不够。
-- 机器人降价帮助有限：一台要从 2.8 万英镑降到约 930 英镑，8 年内才回得了本。
+- 机器人降价帮助有限：一台要从 2.8 万英镑降到约 670 英镑，8 年内才回得了本。
 
-把每个数在范围里从低到高逐个改一遍，影响最大的依次是：机器人单价、单量（一半到两倍）、人工一小时拣几行。没有哪一个单独改了就能翻盘。所有数一起随机变 4,000 次，8 年内能回本的只占 0.6%。
+把每个数在范围里从低到高逐个改一遍，影响最大的依次是：机器人单价、单量（一半到两倍）、人工一小时拣几行。没有哪一个单独改了就能翻盘。所有数一起随机变 4,000 次，8 年内能回本的只占 0.5%。
 
 ## 怎么算的
 
@@ -113,13 +115,13 @@
 | Excel 的公式和 Python 比，301 组输入，另有 20 组用 Excel 软件打开算；网页也比了 301 组 | 结果相同 |
 | 图纸上的货架、机器人、拣货台、充电桩数一遍 | 和方案相同 |
 | 换 4 组随机数再跑推荐方案 | 4 次都是 95.3% 的日子按时做完，没赶上的日子不完全一样 |
-| 故意改坏 32 处代码 | 32 处被测试发现，共 88 个测试 |
+| 故意改坏 32 处代码 | 32 处被测试发现，共 90 个测试 |
 
 ## 没算进去的
 
 - 商品的尺寸和重量数据里没有；一个料箱装 60 件是假设。
 - 订单时间用的是发票时间，不一定是客户下单的时间。
-- 仿真没有算前面通道的拥挤、去充电的路和缺货，所以机器人在这里比实际快一点。实际只会更不划算。
+- 仿真没有算前面通道的拥挤、去充电的路和缺货，所以机器人在这里比实际快一点，实际多半更不划算。
 - 16 点截单、18 点拣完是这里自己定的标准，换成客户真正的发货时间要重算。
 - 只算了取箱高度 4 米的一类机器人。更高的省地更多，价钱和速度要另算。人工仓也没有考虑搭阁楼。
 - 图纸没有核对消防、地面承重和净高。没有算贷款利息、涨价和旧设备残值。
@@ -148,8 +150,8 @@ This project takes two years of real orders from a UK wholesale and online retai
 
 - **It works.** 7 robots and 2 picking stations finish the orders received by 16:00 before 18:00 on 95.3% of the days in year one, replayed with the real arrival times in a discrete-event simulation. On the second year, opened only after the plan was fixed, it is 92.1%. That misses the 95% target set beforehand: the plan has no spare capacity, and 20 of the 24 late days came after August 2011, when volume had grown. The larger plan copes (100%).
 - **It does not pay here.** About £535k of investment (equipment prices are assumptions) against a net saving of £24k a year: 22 years. More volume alone does not change that, because the robots grow with it.
-- **When it would.** Manual picking below about 78 lines per working hour (payback within 8 years), better with a second shift.
-- **Checks.** Queueing formulas (largest gap 4.4%), 301 input sets compared between Python, the Excel formulas and the web page, the drawing counted against the plan, 32 of 32 deliberately broken lines caught by 88 tests.
+- **When it would.** Manual picking below about 77 lines per working hour (payback within 8 years), better with a second shift.
+- **Checks.** Queueing formulas (largest gap 4.4%), 301 input sets compared between Python, the Excel formulas and the web page, the drawing counted against the plan, 32 of 32 deliberately broken lines caught by 90 tests.
 - **Limits.** No product sizes in the data, invoice times stand in for order times, equipment prices are assumed with ranges.
 
 Open [`index.html`](index.html) for the replay and the calculator; the client proposal is in [English](docs/proposal_en.pdf) and [Chinese](docs/proposal_zh.pdf).

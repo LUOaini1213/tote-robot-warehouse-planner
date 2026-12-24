@@ -58,7 +58,7 @@ def main(n: int = 20) -> int:
         copy = t / "book.xlsx"
         copy.write_bytes(outputs.XLSX.read_bytes())
         subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(t / "run.ps1"), str(copy), str(t / "cases.json"), str(t / "out.json")],
-                       check=True, timeout=240)
+                       check=True, timeout=540)
         out = json.loads((t / "out.json").read_text(encoding="utf-8-sig"))
     gaps = [outputs.worst_gap(a, outputs.python_result(x)) for a, x in zip(out["results"], cases)]
     r = read_json(RESULTS / "excel_check.json")

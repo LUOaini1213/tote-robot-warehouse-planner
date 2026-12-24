@@ -16,7 +16,7 @@
    "area": 715.0,
    "positions": 6480,
    "invest": 507800.0,
-   "total": 1493200.0,
+   "total": 1496490.0,
    "lines_per_visit": 1.06186
   },
   {
@@ -31,7 +31,7 @@
    "area": 715.0,
    "positions": 6480,
    "invest": 540000.0,
-   "total": 1543320.0,
+   "total": 1546610.0,
    "lines_per_visit": 1.0565
   },
   {
@@ -46,7 +46,7 @@
    "area": 715.0,
    "positions": 6480,
    "invest": 572200.0,
-   "total": 1593440.0,
+   "total": 1596730.0,
    "lines_per_visit": 1.05209
   },
   {
@@ -61,7 +61,7 @@
    "area": 742.5,
    "positions": 6300,
    "invest": 502625.0,
-   "total": 1499160.0,
+   "total": 1502420.0,
    "lines_per_visit": 1.06048
   },
   {
@@ -76,7 +76,7 @@
    "area": 742.5,
    "positions": 6300,
    "invest": 534825.0,
-   "total": 1549280.0,
+   "total": 1552540.0,
    "lines_per_visit": 1.0539
   },
   {
@@ -91,7 +91,7 @@
    "area": 742.5,
    "positions": 6300,
    "invest": 567025.0,
-   "total": 1599400.0,
+   "total": 1602660.0,
    "lines_per_visit": 1.05184
   },
   {
@@ -106,7 +106,7 @@
    "area": 800.0,
    "positions": 6480,
    "invest": 507800.0,
-   "total": 1527900.0,
+   "total": 1531190.0,
    "lines_per_visit": 1.05804
   },
   {
@@ -121,7 +121,7 @@
    "area": 800.0,
    "positions": 6480,
    "invest": 540000.0,
-   "total": 1578020.0,
+   "total": 1581310.0,
    "lines_per_visit": 1.05279
   },
   {
@@ -136,7 +136,7 @@
    "area": 800.0,
    "positions": 6480,
    "invest": 572200.0,
-   "total": 1628140.0,
+   "total": 1631430.0,
    "lines_per_visit": 1.05035
   },
   {
@@ -151,7 +151,7 @@
    "area": 832.5,
    "positions": 6300,
    "invest": 502625.0,
-   "total": 1536060.0,
+   "total": 1539380.0,
    "lines_per_visit": 1.05598
   },
   {
@@ -166,7 +166,7 @@
    "area": 832.5,
    "positions": 6300,
    "invest": 534825.0,
-   "total": 1586180.0,
+   "total": 1589500.0,
    "lines_per_visit": 1.05177
   },
   {
@@ -181,7 +181,7 @@
    "area": 832.5,
    "positions": 6300,
    "invest": 567025.0,
-   "total": 1636300.0,
+   "total": 1639620.0,
    "lines_per_visit": 1.05077
   },
   {
@@ -196,7 +196,7 @@
    "area": 742.5,
    "positions": 6300,
    "invest": 470425.0,
-   "total": 1449040.0,
+   "total": 1452300.0,
    "lines_per_visit": 1.05483
   },
   {
@@ -211,7 +211,7 @@
    "area": 742.5,
    "positions": 6300,
    "invest": 434775.0,
-   "total": 1393550.0,
+   "total": 1396810.0,
    "lines_per_visit": 1.06255
   },
   {
@@ -226,7 +226,7 @@
    "area": 742.5,
    "positions": 6300,
    "invest": 521025.0,
-   "total": 1527800.0,
+   "total": 1531060.0,
    "lines_per_visit": 1.08272
   },
   {
@@ -241,7 +241,7 @@
    "area": 742.5,
    "positions": 6300,
    "invest": 516425.0,
-   "total": 1520640.0,
+   "total": 1523900.0,
    "lines_per_visit": 1.04995
   },
   {
@@ -256,7 +256,7 @@
    "area": 742.5,
    "positions": 6300,
    "invest": 548625.0,
-   "total": 1570760.0,
+   "total": 1574020.0,
    "lines_per_visit": 1.04087
   },
   {
@@ -271,7 +271,7 @@
    "area": 742.5,
    "positions": 6300,
    "invest": 484225.0,
-   "total": 1470520.0,
+   "total": 1473780.0,
    "lines_per_visit": 1.04693
   }
  ],
@@ -287,7 +287,7 @@
   "area": 742.5,
   "positions": 6300,
   "invest": 534825.0,
-  "total": 1549280.0,
+  "total": 1552540.0,
   "lines_per_visit": 1.0539
  },
  "basic": {
@@ -302,7 +302,7 @@
   "area": 742.5,
   "positions": 6300,
   "invest": 470425.0,
-  "total": 1449040.0,
+  "total": 1452300.0,
   "lines_per_visit": 1.05483
  },
  "hits": 1.0539,

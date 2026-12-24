@@ -51,3 +51,28 @@ def test_money_follows_from_the_plan():
                       "lines_day": x["lines_day"] * s["designed_for"]})
         assert c["plans"][k]["invest"] == pytest.approx(r["invest"], rel=1e-5) and c["plans"][k]["verdict"] == verdict(r["payback"], x["life"])
         assert c["plans"][k]["area"] == pytest.approx(s["layout"]["area"], rel=1e-5)
+
+
+def test_robot_hours_in_the_power_bill_match_the_simulated_ones():
+    """The formula takes 70% of the best rate for a normal day; the simulation of all 299 days has to agree within 10%."""
+    s = steps.load("plans")["recommended"]
+    r = evaluate(steps.inputs(aisles=s["aisles"], stations=s["stations"], robots=s["robots"]))
+    assert r["work_h_day"] == pytest.approx(s["first_year"]["robot_work_h_per_day"], rel=0.10)
+
+
+def test_simulating_some_days_again_gives_the_committed_numbers():
+    """The results in the repository belong to the code in the repository."""
+    from toteplan import layout
+    from toteplan.jobs import site_for
+    plan, check = steps.load("plans")["recommended"], steps.load("check_year")["plans"]["recommended"]
+    rows = {r[0]: r for r in plan["day_rows"]}
+    late = {r["day"]: r["done_h"] for r in check["failed"]}
+    for part, days in (("design", ["2010-03-19", "2010-11-04", "2010-11-29"]), ("check", [min(late), max(late)])):
+        site, p = site_for({"part": part})
+        lay = layout.robot_layout(plan["positions"], plan["aisles"], plan["stations"], plan["chargers"], p)
+        for day in days:
+            r = site.robot_day(lay, plan["robots"], site.w.days.index(day))
+            if part == "design":
+                assert [r["lines"], round(r["early_done_h"], 2), r["ok"]] == rows[day][1:], day
+            else:
+                assert r["early_done_h"] == pytest.approx(late[day], rel=1e-5) and not r["ok"], day

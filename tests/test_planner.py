@@ -59,6 +59,7 @@ def test_money_by_hand():
     assert r["equip"] == equip
     assert r["invest"] == pytest.approx((equip + r["positions"] * p["price_position"]) * 1.15 + 80000)
     assert r["maintenance"] == pytest.approx(0.08 * equip + 0.15 * 80000)
+    assert r["power"] == pytest.approx((1500 + 175) / (0.7 * r["rate"]) * 300 * 0.54 * 0.2418)
     hours = (1500 / 120 + 175 * 75 / 3600) / 0.85
     assert r["manual_labour"] == pytest.approx(hours * 300 * r["hour_cost"])
     assert r["saving"] == pytest.approx(r["manual_labour"] + r["manual_rent"] - r["robot_labour"] - r["robot_rent"] - r["maintenance"] - r["power"])

@@ -5,7 +5,7 @@
    "robots": 3,
    "pass_rate": 0.852843,
    "worst_done_h": 41.8474,
-   "total": 1356120.0,
+   "total": 1359380.0,
    "invest": 388775.0
   },
   {
@@ -13,7 +13,7 @@
    "robots": 4,
    "pass_rate": 0.953177,
    "worst_done_h": 31.2347,
-   "total": 1406240.0,
+   "total": 1409500.0,
    "invest": 420975.0
   },
   {
@@ -21,7 +21,7 @@
    "robots": 5,
    "pass_rate": 0.986622,
    "worst_done_h": 24.7032,
-   "total": 1461730.0,
+   "total": 1464990.0,
    "invest": 456625.0
   },
   {
@@ -29,7 +29,7 @@
    "robots": 3,
    "pass_rate": 0.852843,
    "worst_done_h": 41.4675,
-   "total": 1377600.0,
+   "total": 1380860.0,
    "invest": 402575.0
   },
   {
@@ -37,7 +37,7 @@
    "robots": 4,
    "pass_rate": 0.949833,
    "worst_done_h": 30.6921,
-   "total": 1427720.0,
+   "total": 1430980.0,
    "invest": 434775.0
   },
   {
@@ -45,7 +45,7 @@
    "robots": 5,
    "pass_rate": 0.993311,
    "worst_done_h": 25.8294,
-   "total": 1483210.0,
+   "total": 1486470.0,
    "invest": 470425.0
   }
  ],
@@ -61,28 +61,28 @@
     {
      "robots": 15,
      "pass_rate": 0.923077,
-     "payback": 22.4196
+     "payback": 22.8946
     },
     {
      "robots": 16,
      "pass_rate": 0.956522,
-     "payback": 24.4629
+     "payback": 25.0106
     },
     {
      "robots": 17,
      "pass_rate": 0.959866,
-     "payback": 26.7464
+     "payback": 27.3812
     },
     {
      "robots": 18,
      "pass_rate": 0.979933,
-     "payback": 29.3152
+     "payback": 30.0556
     }
    ],
    "enough": {
     "robots": 16,
     "pass_rate": 0.956522,
-    "payback": 24.4629
+    "payback": 25.0106
    },
    "positions_formula": 9014,
    "positions_counted": 8823
@@ -98,28 +98,28 @@
     {
      "robots": 24,
      "pass_rate": 0.926421,
-     "payback": 19.4591
+     "payback": 19.8632
     },
     {
      "robots": 25,
      "pass_rate": 0.943144,
-     "payback": 20.5913
+     "payback": 21.0335
     },
     {
      "robots": 26,
      "pass_rate": 0.946488,
-     "payback": 21.8019
+     "payback": 22.2867
     },
     {
      "robots": 27,
      "pass_rate": 0.956522,
-     "payback": 23.0993
+     "payback": 23.6318
     }
    ],
    "enough": {
     "robots": 27,
     "pass_rate": 0.956522,
-    "payback": 23.0993
+    "payback": 23.6318
    },
    "positions_formula": 12078,
    "positions_counted": 11785
@@ -134,7 +134,7 @@
   "robots": 4,
   "pass_rate": 0.953177,
   "worst_done_h": 31.2347,
-  "total": 1406240.0,
+  "total": 1409500.0,
   "invest": 420975.0
  }
 }

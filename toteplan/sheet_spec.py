@@ -9,6 +9,7 @@ from __future__ import annotations
 import re
 
 from . import layout as L
+from .planner import USUAL_PACE
 
 UP = "ROUNDUP({}-1E-9,0)"
 
@@ -85,6 +86,7 @@ ROWS = [
      "({pay}+{ni_rate}*MAX(0,{pay}-{ni_from})+{pension_rate}*MAX(0,{pay}-{pension_from}))/({week_hours}*(52-{holiday_weeks}))"),
     ("people_h", "机器人仓", "小时", "({lines_day}*{t_station}+{refills_day}*{t_refill})/3600/{paid_ratio}+{care_h}"),
     ("manual_h", "人工仓", "小时", "({lines_day}/{manual_rate}+{refills_day}*({t_refill}+{t_refill_walk})/3600)/{paid_ratio}"),
+    ("work_h_day", "机器人每天一共干几小时（平常一趟背不满，按最快的七成算）", "小时", f"({{lines_day}}/{{hits}}+{{refills_day}})/({{rate}}*{USUAL_PACE})"),
     ("#", "七、投资（英镑）", "", ""),
     ("equip", "机器人、拣货台、充电桩", "英镑", "{robots}*{price_robot}+({stations}+{refill_stations})*{price_station}+{chargers}*{price_charger}"),
     ("racks", "货架和料箱", "英镑", "{positions}*{price_position}"),
@@ -92,7 +94,7 @@ ROWS = [
     ("#", "八、每年花费（英镑）", "", ""),
     ("robot_labour", "机器人仓：人工", "英镑", "{people_h}*{days_year}*{hour_cost}*(1+{night_extra}*({shifts}-1)/{shifts})"),
     ("maintenance", "机器人仓：维护和软件服务", "英镑", "{maint}*{equip}+{soft_fee}*{price_software}"),
-    ("power", "机器人仓：电费", "英镑", "({lines_day}/{hits}+{refills_day})/{rate}*{days_year}*{kw}*{kwh_price}"),
+    ("power", "机器人仓：电费", "英镑", "{work_h_day}*{days_year}*{kw}*{kwh_price}"),
     ("robot_rent", "机器人仓：租金", "英镑", "{area}*{rent}"),
     ("robot_year", "机器人仓：每年合计", "英镑", "{robot_labour}+{maintenance}+{power}+{robot_rent}"),
     ("manual_labour", "人工仓：人工", "英镑", "{manual_h}*{days_year}*{hour_cost}"),

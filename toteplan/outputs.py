@@ -173,6 +173,7 @@ def swing_rows() -> list[dict]:
 
 def page_data() -> dict:
     from .facts import checks, facts, page_text
+    from .replay import LANE_Y
     plans, cost, sens, check = (steps.load(k) for k in ("plans", "cost", "sensitivity", "check_year"))
     slim = {k: {**{q: v[q] for q in ("robots", "stations", "chargers", "growth", "layout")}, "first_year": {"pass_rate": v["first_year"]["pass_rate"]}}
             for k, v in plans.items()}
@@ -182,7 +183,7 @@ def page_data() -> dict:
     f = facts()
     return _clean({"x": tool_inputs(), "fx": load_params()["fx"], "plans": slim, "cost": {"plans": cost["plans"]}, "film": steps.load("film"),
                    "grid": g, "here": here, "swings": swing_rows(), "check": {k: {"pass_rate": v["pass_rate"]} for k, v in check["plans"].items()},
-                   "checks": checks(), "text": page_text(f), "start_at": 1500, "days": plans["recommended"]["day_rows"],
+                   "checks": checks(), "text": page_text(f), "start_at": 1500, "lane_y": LANE_Y, "days": plans["recommended"]["day_rows"],
                    "mean_lines": steps.load("demand")["lines_per_day"]["mean"]})
 
 

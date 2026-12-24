@@ -50,7 +50,7 @@ def test_replay_matches_the_plan():
     lay = film["layout"]
     for r in film["robots"]:
         t = [q[0] for q in r["path"]]
-        assert t == sorted(t) and all(-1 <= q[1] <= lay["front"] + 1 and -4 <= q[2] <= lay["rack_length"] for q in r["path"])
+        assert t == sorted(t) and all(-1 <= q[1] <= lay["front"] + 1 and -4 < q[2] <= lay["rack_length"] for q in r["path"])
     done = [q[1] for q in film["series"]]
     assert done == sorted(done) and film["done_in_hour"] == done[-1] - done[0]
     row = next(q for q in plan["day_rows"] if q[0] == film["day"])

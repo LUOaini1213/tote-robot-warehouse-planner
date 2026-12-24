@@ -7,6 +7,7 @@ from . import layout as L
 from .demand import OPEN_H
 from .simulate import Day, boxes_of_day, refills_of_day
 
+LANE_Y, DOCK_Y = -1.1, -3.05       # where the picture puts a robot that is in front of an aisle, or at a station
 STATE = {"idle": 0, "move": 1, "handle": 2, "wait_aisle": 3, "wait_dock": 3, "charge": 4}
 
 
@@ -60,7 +61,7 @@ def film_hour(site, spec: dict, d: int, hour: int, every: int = 20) -> dict:
         hi = min(len(path), int(np.searchsorted(t, b, side="left")) + 1)
         keys, last = [], None
         for q in path[lo:hi]:
-            key = [round(q[0] - a), round(q[1], 1), round(q[2], 1)]
+            key = [round(q[0] - a), round(q[1], 1), LANE_Y if q[2] == 0 else DOCK_Y if q[2] < 0 else round(q[2], 1)]
             if last is None or key != last:
                 keys.append(key)
             last = key

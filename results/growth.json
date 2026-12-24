@@ -11,7 +11,7 @@
    "days_failed": 45,
    "positions": 8100,
    "area": 877.5,
-   "total": 2024150.0
+   "total": 2029120.0
   },
   {
    "aisles": 10,
@@ -22,7 +22,7 @@
    "days_failed": 41,
    "positions": 8100,
    "area": 877.5,
-   "total": 1990140.0
+   "total": 1995110.0
   },
   {
    "aisles": 10,
@@ -33,7 +33,7 @@
    "days_failed": 29,
    "positions": 8100,
    "area": 877.5,
-   "total": 2045630.0
+   "total": 2050600.0
   },
   {
    "aisles": 10,
@@ -44,7 +44,7 @@
    "days_failed": 20,
    "positions": 8100,
    "area": 877.5,
-   "total": 2095750.0
+   "total": 2100720.0
   },
   {
    "aisles": 10,
@@ -55,7 +55,7 @@
    "days_failed": 15,
    "positions": 8100,
    "area": 877.5,
-   "total": 2145870.0
+   "total": 2150840.0
   },
   {
    "aisles": 12,
@@ -66,7 +66,7 @@
    "days_failed": 36,
    "positions": 7560,
    "area": 880.0,
-   "total": 1975700.0
+   "total": 1980690.0
   },
   {
    "aisles": 12,
@@ -77,7 +77,7 @@
    "days_failed": 20,
    "positions": 7560,
    "area": 880.0,
-   "total": 2031190.0
+   "total": 2036180.0
   },
   {
    "aisles": 12,
@@ -88,7 +88,7 @@
    "days_failed": 16,
    "positions": 7560,
    "area": 880.0,
-   "total": 2081310.0
+   "total": 2086300.0
   },
   {
    "aisles": 12,
@@ -99,7 +99,7 @@
    "days_failed": 11,
    "positions": 7560,
    "area": 880.0,
-   "total": 2131430.0
+   "total": 2136420.0
   },
   {
    "aisles": 14,
@@ -110,7 +110,7 @@
    "days_failed": 31,
    "positions": 7560,
    "area": 925.0,
-   "total": 1994180.0
+   "total": 1999230.0
   },
   {
    "aisles": 14,
@@ -121,7 +121,7 @@
    "days_failed": 18,
    "positions": 7560,
    "area": 925.0,
-   "total": 2049670.0
+   "total": 2054720.0
   },
   {
    "aisles": 14,
@@ -132,7 +132,7 @@
    "days_failed": 12,
    "positions": 7560,
    "area": 925.0,
-   "total": 2099790.0
+   "total": 2104840.0
   },
   {
    "aisles": 14,
@@ -143,7 +143,7 @@
    "days_failed": 12,
    "positions": 7560,
    "area": 925.0,
-   "total": 2149910.0
+   "total": 2154960.0
   }
  ],
  "chosen": {
@@ -155,6 +155,6 @@
   "days_failed": 12,
   "positions": 7560,
   "area": 925.0,
-  "total": 2099790.0
+  "total": 2104840.0
  }
 }

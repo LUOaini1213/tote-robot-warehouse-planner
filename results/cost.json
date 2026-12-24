@@ -15,14 +15,14 @@
    "robot_labour": 56951.0,
    "manual_labour": 93869.1,
    "maintenance": 26560.0,
-   "power": 948.942,
+   "power": 1355.63,
    "robot_rent": 37867.5,
    "manual_rent": 57392.9,
-   "robot_year": 122327.0,
+   "robot_year": 122734.0,
    "manual_year": 151262.0,
-   "saving": 28934.6,
-   "payback": 16.2582,
-   "robot_total": 1449040.0,
+   "saving": 28527.9,
+   "payback": 16.49,
+   "robot_total": 1452300.0,
    "manual_total": 1210100.0,
    "hour_cost": 16.3029,
    "verdict": "不建议买",
@@ -43,14 +43,14 @@
    "robot_labour": 56951.0,
    "manual_labour": 93869.1,
    "maintenance": 31040.0,
-   "power": 948.942,
+   "power": 1355.63,
    "robot_rent": 37867.5,
    "manual_rent": 57392.9,
-   "robot_year": 126807.0,
+   "robot_year": 127214.0,
    "manual_year": 151262.0,
-   "saving": 24454.6,
-   "payback": 21.8701,
-   "robot_total": 1549280.0,
+   "saving": 24047.9,
+   "payback": 22.24,
+   "robot_total": 1552540.0,
    "manual_total": 1210100.0,
    "hour_cost": 16.3029,
    "verdict": "不建议买",
@@ -71,14 +71,14 @@
    "robot_labour": 82989.2,
    "manual_labour": 140804.0,
    "maintenance": 41200.0,
-   "power": 1472.32,
+   "power": 2103.31,
    "robot_rent": 47175.0,
    "manual_rent": 71053.2,
-   "robot_year": 172836.0,
+   "robot_year": 173467.0,
    "manual_year": 211857.0,
-   "saving": 39020.4,
-   "payback": 18.3776,
-   "robot_total": 2099790.0,
+   "saving": 38389.4,
+   "payback": 18.6796,
+   "robot_total": 2104840.0,
    "manual_total": 1694860.0,
    "hour_cost": 16.3029,
    "verdict": "不建议买",
@@ -88,20 +88,20 @@
  "fx": 9.1,
  "alone": {
   "manual_rate": {
-   "5": 57.4714,
-   "8": 77.6239
+   "5": 57.3205,
+   "8": 77.3489
   },
   "wage": {
-   "5": 40.2629,
-   "8": 26.8682
+   "5": 40.3987,
+   "8": 27.004
   },
   "price_robot": {
    "5": null,
-   "8": 929.895
+   "8": 670.237
   },
   "rent": {
-   "5": 266.516,
-   "8": 161.745
+   "5": 267.579,
+   "8": 162.807
   },
   "care_h": {
    "5": null,
@@ -112,10 +112,10 @@
    "8": null
   }
  },
- "rent_limit_per_robot_month": 17.3387,
+ "rent_limit_per_robot_month": 12.4971,
  "without_space_value": {
-  "saving": 4929.22,
-  "payback": 108.501
+  "saving": 4522.53,
+  "payback": 118.258
  },
  "place_best_sellers": {
   "manual_year_random": 157734.0,
@@ -123,6 +123,6 @@
   "saving_per_year": 6471.91,
   "lines_per_hour_random": 113.165,
   "lines_per_hour_popular": 123.338,
-  "robot_payback_against_random": 17.2934
+  "robot_payback_against_random": 17.5239
  }
 }

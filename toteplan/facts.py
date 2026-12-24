@@ -186,6 +186,7 @@ def facts() -> dict:
     small, large = (evaluate({**x, "units_tote": table["units_tote"][q]}) for q in ("low", "high"))
     must(min(q["robot_total"] - q["manual_total"] for q in (small, large)) > 0, "the size of a tote does not change the verdict")
     f.update(tote_low_extra=wan(small["robot_total"] - small["manual_total"]), tote_high_extra=wan(large["robot_total"] - large["manual_total"]))
+    f["rate_year"] = n0((d["lines_per_day"]["mean"] / y1["lines_per_visit"] + d["refill_totes_per_day"]["mean"]) / r["robots"] / 10)
     f["r_at_110"] = pct(next(q["pass_rate"] for q in r["growth"] if q["volume"] == 1.1))
 
     f["station_rate"] = n0(3600 / evaluate(x)["t_station"])
@@ -345,7 +346,7 @@ def page_text(f: dict) -> dict:
             f"数据里没有商品的尺寸和重量，一个料箱装 60 件是假设。只装 30 件，{f['life']} 年里要多花 {f['tote_low_extra']} 万英镑；装 120 件，多花 {f['tote_high_extra']} 万。结论不变。",
             "设备价钱查不到公开报价，都是假设，给了范围。拿到报价后在上面的测算器里换掉。",
             "订单是 2009 到 2011 年的，时间用的是发票时间。人工、电价和租金用的是 2026 年的数。",
-            f"仿真没有算通道口的拥挤、去充电的路和商品缺货，机器人在这里比实际要快一点。就算这样还是要 {f['payback']} 年回本，实际只会更久。",
+            f"仿真没有算通道口的拥挤、去充电的路和商品缺货，机器人在这里比实际要快一点。就算这样还是要 {f['payback']} 年回本，实际多半更久。",
             "人工仓一小时拣多少行也是算出来的，不是实测。先去现场量这个数，它对结论的影响很大。",
         ]}
 
