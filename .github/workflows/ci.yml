@@ -1,0 +1,32 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install pinned requirements
+        run: python -m pip install -r requirements.txt
+      - name: Tests (simulation, formulas, drawing, Excel, page, numbers in the texts)
+        run: python -m pytest
+      - name: Texts and page can be rebuilt from the committed results without any change
+        run: |
+          python scripts/run_all.py --only excel page texts
+          git diff --exit-code -- index.html README.md docs/src

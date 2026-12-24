@@ -1,0 +1,230 @@
+{
+ "broken": 32,
+ "caught": 32,
+ "list": [
+  {
+   "no": 1,
+   "what": "粗算：忙日倍数漏乘",
+   "file": "toteplan/planner.py",
+   "caught": true,
+   "by": "tests/test_planner.py::test_flow_robots_and_stations_by_hand"
+  },
+  {
+   "no": 2,
+   "what": "粗算：升降只算一半",
+   "file": "toteplan/planner.py",
+   "caught": true,
+   "by": "tests/test_planner.py::test_one_trip_by_hand"
+  },
+  {
+   "no": 3,
+   "what": "粗算：充电占的时间漏掉",
+   "file": "toteplan/planner.py",
+   "caught": true,
+   "by": "tests/test_planner.py::test_flow_robots_and_stations_by_hand"
+  },
+  {
+   "no": 4,
+   "what": "人工成本：带薪假漏掉",
+   "file": "toteplan/planner.py",
+   "caught": true,
+   "by": "tests/test_planner.py::test_labour_cost_by_hand"
+  },
+  {
+   "no": 5,
+   "what": "算账：软件服务费漏掉",
+   "file": "toteplan/planner.py",
+   "caught": true,
+   "by": "tests/test_planner.py::test_money_by_hand"
+  },
+  {
+   "no": 6,
+   "what": "算账：省不下钱也给出回本年限",
+   "file": "toteplan/planner.py",
+   "caught": true,
+   "by": "tests/test_planner.py::test_no_saving_means_never"
+  },
+  {
+   "no": 7,
+   "what": "布局：一条巷道只算一侧货架",
+   "file": "toteplan/layout.py",
+   "caught": true,
+   "by": "tests/test_planner.py::test_building_dimensions"
+  },
+  {
+   "no": 8,
+   "what": "布局：占地漏算货架后面的通道",
+   "file": "toteplan/layout.py",
+   "caught": true,
+   "by": "tests/test_planner.py::test_building_dimensions"
+  },
+  {
+   "no": 9,
+   "what": "订单：正好 60 件的行没有划到整箱区",
+   "file": "toteplan/demand.py",
+   "caught": true,
+   "by": "tests/test_demand.py::test_evening_orders_wait_for_the_next_trading_day_and_big_lines_are_left_out"
+  },
+  {
+   "no": 10,
+   "what": "订单：18 点后的订单算在当天",
+   "file": "toteplan/demand.py",
+   "caught": true,
+   "by": "tests/test_demand.py::test_evening_orders_wait_for_the_next_trading_day_and_big_lines_are_left_out"
+  },
+  {
+   "no": 11,
+   "what": "存货：偷看当月的销量",
+   "file": "toteplan/demand.py",
+   "caught": true,
+   "by": "tests/test_demand.py::test_stock_plan_uses_only_the_past"
+  },
+  {
+   "no": 12,
+   "what": "订单：出货箱超过 60 件",
+   "file": "toteplan/demand.py",
+   "caught": true,
+   "by": "tests/test_demand.py::test_boxes_never_hold_more_than_a_tote"
+  },
+  {
+   "no": 13,
+   "what": "仿真：两台机器人能进同一条巷道",
+   "file": "toteplan/simulate.py",
+   "caught": true,
+   "by": "tests/test_simulate.py::test_one_robot_per_aisle_two_per_station"
+  },
+  {
+   "no": 14,
+   "what": "仿真：同一个料箱不能给两单一起用",
+   "file": "toteplan/simulate.py",
+   "caught": true,
+   "by": "tests/test_simulate.py::test_same_product_for_two_boxes_needs_one_tote"
+  },
+  {
+   "no": 15,
+   "what": "仿真：机器人不用充电",
+   "file": "toteplan/simulate.py",
+   "caught": true,
+   "by": "tests/test_simulate.py::test_robots_must_charge"
+  },
+  {
+   "no": 16,
+   "what": "仿真：闲着的机器人占住充电桩，没电的等不到",
+   "file": "toteplan/simulate.py",
+   "caught": true,
+   "by": "tests/test_simulate.py::test_a_day_always_ends_even_with_tiny_batteries_and_one_charger"
+  },
+  {
+   "no": 17,
+   "what": "仿真：放回的料箱少记一个",
+   "file": "toteplan/simulate.py",
+   "caught": true,
+   "by": "tests/test_simulate.py::test_everything_that_comes_in_goes_out"
+  },
+  {
+   "no": 18,
+   "what": "仿真：达标只看最后一箱是不是当天做完",
+   "file": "toteplan/simulate.py",
+   "caught": true,
+   "by": "tests/test_simulate.py::test_service_rule"
+  },
+  {
+   "no": 19,
+   "what": "仿真：升降时间漏掉",
+   "file": "toteplan/runs.py",
+   "caught": true,
+   "by": "tests/test_storage.py::test_lift_seconds_in_the_site_are_there_and_back"
+  },
+  {
+   "no": 20,
+   "what": "人工仓：走路少算回头路",
+   "file": "toteplan/manual.py",
+   "caught": true,
+   "by": "tests/test_manual.py::test_walking_distance_by_hand"
+  },
+  {
+   "no": 21,
+   "what": "人工仓：不凑满一车就走",
+   "file": "toteplan/manual.py",
+   "caught": true,
+   "by": "tests/test_manual.py::test_one_tour_by_hand"
+  },
+  {
+   "no": 22,
+   "what": "货位：热销商品放到最远处",
+   "file": "toteplan/storage.py",
+   "caught": true,
+   "by": "tests/test_storage.py::test_best_sellers_get_the_cheapest_places"
+  },
+  {
+   "no": 23,
+   "what": "统计：达标率除错分母",
+   "file": "toteplan/runs.py",
+   "caught": true,
+   "by": "tests/test_simulate.py::test_report_counts_unsimulated_days_as_passed"
+  },
+  {
+   "no": 24,
+   "what": "加单量：拿当天的订单重复一遍",
+   "file": "toteplan/runs.py",
+   "caught": true,
+   "by": "tests/test_simulate.py::test_a_grown_day_is_made_of_real_orders"
+  },
+  {
+   "no": 25,
+   "what": "自检：排队公式写错",
+   "file": "toteplan/selfcheck.py",
+   "caught": true,
+   "by": "tests/test_simulate.py::test_station_wait_matches_the_queueing_formula"
+  },
+  {
+   "no": 26,
+   "what": "敏感性：反推的数不对",
+   "file": "toteplan/cost.py",
+   "caught": true,
+   "by": "tests/test_cost.py::test_needed_value_really_gives_that_payback"
+  },
+  {
+   "no": 27,
+   "what": "Excel 和网页：补货漏乘忙日倍数",
+   "file": "toteplan/sheet_spec.py",
+   "caught": true,
+   "by": "tests/test_excel.py::test_workbook_in_the_repository_is_the_one_the_code_builds"
+  },
+  {
+   "no": 28,
+   "what": "Excel：值不值得买的分界写错",
+   "file": "toteplan/excel.py",
+   "caught": true,
+   "by": "tests/test_excel.py::test_workbook_in_the_repository_is_the_one_the_code_builds"
+  },
+  {
+   "no": 29,
+   "what": "公式核对程序：向上取整变成向下",
+   "file": "toteplan/xlcalc.py",
+   "caught": true,
+   "by": "tests/test_excel.py::test_sheet_works_out_the_same_as_python"
+  },
+  {
+   "no": 30,
+   "what": "图纸：少画一排货架",
+   "file": "toteplan/drawing.py",
+   "caught": true,
+   "by": "tests/test_drawing.py::test_drawing_in_the_repository_is_the_one_the_code_builds"
+  },
+  {
+   "no": 31,
+   "what": "图纸：数量表写死",
+   "file": "toteplan/outputs.py",
+   "caught": true,
+   "by": "tests/test_drawing.py::test_drawing_in_the_repository_is_the_one_the_code_builds"
+  },
+  {
+   "no": 32,
+   "what": "说明：百分数取错",
+   "file": "toteplan/facts.py",
+   "caught": true,
+   "by": "tests/test_texts.py::test_texts_are_the_ones_the_program_writes"
+  }
+ ]
+}
