@@ -1,0 +1,690 @@
+{
+ "demand": {
+  "from": "2010-12-01",
+  "to": "2011-12-09",
+  "trading_days": 305,
+  "orders": 18996,
+  "lines": 505250,
+  "lines_per_day": {
+   "mean": 1656.56,
+   "median": 1452.0,
+   "p95": 3225.4,
+   "max": 5101.0
+  },
+  "lines_per_hour": {
+   "mean": 161.753,
+   "median": 114.0,
+   "p95": 497.55,
+   "max": 2018.0
+  },
+  "needed_pace": {
+   "mean": 193.956,
+   "median": 164.911,
+   "p95": 418.225,
+   "max": 705.081
+  },
+  "p95_day_spread_over_hours": 322.54,
+  "busiest_day": "2011-12-05",
+  "units_per_line": 7.04169,
+  "products_sold": 3789
+ },
+ "totes_needed_peak": {
+  "month": "2011-12",
+  "products": 3123,
+  "new_products": 24,
+  "totes": 5679,
+  "full_history": true
+ },
+ "plans": {
+  "basic": {
+   "days_simulated": 305,
+   "days": 305,
+   "days_failed": 52,
+   "pass_rate": 0.829508,
+   "failed": [
+    {
+     "day": "2010-12-05",
+     "lines": 2488,
+     "done_h": 21.2934
+    },
+    {
+     "day": "2010-12-06",
+     "lines": 3684,
+     "done_h": 23.732
+    },
+    {
+     "day": "2010-12-07",
+     "lines": 2245,
+     "done_h": 19.1473
+    },
+    {
+     "day": "2010-12-08",
+     "lines": 2974,
+     "done_h": 20.0736
+    },
+    {
+     "day": "2010-12-10",
+     "lines": 2734,
+     "done_h": 20.3198
+    },
+    {
+     "day": "2010-12-13",
+     "lines": 2206,
+     "done_h": 18.7147
+    },
+    {
+     "day": "2010-12-17",
+     "lines": 3254,
+     "done_h": 25.2396
+    },
+    {
+     "day": "2011-04-18",
+     "lines": 3039,
+     "done_h": 27.0773
+    },
+    {
+     "day": "2011-05-10",
+     "lines": 2426,
+     "done_h": 18.0544
+    },
+    {
+     "day": "2011-05-24",
+     "lines": 1660,
+     "done_h": 18.0613
+    },
+    {
+     "day": "2011-06-08",
+     "lines": 2208,
+     "done_h": 21.4545
+    },
+    {
+     "day": "2011-06-29",
+     "lines": 1265,
+     "done_h": 18.1026
+    },
+    {
+     "day": "2011-08-30",
+     "lines": 3179,
+     "done_h": 20.413
+    },
+    {
+     "day": "2011-09-21",
+     "lines": 2940,
+     "done_h": 23.3796
+    },
+    {
+     "day": "2011-09-28",
+     "lines": 2995,
+     "done_h": 19.1713
+    },
+    {
+     "day": "2011-09-29",
+     "lines": 2257,
+     "done_h": 18.5993
+    },
+    {
+     "day": "2011-10-04",
+     "lines": 2634,
+     "done_h": 18.0269
+    },
+    {
+     "day": "2011-10-05",
+     "lines": 2172,
+     "done_h": 20.341
+    },
+    {
+     "day": "2011-10-06",
+     "lines": 2538,
+     "done_h": 19.4672
+    },
+    {
+     "day": "2011-10-07",
+     "lines": 2442,
+     "done_h": 19.2757
+    },
+    {
+     "day": "2011-10-10",
+     "lines": 3003,
+     "done_h": 18.2813
+    },
+    {
+     "day": "2011-10-17",
+     "lines": 2757,
+     "done_h": 21.2306
+    },
+    {
+     "day": "2011-10-20",
+     "lines": 2000,
+     "done_h": 18.0085
+    },
+    {
+     "day": "2011-10-30",
+     "lines": 2750,
+     "done_h": 22.8795
+    },
+    {
+     "day": "2011-10-31",
+     "lines": 3294,
+     "done_h": 23.0995
+    },
+    {
+     "day": "2011-11-02",
+     "lines": 2451,
+     "done_h": 20.3445
+    },
+    {
+     "day": "2011-11-04",
+     "lines": 2743,
+     "done_h": 20.3609
+    },
+    {
+     "day": "2011-11-06",
+     "lines": 3226,
+     "done_h": 25.6753
+    },
+    {
+     "day": "2011-11-08",
+     "lines": 2886,
+     "done_h": 20.2061
+    },
+    {
+     "day": "2011-11-09",
+     "lines": 3435,
+     "done_h": 19.6169
+    },
+    {
+     "day": "2011-11-10",
+     "lines": 2734,
+     "done_h": 22.9731
+    },
+    {
+     "day": "2011-11-11",
+     "lines": 4186,
+     "done_h": 28.8035
+    },
+    {
+     "day": "2011-11-13",
+     "lines": 2854,
+     "done_h": 20.1799
+    },
+    {
+     "day": "2011-11-14",
+     "lines": 3223,
+     "done_h": 22.2911
+    },
+    {
+     "day": "2011-11-16",
+     "lines": 3932,
+     "done_h": 27.3536
+    },
+    {
+     "day": "2011-11-17",
+     "lines": 3264,
+     "done_h": 23.7736
+    },
+    {
+     "day": "2011-11-18",
+     "lines": 2825,
+     "done_h": 20.3484
+    },
+    {
+     "day": "2011-11-20",
+     "lines": 3106,
+     "done_h": 21.8965
+    },
+    {
+     "day": "2011-11-21",
+     "lines": 2742,
+     "done_h": 19.8817
+    },
+    {
+     "day": "2011-11-22",
+     "lines": 3681,
+     "done_h": 24.1435
+    },
+    {
+     "day": "2011-11-23",
+     "lines": 3337,
+     "done_h": 22.524
+    },
+    {
+     "day": "2011-11-24",
+     "lines": 3356,
+     "done_h": 21.7294
+    },
+    {
+     "day": "2011-11-25",
+     "lines": 3113,
+     "done_h": 19.4621
+    },
+    {
+     "day": "2011-11-27",
+     "lines": 2331,
+     "done_h": 20.7412
+    },
+    {
+     "day": "2011-11-28",
+     "lines": 3104,
+     "done_h": 22.2464
+    },
+    {
+     "day": "2011-11-29",
+     "lines": 4041,
+     "done_h": 25.3866
+    },
+    {
+     "day": "2011-11-30",
+     "lines": 3313,
+     "done_h": 22.444
+    },
+    {
+     "day": "2011-12-02",
+     "lines": 2999,
+     "done_h": 18.4896
+    },
+    {
+     "day": "2011-12-05",
+     "lines": 5101,
+     "done_h": 29.9548
+    },
+    {
+     "day": "2011-12-06",
+     "lines": 3067,
+     "done_h": 19.0309
+    },
+    {
+     "day": "2011-12-07",
+     "lines": 2186,
+     "done_h": 18.3419
+    },
+    {
+     "day": "2011-12-08",
+     "lines": 4439,
+     "done_h": 26.9483
+    }
+   ],
+   "worst_done_h": 29.9548,
+   "lines": 505250,
+   "order_min_median": 11.7635,
+   "order_min_p95": 265.734,
+   "orders_within_60min": 0.834228,
+   "peak_clear_min_median": 40.983,
+   "peak_clear_min_p95": 339.467,
+   "lines_per_visit": 1.04148,
+   "totes_per_trip": 4.18831,
+   "aisles_per_trip": 1.60924,
+   "robot_busy_share": 0.595907,
+   "robot_wait_share_of_busy": 0.0474956,
+   "robot_charge_share": 0.107478,
+   "robot_work_h_per_day": 31.03,
+   "picker_seconds_per_line": 15.8058,
+   "picker_busy_share": 0.333735,
+   "picker_h_per_day": 7.2731,
+   "refill_h_per_day": 2.42921,
+   "waited_for_tote_share": 0.0131779,
+   "shelf_peak": 21,
+   "stock_days_squeezed": {},
+   "met": true,
+   "target": 0.8,
+   "failed_by_month": {
+    "2010-12": [
+     20,
+     7
+    ],
+    "2011-04": [
+     21,
+     1
+    ],
+    "2011-05": [
+     25,
+     2
+    ],
+    "2011-06": [
+     26,
+     2
+    ],
+    "2011-08": [
+     26,
+     1
+    ],
+    "2011-09": [
+     26,
+     3
+    ],
+    "2011-10": [
+     26,
+     9
+    ],
+    "2011-11": [
+     26,
+     22
+    ],
+    "2011-12": [
+     8,
+     5
+    ]
+   }
+  },
+  "recommended": {
+   "days_simulated": 305,
+   "days": 305,
+   "days_failed": 24,
+   "pass_rate": 0.921311,
+   "failed": [
+    {
+     "day": "2010-12-06",
+     "lines": 3684,
+     "done_h": 19.1054
+    },
+    {
+     "day": "2010-12-07",
+     "lines": 2245,
+     "done_h": 18.3308
+    },
+    {
+     "day": "2010-12-17",
+     "lines": 3254,
+     "done_h": 21.6947
+    },
+    {
+     "day": "2011-04-18",
+     "lines": 3039,
+     "done_h": 22.1468
+    },
+    {
+     "day": "2011-09-21",
+     "lines": 2940,
+     "done_h": 19.6101
+    },
+    {
+     "day": "2011-10-17",
+     "lines": 2757,
+     "done_h": 19.2692
+    },
+    {
+     "day": "2011-10-30",
+     "lines": 2750,
+     "done_h": 19.6586
+    },
+    {
+     "day": "2011-10-31",
+     "lines": 3294,
+     "done_h": 21.7292
+    },
+    {
+     "day": "2011-11-04",
+     "lines": 2743,
+     "done_h": 19.387
+    },
+    {
+     "day": "2011-11-06",
+     "lines": 3226,
+     "done_h": 20.7412
+    },
+    {
+     "day": "2011-11-08",
+     "lines": 2886,
+     "done_h": 18.8219
+    },
+    {
+     "day": "2011-11-10",
+     "lines": 2734,
+     "done_h": 18.7223
+    },
+    {
+     "day": "2011-11-11",
+     "lines": 4186,
+     "done_h": 22.8027
+    },
+    {
+     "day": "2011-11-14",
+     "lines": 3223,
+     "done_h": 20.5438
+    },
+    {
+     "day": "2011-11-16",
+     "lines": 3932,
+     "done_h": 23.0755
+    },
+    {
+     "day": "2011-11-17",
+     "lines": 3264,
+     "done_h": 20.3334
+    },
+    {
+     "day": "2011-11-20",
+     "lines": 3106,
+     "done_h": 20.2581
+    },
+    {
+     "day": "2011-11-22",
+     "lines": 3681,
+     "done_h": 21.8703
+    },
+    {
+     "day": "2011-11-23",
+     "lines": 3337,
+     "done_h": 20.8339
+    },
+    {
+     "day": "2011-11-24",
+     "lines": 3356,
+     "done_h": 19.0139
+    },
+    {
+     "day": "2011-11-28",
+     "lines": 3104,
+     "done_h": 20.8819
+    },
+    {
+     "day": "2011-11-30",
+     "lines": 3313,
+     "done_h": 21.0329
+    },
+    {
+     "day": "2011-12-05",
+     "lines": 5101,
+     "done_h": 19.8575
+    },
+    {
+     "day": "2011-12-08",
+     "lines": 4439,
+     "done_h": 23.1051
+    }
+   ],
+   "worst_done_h": 23.1051,
+   "lines": 505250,
+   "order_min_median": 9.11944,
+   "order_min_p95": 103.679,
+   "orders_within_60min": 0.913403,
+   "peak_clear_min_median": 21.8994,
+   "peak_clear_min_p95": 201.309,
+   "lines_per_visit": 1.03737,
+   "totes_per_trip": 3.43298,
+   "aisles_per_trip": 1.53884,
+   "robot_busy_share": 0.499283,
+   "robot_wait_share_of_busy": 0.0886225,
+   "robot_charge_share": 0.0935856,
+   "robot_work_h_per_day": 34.7764,
+   "picker_seconds_per_line": 15.8266,
+   "picker_busy_share": 0.349751,
+   "picker_h_per_day": 7.2827,
+   "refill_h_per_day": 2.43003,
+   "waited_for_tote_share": 0.0108531,
+   "shelf_peak": 23,
+   "stock_days_squeezed": {},
+   "met": false,
+   "target": 0.95,
+   "failed_by_month": {
+    "2010-12": [
+     20,
+     3
+    ],
+    "2011-04": [
+     21,
+     1
+    ],
+    "2011-09": [
+     26,
+     1
+    ],
+    "2011-10": [
+     26,
+     3
+    ],
+    "2011-11": [
+     26,
+     14
+    ],
+    "2011-12": [
+     8,
+     2
+    ]
+   }
+  },
+  "growth": {
+   "days_simulated": 305,
+   "days": 305,
+   "days_failed": 0,
+   "pass_rate": 1.0,
+   "failed": [],
+   "worst_done_h": 17.9142,
+   "lines": 505250,
+   "order_min_median": 6.92618,
+   "order_min_p95": 35.2204,
+   "orders_within_60min": 0.981417,
+   "peak_clear_min_median": 7.39484,
+   "peak_clear_min_p95": 76.0838,
+   "lines_per_visit": 1.02215,
+   "totes_per_trip": 3.1754,
+   "aisles_per_trip": 1.80666,
+   "robot_busy_share": 0.369573,
+   "robot_wait_share_of_busy": 0.100629,
+   "robot_charge_share": 0.081323,
+   "robot_work_h_per_day": 39.0095,
+   "picker_seconds_per_line": 15.8971,
+   "picker_busy_share": 0.24233,
+   "picker_h_per_day": 7.31512,
+   "refill_h_per_day": 2.42967,
+   "waited_for_tote_share": 0.0127048,
+   "shelf_peak": 23,
+   "stock_days_squeezed": {},
+   "met": true,
+   "target": 0.95,
+   "failed_by_month": {}
+  },
+  "manual": {
+   "days_simulated": 305,
+   "days": 305,
+   "days_failed": 13,
+   "pass_rate": 0.957377,
+   "failed": [
+    {
+     "day": "2010-12-07",
+     "lines": 2245,
+     "done_h": 18.3658
+    },
+    {
+     "day": "2010-12-17",
+     "lines": 3254,
+     "done_h": 18.2714
+    },
+    {
+     "day": "2011-05-10",
+     "lines": 2426,
+     "done_h": 18.4038
+    },
+    {
+     "day": "2011-09-21",
+     "lines": 2940,
+     "done_h": 19.0398
+    },
+    {
+     "day": "2011-10-31",
+     "lines": 3294,
+     "done_h": 18.8893
+    },
+    {
+     "day": "2011-11-06",
+     "lines": 3226,
+     "done_h": 18.2671
+    },
+    {
+     "day": "2011-11-14",
+     "lines": 3223,
+     "done_h": 18.2865
+    },
+    {
+     "day": "2011-11-16",
+     "lines": 3932,
+     "done_h": 18.8587
+    },
+    {
+     "day": "2011-11-20",
+     "lines": 3106,
+     "done_h": 18.1987
+    },
+    {
+     "day": "2011-11-22",
+     "lines": 3681,
+     "done_h": 18.0817
+    },
+    {
+     "day": "2011-11-23",
+     "lines": 3337,
+     "done_h": 18.4906
+    },
+    {
+     "day": "2011-11-28",
+     "lines": 3104,
+     "done_h": 18.148
+    },
+    {
+     "day": "2011-12-05",
+     "lines": 5101,
+     "done_h": 18.5887
+    }
+   ],
+   "worst_done_h": 19.0398,
+   "lines": 505250,
+   "order_min_median": 35.0357,
+   "order_min_p95": 88.2184,
+   "orders_within_60min": 0.879869,
+   "peak_clear_min_median": 42.3921,
+   "peak_clear_min_p95": 125.51,
+   "lines_per_hour": 125.98,
+   "busy_h_per_day": 13.1494,
+   "metres_per_line": 5.39153,
+   "lines_per_tour": 47.1183,
+   "stock_days_squeezed": {},
+   "met": true,
+   "target": 0.95,
+   "failed_by_month": {
+    "2010-12": [
+     20,
+     2
+    ],
+    "2011-05": [
+     25,
+     1
+    ],
+    "2011-09": [
+     26,
+     1
+    ],
+    "2011-10": [
+     26,
+     1
+    ],
+    "2011-11": [
+     26,
+     7
+    ],
+    "2011-12": [
+     8,
+     1
+    ]
+   }
+  }
+ }
+}
