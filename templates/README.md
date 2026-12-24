@@ -13,7 +13,7 @@
 | 想看什么 | 在哪里 |
 |---|---|
 | 给客户的方案书，两页 | [中文](docs/proposal_zh.pdf)，[英文](docs/proposal_en.pdf) |
-| 平面图 | [PDF](drawings/layout.pdf)，[DXF](drawings/layout.dxf)（CAD 软件能打开） |
+| 平面图 | [PDF](drawings/layout.pdf)，[DXF](drawings/layout.dxf)（CAD 软件用的格式） |
 | 能改数的测算表 | [Excel](tool/robot_warehouse_calculator.xlsx) |
 | 给销售用的产品要点；市场观察 | [要点](docs/sales_sheet_zh.pdf)，[市场](docs/market_note_zh.pdf) |
 | 每个参数从哪来 | [参数](config/params.json)，[网址和查看日期](data/sources.csv) |
