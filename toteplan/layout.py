@@ -29,16 +29,16 @@ def level_heights(levels: int, pitch: float) -> list[float]:
     return [FIRST_LEVEL + k * pitch for k in range(levels)]
 
 
-def robot_layout(positions: int, aisles: int, stations: int, chargers: int, p: dict) -> dict:
+def robot_layout(positions: int, aisles: int, stations: int, chargers: int, p: dict, refills: int = 1) -> dict:
     """``positions`` is what the stock needs; the racks come in whole bays, so a few more get built.
-    ``stations`` are picking stations; one refill station is always added at the left end."""
+    ``stations`` are picking stations; the refill stations stand to the left of them."""
     levels = int(p["levels"])
     per_bay = 2 * PER_BAY * levels                      # both sides of the aisle
     bays = max(1, math.ceil(positions / (per_bay * aisles) - 1e-9))
     pitch = p["aisle_robot"] + 2 * RACK_DEPTH + BACK_GAP
     width = aisles * pitch
     length = bays * PER_BAY * SLOT_W
-    desks = stations + 1
+    desks = stations + refills
     front = max(width, desks * STATION_PITCH + chargers * CHARGER_PITCH)
     xs = [front_x(i, desks, front - chargers * CHARGER_PITCH) for i in range(desks)]
     depth = length + REAR_MARGIN + FRONT_LANE + STATION_DEPTH
@@ -46,7 +46,7 @@ def robot_layout(positions: int, aisles: int, stations: int, chargers: int, p: d
         "aisles": aisles, "bays": bays, "levels": levels, "per_bay": PER_BAY, "level_pitch": p["level_pitch"],
         "positions": aisles * bays * per_bay, "aisle_pitch": pitch, "rack_width": width, "rack_length": length,
         "aisle_x": [(a + 0.5) * pitch for a in range(aisles)],
-        "refill_x": xs[0], "station_x": xs[1:], "chargers": chargers,
+        "refill_x": xs[:refills], "station_x": xs[refills:], "chargers": chargers,
         "charger_x": [front - (i + 0.5) * CHARGER_PITCH for i in range(chargers)],
         "front": front, "hall_w": front + 2 * SIDE_MARGIN, "hall_d": depth,
         "area": (front + 2 * SIDE_MARGIN) * depth,

@@ -47,6 +47,11 @@ def test_flow_robots_and_stations_by_hand():
     assert r["chargers"] == math.ceil(r["robots"] * 2 / 9)
 
 
+def test_refill_stations_grow_with_the_volume():
+    # 175 totes a day, twice that on a busy day, 45 s each, ten hours, 85% busy: 0.51 of a person
+    assert [planner.evaluate(x(lines_day=1500 * k))["refill_stations"] for k in (1, 1.9, 2, 4)] == [1, 1, 2, 3]
+
+
 def test_money_by_hand():
     r = planner.evaluate(x(aisles=10, robots=7, stations=2, chargers=2))
     p = params()

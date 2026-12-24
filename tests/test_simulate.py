@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 from helpers import boxes, params, small_site, work
 
-from toteplan import runs, selfcheck, simulate
+from toteplan import layout, runs, selfcheck, simulate
 from toteplan.replay import Filmed
 
 
@@ -67,6 +67,19 @@ def test_everything_that_comes_in_goes_out():
     assert r["clock_gap"] < 1e-6                                      # each robot's time adds up to the length of the day
 
 
+def test_two_refill_stations_share_the_work():
+    p = params(t_refill=1500)                                         # one tote every 810 s, 1500 s of work each: too much for one
+    ends = []
+    for n in (1, 2):
+        lay = layout.robot_layout(270, 3, 1, 1, p, refills=n)
+        _, rack, loc = small_site(p, positions=270)
+        d = simulate.Day(boxes([(0, 1, [(5, 1)])]), loc, rack, lay, 3, p, 1, list(range(100, 140)))
+        d.run()
+        assert d.refill_visits == 40 and sum(s.busy for s in d.refills) == pytest.approx(40 * 1500) and min(s.busy for s in d.refills) > 0
+        ends.append(d.env.now)
+    assert ends[0] > 1.5 * ends[1]
+
+
 def test_one_robot_per_aisle_two_per_station():
     d, _, lay, _ = busy_day(robots=6, kind=Filmed)
     inside, docked = [], []
@@ -100,6 +113,17 @@ def test_a_day_always_ends_even_with_tiny_batteries_and_one_charger():
         rows = [(float(t), i, [(int(s), 2) for s in rng.choice(250, 3, replace=False)]) for i, t in enumerate(np.sort(rng.uniform(0, 20000, 25)))]
         d, r, _, _ = run(rows, robots=3, refills=[1, 2, 3, 4], site={"positions": 270, "chargers": 1}, run_h=0.25, charge_h=0.25)
         assert r["lines_done"] == 75 and r["refill_visits"] == 4
+
+
+def test_an_idle_robot_gives_up_its_plug():
+    p = params()
+    lay, rack, loc = small_site(p, positions=270, chargers=1)
+    d = simulate.Day(boxes([(9000, 1, [(5, 1)])]), loc, rack, lay, 3, p, 1)
+    d.env.run(until=10)                                               # nobody has work yet: three robots asleep, all full, no plug taken
+    d.asleep[1] = (0.0, True, 100.0)
+    d.chargers.request()
+    d.free_a_plug()
+    assert [q.triggered for q in d.nap] == [False, True, False] and d.nap[1] not in d.sleeping
 
 
 def test_borrowed_products_get_a_free_place():
@@ -153,6 +177,9 @@ def test_a_grown_day_is_made_of_real_orders():
     base = simulate.boxes_of_day(w, d)
     assert same["sku"] == base["sku"] and same["t"] == base["t"]
     assert set(base["order"]) <= set(more["order"]) and len(base["order"]) <= len(more["order"]) <= len(twice["order"])
+    for q in range(28):
+        ids = site.grown_day(q, 2.0)["order"]
+        assert len(set(ids)) == len(ids)                              # one box per order here, and no order twice
     lines = w.day_lines()
     assert len(twice["sku"]) == lines[d] + min((int(lines[q]) for q in range(28) if q != d), key=lambda v: abs(v - lines[d]))
     assert all(a <= b for a, b in zip(more["t"], more["t"][1:]))

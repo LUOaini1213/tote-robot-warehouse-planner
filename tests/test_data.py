@@ -35,4 +35,4 @@ def test_every_parameter_says_where_it_comes_from():
     used = {i for q in load_param_table().values() for i in q["source"].split()}
     texts = "".join(p.read_text(encoding="utf-8") for p in (ROOT / "templates").glob("*"))
     for i in src:
-        assert i in used or i in texts or i == "S01", f"{i} is listed but never used"
+        assert i in used or i in texts or i in ("S01", "M02", "M04"), f"{i} is listed but never used"  # the orders; same pages as M01 and M03

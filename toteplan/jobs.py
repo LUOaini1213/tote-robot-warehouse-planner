@@ -44,7 +44,7 @@ def site_for(job: dict):
 
 
 def run_job(job: dict) -> dict:
-    """job: kind 'robot' or 'manual'; positions, aisles, stations, chargers, robots | pickers, policy;
+    """job: kind 'robot' or 'manual'; positions, aisles, stations, refills, chargers, robots | pickers, policy;
     busiest (None = every day), grow, close_h, part, seed, stock, params."""
     from .runs import report
 
@@ -52,7 +52,7 @@ def run_job(job: dict) -> dict:
     days = site.busiest(job.get("busiest"))
     n = len(site.w.sim_days())
     if job["kind"] == "robot":
-        lay = L.robot_layout(job["positions"], job["aisles"], job["stations"], job["chargers"], p)
+        lay = L.robot_layout(job["positions"], job["aisles"], job["stations"], job["chargers"], p, job.get("refills", 1))
         rows = site.robot_days(lay, job["robots"], days, grow=job.get("grow", 1.0), close_h=job.get("close_h", CLOSE_H))
     else:
         from .planner import manual_shape

@@ -492,6 +492,11 @@
     "formula": 5058.0
    },
    {
+    "volume": 1.5,
+    "counted": 6258,
+    "formula": 6359.9
+   },
+   {
     "volume": 2,
     "counted": 7499,
     "formula": 7661.81
@@ -500,11 +505,6 @@
     "volume": 3,
     "counted": 10017,
     "formula": 10265.6
-   },
-   {
-    "volume": 5,
-    "counted": 15139,
-    "formula": 15473.2
    }
   ]
  },
@@ -517,5 +517,13 @@
   "season_ratio": 1.42211,
   "skus": 3268,
   "spare_per_sku": 0.750977
+ },
+ "busiest_hour": {
+  "day": "2010-01-11",
+  "hour": 9,
+  "lines": 1680,
+  "orders": 11,
+  "big_orders": 8,
+  "big_share": 0.953571
  }
 }

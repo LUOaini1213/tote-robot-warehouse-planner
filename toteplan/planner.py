@@ -87,9 +87,9 @@ def evaluate(x: dict) -> dict:
     # 5. stations
     r["t_station"] = x["t_tote"] / x["hits"] + x["t_line"] + x["t_unit"] * (x["units_line"] - 1)
     r["stations"] = int(x.get("stations") or max(1, up(r["flow"] * r["t_station"] / 3600 / x["station_util"])))
-    r["refill_stations"] = 1
+    r["refill_stations"] = max(1, up(r["refills_day"] * r["peak"] * x["t_refill"] / 3600 / r["hours"] / x["station_util"]))
     # 6. floor area, same way of counting for both warehouses
-    lay = L.robot_layout(r["positions_needed"], r["aisles"], r["stations"], r["chargers"], x)
+    lay = L.robot_layout(r["positions_needed"], r["aisles"], r["stations"], r["chargers"], x, r["refill_stations"])
     r["area"] = lay["area"]
     man = manual_shape(r["positions_needed"], x)
     r["manual_aisles"], r["manual_area"] = man["aisles"], man["area"]
@@ -99,7 +99,7 @@ def evaluate(x: dict) -> dict:
     r["manual_h"] = (x["lines_day"] / x["manual_rate"]
                      + r["refills_day"] * (x["t_refill"] + x["t_refill_walk"]) / 3600) / x["paid_ratio"]
     # 8. money
-    r["equip"] = (r["robots"] * x["price_robot"] + (r["stations"] + 1) * x["price_station"]
+    r["equip"] = (r["robots"] * x["price_robot"] + (r["stations"] + r["refill_stations"]) * x["price_station"]
                   + r["chargers"] * x["price_charger"])
     r["racks"] = r["positions"] * x["price_position"]
     r["invest"] = (r["equip"] + r["racks"]) * (1 + x["install"]) + x["price_software"]

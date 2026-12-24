@@ -78,8 +78,8 @@ class Day:
         self.slot_aisle, self.slot_y, self.slot_lift = rack.aisle.tolist(), rack.y.tolist(), rack.lift.tolist()
         self.aisles = [simpy.Resource(env, 1) for _ in range(lay["aisles"])]
         self.stations = [Station(env, x) for x in lay["station_x"]]
-        self.refill = Station(env, lay["refill_x"], refill=True)
-        self.all = [*self.stations, self.refill]
+        self.refills = [Station(env, x, refill=True) for x in lay["refill_x"]]
+        self.all = [*self.stations, *self.refills]
         self.chargers = simpy.Resource(env, max(1, lay["chargers"]))
         self.queue = deque()
         self.sleeping: deque = deque()
@@ -150,7 +150,7 @@ class Day:
         gap = 9 * 3600 / len(refills)
         for sku in refills:
             r = Request(sku, self.env.now)
-            self.refill.waiting.append(r)
+            min(self.refills, key=lambda q: len(q.waiting) + q.ahead).waiting.append(r)
             self.wake(1)
             yield self.env.timeout(gap)
 
@@ -213,9 +213,9 @@ class Day:
     def choose(self):
         """(station, [(request, slot)]) for the next trip, or None."""
         open_st = [s for s in self.stations if s.waiting and s.ahead < AHEAD]
-        r = self.refill
-        if r.waiting and r.ahead < AHEAD and (not open_st or self.env.now - r.waiting[0].born > REFILL_MAX_WAIT):
-            open_st = [r]
+        due = [s for s in self.refills if s.waiting and s.ahead < AHEAD]
+        if due and (not open_st or any(self.env.now - s.waiting[0].born > REFILL_MAX_WAIT for s in due)):
+            open_st = due
         for s in sorted(open_st, key=lambda q: (q.ahead, q.waiting[0].born)):
             room = min(self.p["carry"], AHEAD - s.ahead)
             seed, near = None, []
@@ -462,6 +462,6 @@ def summarise(day: Day, boxes: dict, close_h: float = CLOSE_H) -> dict:
         "lines_done": day.lines_done, "blocked": day.blocked,
         "end": day.env.now, "robot_seconds": total, "clock_gap": max((abs(sum(a.values()) - day.env.now) for a in day.acct), default=0.0),
         "picker_busy": [s.busy for s in day.stations],
-        "refill_busy": day.refill.busy, "shelf_peak": max(s.peak for s in day.stations),
+        "refill_busy": sum(s.busy for s in day.refills), "shelf_peak": max(s.peak for s in day.stations),
     })
     return out

@@ -20,6 +20,23 @@ def load(name: str) -> dict:
 
 
 # ---- 1. demand -------------------------------------------------------------------------------------
+BIG_ORDER = 150
+
+
+def busiest_hour(w) -> dict:
+    """Where the lines of the busiest hour came from."""
+    n, hour = np.diff(w.box_ptr), (w.box_t // 3600).astype(int)
+    open_ = w.box_t > 0
+    key = w.box_day * 100 + hour
+    top = int(np.argmax(np.bincount(key[open_], weights=n[open_])))
+    here = open_ & (key == top)
+    _, inv = np.unique(w.box_order[here], return_inverse=True)
+    per = np.bincount(inv, weights=n[here])
+    big = per[per >= BIG_ORDER]
+    return {"day": w.days[top // 100], "hour": demand.OPEN_H + top % 100, "lines": int(per.sum()), "orders": len(per), "big_orders": len(big),
+            "big_share": float(big.sum() / per.sum())}
+
+
 def step_demand() -> None:
     """What the first year of orders asks for."""
     p = load_params()
@@ -39,8 +56,9 @@ def step_demand() -> None:
         "peak_1": d["needed_pace"]["p95"] * H / mean_lines, "peak_2": d["needed_pace_two_shifts"]["p95"] * 16 / mean_lines,
         "season_ratio": recent_units / mean_units, "skus": top["products"], "spare_per_sku": (top["totes"] - stock) / top["products"]}
     # the short formula for tote positions against the real count, at other volumes
+    d["busiest_hour"] = busiest_hour(w)
     d["storage"]["formula_check"] = []
-    for k in (1, 2, 3, 5):
+    for k in (1, 1.5, 2, 3):
         real = max(r["totes"] for r in demand.storage_need(w, p["cover_days"] * k, p["units_tote"]))
         d["storage"]["formula_check"].append({"volume": k, "counted": real, "formula": stock * k + d["inputs"]["spare_per_sku"] * top["products"]})
     write_json(RESULTS / "demand.json", d)
@@ -231,7 +249,7 @@ def step_plans() -> None:
 
 # ---- 7. two shifts, bigger volumes -----------------------------------------------------------------
 def step_scale() -> None:
-    """Does the formula still hold with two shifts, and at three and five times the volume?"""
+    """Does the formula still hold with two shifts, and at two and three times the volume?"""
     x, p = inputs(), load_params()
     w = demand.prepare("design")
     pos = load("demand")["storage"]["positions_needed"]
@@ -248,16 +266,17 @@ def step_scale() -> None:
                                   "invest": c["invest"]})
     ok = [t for t in out["two_shifts"] if t["pass_rate"] >= PASS]
     out["two_shifts_chosen"] = min(ok, key=lambda t: t["total"]) if ok else None
-    for k in (3, 5):                                    # how many robots does the simulation want where the formula was never fitted?
+    for k in (2, 3):                                    # how many robots does the simulation want where the formula was never fitted?
         x_k = {**x, "lines_day": x["lines_day"] * k}
         f = evaluate(x_k)
         need = runs.positions_needed(w, p, k)
-        tries = [up(f["robots"] * q) for q in (1, 1.08, 1.16, 1.24)]
+        tries = [f["robots"] + q for q in range(4)]
         jobs = [{"kind": "robot", "positions": need, "aisles": f["aisles"], "stations": f["stations"], "chargers": chargers_for(n, p), "robots": n,
-                 "busiest": BUSY, "grow": float(k), "stock": float(k)} for n in tries]
+                 "refills": f["refill_stations"], "busiest": BUSY, "grow": float(k), "stock": float(k)} for n in tries]
         rows = [{"robots": n, "pass_rate": r["pass_rate"], "payback": evaluate({**x_k, "robots": n})["payback"]} for n, r in zip(tries, run_jobs(jobs))]
         enough = next((r for r in rows if r["pass_rate"] >= PASS), None)
-        out["volume"].append({"volume": k, "lines_day": x_k["lines_day"], "aisles": f["aisles"], "stations": f["stations"], "formula_robots": f["robots"],
+        out["volume"].append({"volume": k, "lines_day": x_k["lines_day"], "aisles": f["aisles"], "stations": f["stations"],
+                              "refill_stations": f["refill_stations"], "formula_robots": f["robots"],
                               "tries": rows, "enough": enough, "positions_formula": f["positions_needed"], "positions_counted": need})
     write_json(RESULTS / "scale.json", out)
 
@@ -324,9 +343,10 @@ def step_sensitivity() -> None:
     for k in keys:
         a, b = (evaluate({**x, **({k: table[k][side]} if k == "t_unit" else {}), "manual_rate": rate}) for side, rate in zip(("low", "high"), rates[k]))
         swings.append({"key": k, "low": table[k]["low"], "high": table[k]["high"], "robots": [a["robots"], b["robots"]], "payback": [a["payback"], b["payback"]],
-                       "extra_cost": [extra(a), extra(b)], "width": abs(extra(a) - extra(b)), "base_extra_cost": extra(base), "manual_rate": rates[k]})
-    for k, (lo, hi) in {"lines_day": (x["lines_day"] * 0.5, x["lines_day"] * 2)}.items():
-        swings += cost.swing(x, {k: (lo, hi)})
+                       "extra_cost": [extra(a), extra(b)], "width": abs(extra(a) - extra(b)), "base_extra_cost": extra(base), "manual_rate": rates[k],
+                       "part_of": None if k == "t_unit" else "manual_rate"})
+    # the picking rate of the people as one number: the public benchmark of 80 to 120 lines per paid hour (S08)
+    swings += cost.swing(x, {"lines_day": (x["lines_day"] * 0.5, x["lines_day"] * 2), "manual_rate": (80 / x["paid_ratio"], 120 / x["paid_ratio"])})
     swings.sort(key=lambda r: -r["width"])
     slow, fast = min(min(v) for v in rates.values()), max(max(v) for v in rates.values())
     many = {**{k: v for k, v in ranges.items()}, "manual_rate": (slow, fast)}
@@ -334,7 +354,7 @@ def step_sensitivity() -> None:
            "all_at_once": cost.draw_many(x, many, 4000, 11, integers=("carry",)),
            "all_at_once_double_volume": cost.draw_many({**x, "lines_day": 2 * x["lines_day"]}, many, 4000, 11, integers=("carry",))}
     # when would it be worth it? picking rate of the people x volume, for one and two shifts
-    vol, rate = (0.5, 1, 2, 3, 5), (40, 50, 60, 80, 100, 120, 140)
+    vol, rate = (0.5, 1, 1.5, 2, 3), (40, 50, 60, 80, 100, 120, 140)
     grid = {}
     for name, sh in (("one_shift", {}), ("two_shifts", {"shifts": 2, "hours_shift": 8})):
         grid[name] = [[evaluate({**x, **sh, "lines_day": x["lines_day"] * v, "manual_rate": q})["payback"] for v in vol] for q in rate]
