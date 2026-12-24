@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>料箱机器人仓方案书</title><style>@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#dfe3e8;color:#1c232b;font:10.2pt/1.55 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Segoe UI",sans-serif}
+.page{width:210mm;height:297mm;margin:8mm auto;background:#fff;padding:14mm 15mm 12mm;position:relative;overflow:hidden;break-after:page}
+.page:last-child{break-after:auto}
+@media print{body{background:#fff}.page{margin:0}}
+h1{font-size:19pt;line-height:1.25;margin:0 0 1mm}
+h2{font-size:12.2pt;margin:4.4mm 0 1.4mm;color:#174a80}
+p{margin:0 0 1.8mm}
+ul,ol{margin:0 0 1.6mm;padding-left:5.2mm}
+li{margin:0 0 .9mm}
+.lead{color:#5c6570;margin-bottom:3mm}
+.box{border-left:1.2mm solid #257de0;background:#f1f6fd;padding:2.6mm 4mm;margin:2mm 0 3mm}
+.box p:last-child{margin:0}
+.big{font-size:14pt;font-weight:650}
+table{border-collapse:collapse;width:100%;margin:1mm 0 2mm;font-size:9.4pt}
+th,td{padding:1.15mm 2mm;border-bottom:.2mm solid #d9dee4;text-align:right;vertical-align:top}
+th{color:#5c6570;font-weight:500}
+th:first-child,td:first-child{text-align:left}
+td{font-variant-numeric:tabular-nums}
+.t td,.t th{text-align:left}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.cols>*{min-width:0}
+img{display:block;max-width:100%}
+.fig{border:.2mm solid #d9dee4;border-radius:1.5mm;padding:1.5mm;align-self:start}
+.cap{font-size:8.6pt;color:#5c6570;margin:1mm 0 0}
+.foot{position:absolute;left:15mm;right:15mm;bottom:7mm;font-size:8pt;color:#6b7580;display:flex;justify-content:space-between}
+.src{font-size:8pt;color:#5c6570;line-height:1.4;word-break:break-all}
+.src li{margin-bottom:.4mm}
+svg text{font-family:inherit}
+.en{font-size:9.6pt;line-height:1.48}
+.en table{font-size:9pt}
+.en h2{margin:3.6mm 0 1.1mm}
+</style></head><body>
+<div class="page">
+<h1>料箱机器人仓方案书</h1>
+<p class="lead">客户：一家英国批发零售商（示例，用公开的真实订单做）　方案：Wenjie Luo　2026-12-24</p>
+<div class="box">
+<p class="big">按现在的单量，不建议买断这套系统。</p>
+<p>它做得到：7 台机器人、2 个拣货台，第一年里 95.3% 的日子能把 16 点前到的订单在 18 点前拣完。但它不划算：一次要投 53.5 万英镑（约 487 万元），每年只省 2.4 万英镑，22 年才回本，设备按 8 年算早就该换了。</p>
+<p>先做一件花钱很少的事：把热销商品搬到离起点最近的通道。同样的人，一小时能多拣 9%，一年省约 0.6 万英镑。等第六节里的条件变了，再来谈机器人。</p>
+</div>
+<h2>一、你们的订单长什么样</h2>
+<div class="cols"><div>
+<table><tr><th></th><th>平均</th><th>忙日</th><th>最忙</th></tr>
+<tr><td>一天多少张订单</td><td>63</td><td>107</td><td>135</td></tr>
+<tr><td>一天多少订单行</td><td>1,548</td><td>2,920</td><td>3,687</td></tr>
+<tr><td>一小时多少订单行</td><td>150</td><td>424</td><td>1,680</td></tr></table>
+<p class="cap">第一年 299 个营业日。订单里每种商品算一行。忙日：95% 的日子（或小时）都不超过这个数。</p>
+</div><div><svg viewBox="0 0 330 118" width="100%" role="img" aria-label="一天里订单行几点到"><path d="M9.0 98V94.2q0 -3 3 -3h20.4q3 0 3 3V98z" fill="#257de0"/><text x="22.2" y="86.2" font-size="9.5" text-anchor="middle" fill="#1c232b">1%</text><text x="22.2" y="111" font-size="9" text-anchor="middle" fill="#5c6570">8:00</text><path d="M41.4 98V67.3q0 -3 3 -3h20.4q3 0 3 3V98z" fill="#257de0"/><text x="54.6" y="111" font-size="9" text-anchor="middle" fill="#5c6570">9:00</text><path d="M73.8 98V59.3q0 -3 3 -3h20.4q3 0 3 3V98z" fill="#257de0"/><text x="87.0" y="111" font-size="9" text-anchor="middle" fill="#5c6570">10:00</text><path d="M106.2 98V40.0q0 -3 3 -3h20.4q3 0 3 3V98z" fill="#257de0"/><text x="119.4" y="111" font-size="9" text-anchor="middle" fill="#5c6570">11:00</text><path d="M138.6 98V23.0q0 -3 3 -3h20.4q3 0 3 3V98z" fill="#257de0"/><text x="151.8" y="15.0" font-size="9.5" text-anchor="middle" fill="#1c232b">16%</text><text x="151.8" y="111" font-size="9" text-anchor="middle" fill="#5c6570">12:00</text><path d="M171.0 98V25.2q0 -3 3 -3h20.4q3 0 3 3V98z" fill="#257de0"/><text x="184.2" y="111" font-size="9" text-anchor="middle" fill="#5c6570">13:00</text><path d="M203.4 98V29.8q0 -3 3 -3h20.4q3 0 3 3V98z" fill="#257de0"/><text x="216.6" y="111" font-size="9" text-anchor="middle" fill="#5c6570">14:00</text><path d="M235.8 98V46.3q0 -3 3 -3h20.4q3 0 3 3V98z" fill="#257de0"/><text x="249.0" y="111" font-size="9" text-anchor="middle" fill="#5c6570">15:00</text><path d="M268.2 98V64.2q0 -3 3 -3h20.4q3 0 3 3V98z" fill="#257de0"/><text x="281.4" y="111" font-size="9" text-anchor="middle" fill="#5c6570">16:00</text><path d="M300.6 98V72.6q0 -3 3 -3h20.4q3 0 3 3V98z" fill="#257de0"/><text x="313.8" y="64.6" font-size="9.5" text-anchor="middle" fill="#1c232b">6%</text><text x="313.8" y="111" font-size="9" text-anchor="middle" fill="#5c6570">17:00</text><line x1="6" x2="330" y1="98" y2="98" stroke="#d9dee4"/></svg><p class="cap">一天里订单行几点到（占全天的比例）</p></div></div>
+<ul>
+<li>一张订单平均 24 行，一行 7.1 件。卖得最好的两成商品占了 67% 的订单行。</li>
+<li>一行要 60 件以上的大单只占 2.5% 的行，却占 42% 的件数。这些走整箱区，不进机器人系统。</li>
+<li>拣货区平均每天要补 183 个料箱，忙日 323 个。</li>
+</ul>
+<h2>二、按哪个高峰配设备</h2>
+<table><tr><th>按什么配</th><th>一小时多少行</th><th>机器人</th><th>拣货台</th><th>投资（万英镑）</th><th>第一年按时做完的日子</th></tr>
+<tr><td>平均一小时</td><td>150</td><td>4</td><td>1</td><td>42.1</td><td>66.9%</td></tr>
+<tr><td><b>忙日来得及做完的速度（采用）</b></td><td>328</td><td>7</td><td>2</td><td>53.5</td><td>95.3%</td></tr>
+<tr><td>95% 的小时都不超过的数</td><td>424</td><td>9</td><td>3</td><td>61.8</td><td>99.7%</td></tr>
+<tr><td>最忙的一小时</td><td>1,680</td><td>44</td><td>9</td><td>194.0</td><td>投资太大，没有算</td></tr></table>
+<p>最忙的那一小时来了 1,680 行，其中 95% 来自 8 张 150 行以上的大订单，不用当场拣完，晚一点补上就行。照它买设备，投资是采用方案的三倍多。</p>
+<h2>三、三个档次，各自什么时候不够用</h2>
+<table><tr><th></th><th>机器人</th><th>拣货台</th><th>料箱位</th><th>投资（万英镑）</th><th>第一年按时</th><th>第二年按时</th><th>什么时候不够用</th></tr>
+<tr><td>基础</td><td>5</td><td>2</td><td>6,300</td><td>47.0</td><td>83.6%</td><td>83.0%</td><td>一天超过 1,729 行</td></tr>
+<tr><td>推荐</td><td>7</td><td>2</td><td>6,300</td><td>53.5</td><td>95.3%</td><td>92.1%</td><td>一天超过 2,673 行</td></tr>
+<tr><td>预留增长</td><td>11</td><td>3</td><td>7,560</td><td>71.7</td><td>100%</td><td>100%</td><td>单量超过现在的 1.5 倍</td></tr></table>
+<div class="foot"><span>示例方案，用公开数据和公开参数做。设备价钱是假设，不是报价。</span><span>1 / 2</span></div>
+</div>
+
+<div class="page">
+<h2 style="margin-top:0">四、如果一定要上，配这些</h2>
+<div class="cols" style="grid-template-columns:66mm 1fr"><div class="fig"><svg viewBox="-0.4 -1.9 30.1 32.1" width="100%" role="img" aria-label="平面示意图"><rect x="0.00" y="0.00" width="27.00" height="27.50" fill="none" stroke="#1c232b" stroke-width="0.12"/><rect x="1.05" y="16.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="1.05" y="13.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="1.05" y="11.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="1.05" y="8.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="1.05" y="6.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="1.05" y="3.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="1.05" y="1.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="2.80" y="16.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="2.80" y="13.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="2.80" y="11.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="2.80" y="8.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="2.80" y="6.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="2.80" y="3.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="2.80" y="1.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="3.55" y="16.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="3.55" y="13.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="3.55" y="11.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="3.55" y="8.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="3.55" y="6.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="3.55" y="3.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="3.55" y="1.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="5.30" y="16.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="5.30" y="13.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="5.30" y="11.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="5.30" y="8.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="5.30" y="6.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="5.30" y="3.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="5.30" y="1.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="6.05" y="16.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="6.05" y="13.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="6.05" y="11.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="6.05" y="8.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="6.05" y="6.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="6.05" y="3.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="6.05" y="1.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="7.80" y="16.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="7.80" y="13.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="7.80" y="11.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="7.80" y="8.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="7.80" y="6.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="7.80" y="3.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="7.80" y="1.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="8.55" y="16.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="8.55" y="13.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="8.55" y="11.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="8.55" y="8.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="8.55" y="6.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="8.55" y="3.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="8.55" y="1.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="10.30" y="16.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="10.30" y="13.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="10.30" y="11.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="10.30" y="8.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="10.30" y="6.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="10.30" y="3.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="10.30" y="1.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="11.05" y="16.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="11.05" y="13.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="11.05" y="11.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="11.05" y="8.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="11.05" y="6.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="11.05" y="3.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="11.05" y="1.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="12.80" y="16.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="12.80" y="13.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="12.80" y="11.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="12.80" y="8.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="12.80" y="6.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="12.80" y="3.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="12.80" y="1.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="13.55" y="16.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="13.55" y="13.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="13.55" y="11.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="13.55" y="8.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="13.55" y="6.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="13.55" y="3.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="13.55" y="1.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="15.30" y="16.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="15.30" y="13.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="15.30" y="11.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="15.30" y="8.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="15.30" y="6.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="15.30" y="3.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="15.30" y="1.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="16.05" y="16.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="16.05" y="13.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="16.05" y="11.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="16.05" y="8.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="16.05" y="6.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="16.05" y="3.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="16.05" y="1.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="17.80" y="16.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="17.80" y="13.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="17.80" y="11.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="17.80" y="8.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="17.80" y="6.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="17.80" y="3.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="17.80" y="1.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="18.55" y="16.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="18.55" y="13.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="18.55" y="11.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="18.55" y="8.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="18.55" y="6.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="18.55" y="3.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="18.55" y="1.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="20.30" y="16.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="20.30" y="13.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="20.30" y="11.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="20.30" y="8.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="20.30" y="6.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="20.30" y="3.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="20.30" y="1.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="21.05" y="16.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="21.05" y="13.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="21.05" y="11.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="21.05" y="8.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="21.05" y="6.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="21.05" y="3.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="21.05" y="1.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="22.80" y="16.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="22.80" y="13.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="22.80" y="11.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="22.80" y="8.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="22.80" y="6.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="22.80" y="3.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="22.80" y="1.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="23.55" y="16.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="23.55" y="13.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="23.55" y="11.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="23.55" y="8.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="23.55" y="6.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="23.55" y="3.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="23.55" y="1.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="25.30" y="16.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="25.30" y="13.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="25.30" y="11.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="25.30" y="8.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="25.30" y="6.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="25.30" y="3.55" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="25.30" y="1.05" width="0.65" height="2.40" fill="#8fb0d6"/><rect x="2.97" y="22.50" width="3.40" height="0.80" fill="#9aa5b1"/><text x="4.67" y="24.90" font-size="1.0" text-anchor="middle" fill="#1c232b">补货台</text><rect x="10.30" y="22.50" width="3.40" height="0.80" fill="#00a888"/><text x="12.00" y="24.90" font-size="1.0" text-anchor="middle" fill="#1c232b">拣货台</text><rect x="17.63" y="22.50" width="3.40" height="0.80" fill="#00a888"/><text x="19.33" y="24.90" font-size="1.0" text-anchor="middle" fill="#1c232b">拣货台</text><rect x="24.65" y="22.70" width="1.20" height="2.30" fill="none" stroke="#d28e05" stroke-width="0.1"/><rect x="23.15" y="22.70" width="1.20" height="2.30" fill="none" stroke="#d28e05" stroke-width="0.1"/><text x="24.50" y="26.40" font-size="1.0" text-anchor="middle" fill="#1c232b">充电</text><rect x="24.78" y="22.94" width="0.95" height="1.73" rx="0.2" fill="#f47230"/><rect x="23.28" y="22.94" width="0.95" height="1.73" rx="0.2" fill="#f47230"/><rect x="4.28" y="16.44" width="0.95" height="1.73" rx="0.2" fill="#f47230"/><rect x="9.28" y="16.44" width="0.95" height="1.73" rx="0.2" fill="#f47230"/><rect x="14.28" y="16.44" width="0.95" height="1.73" rx="0.2" fill="#f47230"/><rect x="19.28" y="16.44" width="0.95" height="1.73" rx="0.2" fill="#f47230"/><rect x="24.28" y="16.44" width="0.95" height="1.73" rx="0.2" fill="#f47230"/><text x="13.50" y="-0.60" font-size="1.0" text-anchor="middle" fill="#1c232b">27.0 米</text><text transform="translate(28.50 13.75) rotate(90)" font-size="1" text-anchor="middle" fill="#1c232b">27.5 米</text><text x="0.00" y="29.00" font-size="0.95" text-anchor="start" fill="#5c6570">蓝色是货架，橙色是机器人。带尺寸的图在 drawings/。</text></svg></div><div>
+<table><tr><th>项目</th><th>数量</th></tr>
+<tr><td>料箱位（140 组货架，9 层）</td><td>6,300 个</td></tr><tr><td>机器人</td><td>7 台</td></tr>
+<tr><td>拣货台，另加补货台</td><td>2 个，1 个</td></tr><tr><td>充电桩</td><td>2 个</td></tr>
+<tr><td>场地（不含整箱区和打包区）</td><td>27.0 × 27.5 米</td></tr></table>
+<p><b>做得完吗？</b>用你们第一年每一天的真实订单在电脑里放了一遍：299 天里有 14 天没赶上，最晚的一天 21:17 才拣完。一张订单从到仓到拣完，一半在 9 分钟以内。</p>
+<p><b>第二年呢？</b>方案定好以后，再拿第二年的真实订单只放一次：92.1% 的日子按时做完，没有达到事先定的 95%。它只按第一年的单量配，没有余量：没赶上的 24 天里，有 20 天在单量大涨的 2011 年 9 月以后。预留增长方案在第二年是 100%，够用。</p>
+</div></div>
+<h2>五、和人工仓比一比</h2>
+<table><tr><th>推荐方案，同样的订单、同样的存货</th><th>机器人仓</th><th>人工仓（热销品放近处）</th></tr>
+<tr><td>场地</td><td>743 平方米</td><td>1,125 平方米</td></tr>
+<tr><td>每天付薪工时（拣货、补货、看护）</td><td>11.7 小时</td><td>19.3 小时</td></tr>
+<tr><td>每年：人工 / 租金（万英镑）</td><td>5.7 / 3.8</td><td>9.4 / 5.7</td></tr>
+<tr><td>每年：维护和软件 / 电费（万英镑）</td><td>3.1 / 0.1</td><td>0 / 0</td></tr>
+<tr><td><b>每年合计（万英镑）</b></td><td><b>12.7</b></td><td><b>15.1</b></td></tr>
+<tr><td>一次投入（万英镑）</td><td>53.5</td><td>0（现有货架）</td></tr>
+<tr><td>8 年一共花（万英镑）</td><td>154.9</td><td>121.0</td></tr></table>
+<h2>六、什么时候再来谈</h2>
+<ul>
+<li><b>人工拣得慢</b>：别的不变，一个人一小时拣不到 78 行，8 年内能回本；拣不到 57 行，5 年内能回本。模型里你们是 123 行，请先在现场量一次。</li>
+<li><b>人工变贵</b>：时薪从 12.71 英镑涨到 27 英镑以上，8 年内能回本。</li>
+<li><b>多开一班</b>：订单可以晚上拣、第二天早上发的话，4 台机器人就够，15 年回本。单靠这一条还不够，要和上面两条一起看。</li>
+<li>只是单量变大没有用：机器人要跟着加，回本年数差不多。</li>
+</ul>
+<h2>七、还没核实的，和要请你们给的</h2>
+<ul>
+<li>商品的尺寸和重量（现在假设一个料箱装 60 件）；人工一小时实际拣多少行；现在的工资、租金和班次。</li>
+<li>场地的净高、地面平整和承重、消防要求。图纸还没有按这些核对。</li>
+<li>机器人、货架、软件的正式报价。现在按一台 2.8 万英镑（1.7 到 4.5 万）估，全部是假设。</li>
+</ul>
+<div class="foot"><span>计算过程、参数来源、图纸和可以自己改数的测算表都在同一个仓库里。</span><span>2 / 2</span></div>
+</div>
+</body></html>

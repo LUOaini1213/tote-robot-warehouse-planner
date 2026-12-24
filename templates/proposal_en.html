@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Tote-robot warehouse: proposal</title><style>/*DOC_CSS*/</style></head><body class="en">
+<div class="page">
+<h1>Tote-robot warehouse: proposal</h1>
+<p class="lead">Client: a UK wholesale and online retailer (example on real, public order data) &nbsp; Wenjie Luo &nbsp; 2026-12-24</p>
+<div class="box">
+<p class="big">At today's volume we do not recommend buying the system.</p>
+<p>It would do the job: {{r_robots}} robots and {{r_stations}} picking stations finish all orders received by 16:00 before 18:00 on {{r_pass1}} of the days in year one. But it does not pay: the investment is about £{{r_invest_k}}k, the yearly saving only £{{saving_k}}k, so the payback is {{payback}} years. We assume the equipment lasts {{life}} years.</p>
+<p>Do something much cheaper first: move the best sellers to the aisles next to the start point. The same people then pick {{place_gain}} more lines per hour, worth about £{{place_saving_k}}k a year. Section 6 says what would have to change before robots make sense.</p>
+</div>
+<h2>1. What your orders look like</h2>
+<div class="cols"><div>
+<table><tr><th></th><th>Average</th><th>Busy</th><th>Maximum</th></tr>
+<tr><td>Orders per day</td><td>{{orders_day}}</td><td>{{orders_day_p95}}</td><td>{{orders_day_max}}</td></tr>
+<tr><td>Order lines per day</td><td>{{day_mean}}</td><td>{{day_p95}}</td><td>{{day_max}}</td></tr>
+<tr><td>Order lines per hour</td><td>{{hour_mean}}</td><td>{{hour_p95}}</td><td>{{hour_max}}</td></tr></table>
+<p class="cap">Year one, {{days1}} trading days. One product in one order is one line. Busy: 95% of the days (or hours) stay below this.</p>
+</div><div>{{svg_hours}}<p class="cap">When order lines arrive (share of the day, by hour)</p></div></div>
+<ul>
+<li>An average order has {{per_order}} lines of {{units_line}} units. The top fifth of the products makes up {{top20}} of the lines.</li>
+<li>Lines of 60 units or more ({{bulk_lines}} of the lines, {{bulk_units}} of the units) go to a bulk area, not to the robots.</li>
+<li>The picking area needs {{refills}} refilled totes on an average day and {{refills_p95}} on a busy one.</li>
+</ul>
+<h2>2. Which peak to design for</h2>
+<table><tr><th>Design basis</th><th>Lines / hour</th><th>Robots</th><th>Stations</th><th>Investment, £k</th><th>Days on time</th></tr>
+<tr><td>Average hour</td><td>{{basis0_flow}}</td><td>{{basis0_robots}}</td><td>{{basis0_stations}}</td><td>{{basis0_invest_k}}</td><td>{{basis0_pass}}</td></tr>
+<tr><td><b>Pace that finishes a busy day (used)</b></td><td>{{basis2_flow}}</td><td>{{basis2_robots}}</td><td>{{basis2_stations}}</td><td>{{basis2_invest_k}}</td><td>{{basis2_pass}}</td></tr>
+<tr><td>Rate that 95% of hours stay below</td><td>{{basis3_flow}}</td><td>{{basis3_robots}}</td><td>{{basis3_stations}}</td><td>{{basis3_invest_k}}</td><td>{{basis3_pass}}</td></tr>
+<tr><td>Busiest hour of the year</td><td>{{basis4_flow}}</td><td>{{basis4_robots}}</td><td>{{basis4_stations}}</td><td>{{basis4_invest_k}}</td><td>not simulated</td></tr></table>
+<p>In the busiest hour {{hour_max}} lines came in, {{big_share}} of them from {{big_orders}} orders with {{big_size}} or more lines each. They can be picked a little later. Buying for that hour would cost more than three times as much.</p>
+<h2>3. Three sizes, and when each stops being enough</h2>
+<table><tr><th>Size</th><th>Robots</th><th>Stations</th><th>Positions</th><th>£k</th><th>On time, yr 1</th><th>On time, yr 2</th><th>Not enough at</th></tr>
+<tr><td>Basic</td><td>{{b_robots}}</td><td>{{b_stations}}</td><td>{{b_positions}}</td><td>{{b_invest_k}}</td><td>{{b_pass1}}</td><td>{{b_pass2}}</td><td>over {{b_first_fail}} lines a day</td></tr>
+<tr><td>Recommended</td><td>{{r_robots}}</td><td>{{r_stations}}</td><td>{{r_positions}}</td><td>{{r_invest_k}}</td><td>{{r_pass1}}</td><td>{{r_pass2}}</td><td>over {{r_first_fail}} lines a day</td></tr>
+<tr><td>Room to grow</td><td>{{g_robots}}</td><td>{{g_stations}}</td><td>{{g_positions}}</td><td>{{g_invest_k}}</td><td>{{g_pass1}}</td><td>{{g_pass2}}</td><td>over {{g_volume}} × volume</td></tr></table>
+<div class="foot"><span>Worked example on public data and public parameters. Equipment prices are assumptions, not quotes.</span><span>1 / 2</span></div>
+</div>
+
+<div class="page">
+<h2 style="margin-top:0">4. If you want it anyway: this is the system</h2>
+<div class="cols" style="grid-template-columns:62mm 1fr"><div class="fig">{{svg_plan_en}}</div><div>
+<table><tr><th>Item</th><th>Quantity</th></tr>
+<tr><td>Tote positions ({{r_racks}} rack bays, {{r_levels}} levels)</td><td>{{r_positions}}</td></tr><tr><td>Robots</td><td>{{r_robots}}</td></tr>
+<tr><td>Picking stations, plus refill station</td><td>{{r_stations}} + 1</td></tr><tr><td>Chargers</td><td>{{r_chargers}}</td></tr>
+<tr><td>Floor (without bulk and packing areas)</td><td>{{r_hall_w}} × {{r_hall_d}} m</td></tr></table>
+<p><b>Does it cope?</b> We replayed every day of year one with your real orders. On {{r_fail1}} of {{days1}} days the work was late; the worst day finished at {{r_worst1}}. Half of the orders are picked within {{order_median}} minutes of arriving.</p>
+<p><b>And the year after?</b> With the plan fixed, we replayed year two once: {{r_pass2}} of the days were on time. {{second_verdict_en}}</p>
+</div></div>
+<h2>5. Compared with a manual warehouse</h2>
+<table><tr><th>Recommended plan, same orders, same stock</th><th>Robots</th><th>People (best sellers near the start)</th></tr>
+<tr><td>Floor area</td><td>{{r_area}} m²</td><td>{{m_area}} m²</td></tr>
+<tr><td>Paid hours per day (picking, refilling, robot care)</td><td>{{people_h}}</td><td>{{manual_h}}</td></tr>
+<tr><td>Per year: labour / rent (£k)</td><td>{{robot_labour_k}} / {{robot_rent_k}}</td><td>{{manual_labour_k}} / {{manual_rent_k}}</td></tr>
+<tr><td>Per year: maintenance and software / power (£k)</td><td>{{maintenance_k}} / {{power_k}}</td><td>0 / 0</td></tr>
+<tr><td><b>Total per year (£k)</b></td><td><b>{{robot_year_k}}</b></td><td><b>{{manual_year_k}}</b></td></tr>
+<tr><td>Investment (£k)</td><td>{{r_invest_k}}</td><td>0 (existing shelving)</td></tr>
+<tr><td>Total over {{life}} years (£k)</td><td>{{robot_total_k}}</td><td>{{manual_total_k}}</td></tr></table>
+<h2>6. When to talk again</h2>
+<ul>
+<li><b>Slow manual picking.</b> With everything else unchanged, the system pays back within {{life}} years if one person picks fewer than {{need_manual_rate_life}} lines per working hour, and within 5 years below {{need_manual_rate_5}}. Our model says you reach {{m_rate}}. Please measure it on site.</li>
+<li><b>Dearer labour.</b> Payback within {{life}} years needs an hourly wage of about £{{need_wage_life}} instead of £{{wage}}.</li>
+<li><b>A second shift.</b> If orders may be picked in the evening and leave the next morning, {{two_robots}} robots are enough and the payback drops to {{two_payback_n}} years. Not enough on its own.</li>
+<li>More volume alone does not help: the robots grow with it and the payback stays about the same.</li>
+</ul>
+<h2>7. Not verified yet, and what we need from you</h2>
+<ul>
+<li>Size and weight of the products (we assume 60 units per tote); your real manual picking rate, wages, rent and shifts.</li>
+<li>Clear height, floor flatness and load, fire rules. The drawing has not been checked against them.</li>
+<li>Firm quotes. One robot is taken as £{{price_robot_k}}k (range £{{price_low_k}}k to £{{price_high_k}}k); all equipment prices are assumptions.</li>
+</ul>
+<div class="foot"><span>Calculations, sources, drawing and an editable calculation sheet are in the same repository.</span><span>2 / 2</span></div>
+</div>
+</body></html>

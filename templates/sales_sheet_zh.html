@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>料箱机器人仓：产品要点</title><style>/*DOC_CSS*/</style></head><body>
+<div class="page">
+<h1>料箱机器人仓：产品要点（销售用）</h1>
+<p class="lead">一句话：小车自己到货架上取料箱，送到人面前，人站着拣，不用走路。它省的是走路的时间和场地，不是所有人工。</p>
+<div class="cols"><div>
+<h2>适合这样的客户</h2>
+<ul>
+<li>人工拣得慢：仓大、品种多，一个人干活一小时拣不到 {{need_manual_rate_life}} 行，最好拣不到 {{need_manual_rate_5}} 行。</li>
+<li>每天开两班，或者愿意开两班。机器人一天多干几个小时，投资才摊得开。</li>
+<li>工资高、招人难，或者场地贵、想在老仓里多放货。</li>
+<li>订单以零散拆零为主，单件不大不重，放得进 600 × 400 × 300 毫米的料箱。</li>
+</ul></div><div>
+<h2>不适合这样的客户</h2>
+<ul>
+<li>单量不大、只开一班、仓又小。这次算的客户就是：每天 {{day_mean}} 行，要 {{payback}} 年回本。</li>
+<li>整箱、整托盘出货为主，或者货又大又重。</li>
+<li>一张订单几十行、一车能顺路拣一大批的批发仓：人工本来就不慢。</li>
+<li>只想靠「单量以后会涨」来说服自己的：单量涨到 3 倍，还是要 {{v3_payback}} 年。</li>
+</ul></div></div>
+<h2>上门先问这六个数</h2>
+<table class="t"><tr><th>问什么</th><th>为什么问</th><th>拿这次的客户做参照</th></tr>
+<tr><td>一个人一小时拣多少行（现场量，不听估计）</td><td>对回本影响很大</td><td>模型里 {{m_rate}} 行；{{need_manual_rate_life}} 行以下才有得谈</td></tr>
+<tr><td>一天多少订单行，忙日是平常的几倍</td><td>决定买几台</td><td>平均 {{day_mean}} 行，忙日约 {{peak_ratio}} 倍</td></tr>
+<tr><td>开几班，订单最晚几点要发走</td><td>两班要的机器人少很多</td><td>一班 {{r_robots}} 台，两班 {{two_robots}} 台</td></tr>
+<tr><td>工资、社保、休假加起来，一小时多少钱</td><td>省下来的就是它</td><td>{{hour_cost}} 英镑（英国法定最低时薪起算）</td></tr>
+<tr><td>多少种商品，放几天的货，多大多重</td><td>决定料箱位和货架</td><td>{{products_shelf}} 种，{{r_positions}} 个料箱位</td></tr>
+<tr><td>场地多大、多高、租金多少</td><td>货架能叠多高，省下的地值多少钱</td><td>省 {{area_saved}} 的场地</td></tr></table>
+<h2>客户常问</h2>
+<table class="t"><tr><td style="width:36%"><b>几年能回本？</b></td><td>先量人工速度再算。同样的单量，人工一小时拣 60 行时约 {{grid60}} 年，{{m_rate}} 行时约 {{payback}} 年。</td></tr>
+<tr><td><b>忙的那几天做不完怎么办？</b></td><td>按 95% 的日子配，其余的日子晚一点收工。这次的客户最晚的一天做到 {{r_worst1}}。照最忙的一小时买，投资要到三倍多。</td></tr>
+<tr><td><b>坏了一台会怎样？</b></td><td>会慢一点，不会停。{{r_robots}} 台少一台，按时做完的日子从 {{r_pass1}} 降到 {{one_less}}。</td></tr>
+<tr><td><b>以后单量涨了呢？</b></td><td>货架和场地先留好，机器人以后一台一台加。单量到 {{growth}} 倍，要从 {{r_robots}} 台加到 {{g_robots}} 台，拣货台从 {{r_stations}} 个加到 {{g_stations}} 个。</td></tr>
+<tr><td><b>能不能先租？</b></td><td>可以问，但这次的客户租也不划算：一台一个月的租金要低于约 {{rent_limit}} 英镑才不亏。</td></tr></table>
+<h2>不要这样说</h2>
+<ul>
+<li>不要说「能省一半人」：这里每天付薪工时从 {{manual_h}} 小时降到 {{people_h}} 小时，还要加上维护和软件的钱。</li>
+<li>不要拿设备的最高速度当产量。也不要在没量过人工速度之前承诺回本年限。</li>
+</ul>
+<div class="foot"><span>数字来自一家英国批发零售商的真实订单（公开数据）和电脑仿真；设备价钱是假设，不是报价。</span><span>Wenjie Luo　2026-12-24</span></div>
+</div></body></html>

@@ -1,0 +1,34 @@
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#dfe3e8;color:#1c232b;font:10.2pt/1.55 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Segoe UI",sans-serif}
+.page{width:210mm;height:297mm;margin:8mm auto;background:#fff;padding:14mm 15mm 12mm;position:relative;overflow:hidden;break-after:page}
+.page:last-child{break-after:auto}
+@media print{body{background:#fff}.page{margin:0}}
+h1{font-size:19pt;line-height:1.25;margin:0 0 1mm}
+h2{font-size:12.2pt;margin:4.4mm 0 1.4mm;color:#174a80}
+p{margin:0 0 1.8mm}
+ul,ol{margin:0 0 1.6mm;padding-left:5.2mm}
+li{margin:0 0 .9mm}
+.lead{color:#5c6570;margin-bottom:3mm}
+.box{border-left:1.2mm solid #257de0;background:#f1f6fd;padding:2.6mm 4mm;margin:2mm 0 3mm}
+.box p:last-child{margin:0}
+.big{font-size:14pt;font-weight:650}
+table{border-collapse:collapse;width:100%;margin:1mm 0 2mm;font-size:9.4pt}
+th,td{padding:1.15mm 2mm;border-bottom:.2mm solid #d9dee4;text-align:right;vertical-align:top}
+th{color:#5c6570;font-weight:500}
+th:first-child,td:first-child{text-align:left}
+td{font-variant-numeric:tabular-nums}
+.t td,.t th{text-align:left}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.cols>*{min-width:0}
+img{display:block;max-width:100%}
+.fig{border:.2mm solid #d9dee4;border-radius:1.5mm;padding:1.5mm;align-self:start}
+.cap{font-size:8.6pt;color:#5c6570;margin:1mm 0 0}
+.foot{position:absolute;left:15mm;right:15mm;bottom:7mm;font-size:8pt;color:#6b7580;display:flex;justify-content:space-between}
+.src{font-size:8pt;color:#5c6570;line-height:1.4;word-break:break-all}
+.src li{margin-bottom:.4mm}
+svg text{font-family:inherit}
+.en{font-size:9.6pt;line-height:1.48}
+.en table{font-size:9pt}
+.en h2{margin:3.6mm 0 1.1mm}
