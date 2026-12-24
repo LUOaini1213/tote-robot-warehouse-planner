@@ -192,7 +192,7 @@ const NS = "http://www.w3.org/2000/svg";
 const sv = (tag, a, text) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (text !== undefined) e.textContent = text; return e; };
 const n0 = (v) => Math.round(v).toLocaleString("en-US");
 const n1 = (v) => (Math.round(v * 10) / 10).toFixed(1);
-const pct = (v) => (v * 100).toFixed(v > 0.995 || v < 0.005 ? 1 : 0) + "%";
+const pct = (v) => (v > 0.9995 ? "100%" : (v * 100).toFixed(1) + "%");
 const money = (v) => (v < 0 ? "−" : "") + n1(Math.abs(v) / 1e4) + " 万英镑";
 const rmb = (v) => (v < 0 ? "−" : "") + "约 " + n0(Math.abs(v) * D.fx / 1e4) + " 万元人民币";
 const years = (v) => (v === null || !isFinite(v) ? "回不了本" : v > 100 ? "100 年以上" : n1(v) + " 年");
@@ -362,7 +362,7 @@ const P = ["basic", "recommended", "growth"].map((k) => [k, D.plans[k], D.cost.p
 table($("planTable"), ["", "基础", "推荐", "预留增长"], [
   ["机器人", ...P.map(([, p]) => n0(p.robots) + " 台")], ["拣货台", ...P.map(([, p]) => n0(p.stations) + " 个")], ["充电桩", ...P.map(([, p]) => n0(p.chargers) + " 个")],
   ["料箱位", ...P.map(([, p]) => n0(p.layout.positions) + " 个")], ["占地", ...P.map(([, , c]) => n0(c.area) + " 平方米")], ["一次投入", ...P.map(([, , c]) => money(c.invest))],
-  ["第一年按时做完的日子", ...P.map(([k, p]) => (k === "growth" ? pct(p.growth[0].pass_rate) + "（单量 1.5 倍时）" : pct(p.first_year.pass_rate)))],
+  ["第一年按时做完的日子", ...P.map(([k, p]) => pct(p.first_year.pass_rate) + (k === "growth" ? `（单量 ${p.growth[0].volume} 倍时 ${pct(p.growth[0].pass_rate)}）` : ""))],
   ["第二年按时做完的日子", ...P.map(([k]) => pct(D.check[k].pass_rate))],
   ["什么时候不够用", ...["basic", "recommended", "growth"].map((k) => D.text.limit[k])]]);
 $("planNote").textContent = D.text.plan_note;
