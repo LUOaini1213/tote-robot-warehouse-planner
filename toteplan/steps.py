@@ -398,6 +398,12 @@ def step_check_year() -> None:
             months[q["day"][:7]][1] += not q["ok"]
         r["failed_by_month"] = {k: v for k, v in months.items() if v[1]}
         out["plans"][name] = r
+    # a day can be late with few lines too: how many of them came in the last hour before the cut-off?
+    fewest = load("plans")["recommended"]["fewest_lines_failed"]
+    n, end = np.diff(w.box_ptr), (demand.CUTOFF_H - demand.OPEN_H) * 3600
+    last_hour = (w.box_t >= end - 3600) & (w.box_t < end)
+    out["late_with_few_lines"] = [{**q, "lines_last_hour": int(n[last_hour & (w.box_day == w.days.index(q["day"]))].sum())}
+                                  for q in out["plans"]["recommended"]["failed"] if q["lines"] < fewest]
     write_json(RESULTS / "check_year.json", out)
 
 

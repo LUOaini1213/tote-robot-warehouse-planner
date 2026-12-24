@@ -686,5 +686,13 @@
     ]
    }
   }
- }
+ },
+ "late_with_few_lines": [
+  {
+   "day": "2010-12-07",
+   "lines": 2245,
+   "done_h": 18.3308,
+   "lines_last_hour": 1400
+  }
+ ]
 }

@@ -22,6 +22,7 @@ BAY_W = L.PER_BAY * L.SLOT_W
 
 
 def _doc():
+    ezdxf.options.write_fixed_meta_data_for_testing = True            # no time stamps or random ids: same plan, same file
     doc = ezdxf.new("R2018", setup=True)
     doc.units = units.MM
     doc.styles.add("CN", font=FONT)
@@ -215,9 +216,11 @@ def _sheet(doc, lay: dict, robots: int, info: dict) -> None:
 
 
 def save(doc, path: Path) -> None:
-    """Same plan, same file: no time stamps or random ids in the DXF."""
-    ezdxf.options.write_fixed_meta_data_for_testing = True
-    doc.saveas(path)
+    """Write the DXF; the list of object classes gets a fixed order, so that the same plan always gives the same file."""
+    doc.classes.add_required_classes(doc.dxfversion)
+    doc.classes.classes = dict(sorted(doc.classes.classes.items()))
+    with open(path, "w", encoding=doc.output_encoding, errors="dxfreplace", newline="\n") as f:
+        doc.write(f)
 
 
 def render(doc, pdf: Path, png: Path, dpi: int = 110) -> None:
@@ -231,10 +234,11 @@ def render(doc, pdf: Path, png: Path, dpi: int = 110) -> None:
     Frontend(RenderContext(doc), out, config=cfg).draw_layout(ps)
     page = layout.Page(594, 420, layout.Units.mm, margins=layout.Margins.all(10))
     data = out.get_pdf_bytes(page, settings=layout.Settings(fit_page=False, scale=1))
-    Path(pdf).write_bytes(data)
     import pymupdf as mu
     with mu.open(stream=data, filetype="pdf") as d:
         d[0].get_pixmap(dpi=dpi).save(png)
+        d.xref_set_key(-1, "ID", "null")                              # a random number that would change the file every time
+        Path(pdf).write_bytes(d.tobytes(no_new_id=True))
 
 
 def count(doc) -> dict:

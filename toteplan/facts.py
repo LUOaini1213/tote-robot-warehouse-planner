@@ -187,6 +187,9 @@ def facts() -> dict:
     must(min(q["robot_total"] - q["manual_total"] for q in (small, large)) > 0, "the size of a tote does not change the verdict")
     f.update(tote_low_extra=wan(small["robot_total"] - small["manual_total"]), tote_high_extra=wan(large["robot_total"] - large["manual_total"]))
     f["rate_year"] = n0((d["lines_per_day"]["mean"] / y1["lines_per_visit"] + d["refill_totes_per_day"]["mean"]) / r["robots"] / 10)
+    few = check["late_with_few_lines"]
+    must(len(few) == 1 and few[0]["lines_last_hour"] > few[0]["lines"] / 2, "one day of year two was late with few lines, because most came just before the cut-off")
+    f.update(few_day=few[0]["day"], few_lines=n0(few[0]["lines"]), few_last=n0(few[0]["lines_last_hour"]), few_done=clock(few[0]["done_h"]))
     f["r_at_110"] = pct(next(q["pass_rate"] for q in r["growth"] if q["volume"] == 1.1))
 
     f["station_rate"] = n0(3600 / evaluate(x)["t_station"])
