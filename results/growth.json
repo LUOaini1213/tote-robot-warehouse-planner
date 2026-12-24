@@ -1,0 +1,160 @@
+{
+ "volume": 1.5,
+ "positions_needed": 7363,
+ "table": [
+  {
+   "aisles": 10,
+   "stations": 2,
+   "robots": 10,
+   "chargers": 3,
+   "pass_rate": 0.849498,
+   "days_failed": 45,
+   "positions": 8100,
+   "area": 877.5,
+   "total": 2024150.0
+  },
+  {
+   "aisles": 10,
+   "stations": 3,
+   "robots": 9,
+   "chargers": 2,
+   "pass_rate": 0.862876,
+   "days_failed": 41,
+   "positions": 8100,
+   "area": 877.5,
+   "total": 1990140.0
+  },
+  {
+   "aisles": 10,
+   "stations": 3,
+   "robots": 10,
+   "chargers": 3,
+   "pass_rate": 0.90301,
+   "days_failed": 29,
+   "positions": 8100,
+   "area": 877.5,
+   "total": 2045630.0
+  },
+  {
+   "aisles": 10,
+   "stations": 3,
+   "robots": 11,
+   "chargers": 3,
+   "pass_rate": 0.93311,
+   "days_failed": 20,
+   "positions": 8100,
+   "area": 877.5,
+   "total": 2095750.0
+  },
+  {
+   "aisles": 10,
+   "stations": 3,
+   "robots": 12,
+   "chargers": 3,
+   "pass_rate": 0.949833,
+   "days_failed": 15,
+   "positions": 8100,
+   "area": 877.5,
+   "total": 2145870.0
+  },
+  {
+   "aisles": 12,
+   "stations": 3,
+   "robots": 9,
+   "chargers": 2,
+   "pass_rate": 0.879599,
+   "days_failed": 36,
+   "positions": 7560,
+   "area": 880.0,
+   "total": 1975700.0
+  },
+  {
+   "aisles": 12,
+   "stations": 3,
+   "robots": 10,
+   "chargers": 3,
+   "pass_rate": 0.93311,
+   "days_failed": 20,
+   "positions": 7560,
+   "area": 880.0,
+   "total": 2031190.0
+  },
+  {
+   "aisles": 12,
+   "stations": 3,
+   "robots": 11,
+   "chargers": 3,
+   "pass_rate": 0.946488,
+   "days_failed": 16,
+   "positions": 7560,
+   "area": 880.0,
+   "total": 2081310.0
+  },
+  {
+   "aisles": 12,
+   "stations": 3,
+   "robots": 12,
+   "chargers": 3,
+   "pass_rate": 0.963211,
+   "days_failed": 11,
+   "positions": 7560,
+   "area": 880.0,
+   "total": 2131430.0
+  },
+  {
+   "aisles": 14,
+   "stations": 3,
+   "robots": 9,
+   "chargers": 2,
+   "pass_rate": 0.896321,
+   "days_failed": 31,
+   "positions": 7560,
+   "area": 925.0,
+   "total": 1994180.0
+  },
+  {
+   "aisles": 14,
+   "stations": 3,
+   "robots": 10,
+   "chargers": 3,
+   "pass_rate": 0.939799,
+   "days_failed": 18,
+   "positions": 7560,
+   "area": 925.0,
+   "total": 2049670.0
+  },
+  {
+   "aisles": 14,
+   "stations": 3,
+   "robots": 11,
+   "chargers": 3,
+   "pass_rate": 0.959866,
+   "days_failed": 12,
+   "positions": 7560,
+   "area": 925.0,
+   "total": 2099790.0
+  },
+  {
+   "aisles": 14,
+   "stations": 3,
+   "robots": 12,
+   "chargers": 3,
+   "pass_rate": 0.959866,
+   "days_failed": 12,
+   "positions": 7560,
+   "area": 925.0,
+   "total": 2149910.0
+  }
+ ],
+ "chosen": {
+  "aisles": 14,
+  "stations": 3,
+  "robots": 11,
+  "chargers": 3,
+  "pass_rate": 0.959866,
+  "days_failed": 12,
+  "positions": 7560,
+  "area": 925.0,
+  "total": 2099790.0
+ }
+}

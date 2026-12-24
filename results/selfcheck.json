@@ -1,0 +1,50 @@
+{
+ "queues": [
+  {
+   "case": "1 个拣货台，拣货时间固定，忙 50%",
+   "simulated_s": 6.68734,
+   "formula_s": 6.5,
+   "difference": 0.0288216,
+   "one_by_one_s": 6.68734
+  },
+  {
+   "case": "1 个拣货台，拣货时间固定，忙 70%",
+   "simulated_s": 15.2226,
+   "formula_s": 15.1667,
+   "difference": 0.00368477,
+   "one_by_one_s": 15.2226
+  },
+  {
+   "case": "1 个拣货台，拣货时间随机，忙 50%",
+   "simulated_s": 13.1682,
+   "formula_s": 13.0,
+   "difference": 0.0129404,
+   "one_by_one_s": 13.1682
+  },
+  {
+   "case": "1 个拣货台，拣货时间随机，忙 70%",
+   "simulated_s": 29.9363,
+   "formula_s": 30.3333,
+   "difference": -0.0130888,
+   "one_by_one_s": 29.9363
+  },
+  {
+   "case": "2 个人排一队，忙 60%",
+   "simulated_s": 330.262,
+   "formula_s": 337.5,
+   "difference": -0.0214452
+  },
+  {
+   "case": "3 个人排一队，忙 70%",
+   "simulated_s": 313.86,
+   "formula_s": 328.23,
+   "difference": -0.0437784
+  }
+ ],
+ "largest_difference": 0.0437784,
+ "balance": {
+  "days": 12,
+  "lines_missing": 0,
+  "robot_seconds_missing": 3.4197e-10
+ }
+}

@@ -1,0 +1,1042 @@
+{
+ "swings": [
+  {
+   "key": "price_robot",
+   "low": 17000,
+   "high": 45000,
+   "robots": [
+    7,
+    7
+   ],
+   "payback": [
+    14.5772,
+    44.9745
+   ],
+   "extra_cost": [
+    201358.0,
+    552198.0
+   ],
+   "width": 350840.0,
+   "base_extra_cost": 339188.0
+  },
+  {
+   "key": "lines_day",
+   "low": 774.185,
+   "high": 3096.74,
+   "robots": [
+    4,
+    15
+   ],
+   "payback": [
+    60.2003,
+    21.6083
+   ],
+   "extra_cost": [
+    329133.0,
+    592474.0
+   ],
+   "width": 263340.0,
+   "base_extra_cost": 339188.0
+  },
+  {
+   "key": "price_software",
+   "low": 40000,
+   "high": 150000,
+   "robots": [
+    7,
+    7
+   ],
+   "payback": [
+    16.248,
+    43.3424
+   ],
+   "extra_cost": [
+    251188.0,
+    493188.0
+   ],
+   "width": 242000.0,
+   "base_extra_cost": 339188.0
+  },
+  {
+   "key": "rent",
+   "low": 42,
+   "high": 120,
+   "robots": [
+    7,
+    7
+   ],
+   "payback": [
+    25.457,
+    10.5133
+   ],
+   "extra_cost": [
+    366754.0,
+    127855.0
+   ],
+   "width": 238898.0,
+   "base_extra_cost": 339188.0
+  },
+  {
+   "key": "t_line_manual",
+   "low": 10,
+   "high": 20,
+   "robots": [
+    7,
+    7
+   ],
+   "payback": [
+    44.1043,
+    14.5978
+   ],
+   "extra_cost": [
+    437814.0,
+    241725.0
+   ],
+   "width": 196089.0,
+   "base_extra_cost": 339188.0,
+   "manual_rate": [
+    148.822,
+    105.487
+   ]
+  },
+  {
+   "key": "cart_boxes",
+   "low": 4,
+   "high": 12,
+   "robots": [
+    7,
+    7
+   ],
+   "payback": [
+    12.6727,
+    29.7085
+   ],
+   "extra_cost": [
+    197201.0,
+    390806.0
+   ],
+   "width": 193605.0,
+   "base_extra_cost": 339188.0,
+   "manual_rate": [
+    98.9453,
+    135.48
+   ]
+  },
+  {
+   "key": "price_position",
+   "low": 15,
+   "high": 40,
+   "robots": [
+    7,
+    7
+   ],
+   "payback": [
+    18.9075,
+    26.3141
+   ],
+   "extra_cost": [
+    266738.0,
+    447863.0
+   ],
+   "width": 181125.0,
+   "base_extra_cost": 339188.0
+  },
+  {
+   "key": "t_refill_walk",
+   "low": 0,
+   "high": 60,
+   "robots": [
+    7,
+    7
+   ],
+   "payback": [
+    34.0556,
+    16.1069
+   ],
+   "extra_cost": [
+    409189.0,
+    269188.0
+   ],
+   "width": 140002.0,
+   "base_extra_cost": 339188.0
+  },
+  {
+   "key": "t_line",
+   "low": 6,
+   "high": 12,
+   "robots": [
+    7,
+    7
+   ],
+   "payback": [
+    18.199,
+    40.2561
+   ],
+   "extra_cost": [
+    299724.0,
+    439598.0
+   ],
+   "width": 139874.0,
+   "base_extra_cost": 339188.0
+  },
+  {
+   "key": "maint",
+   "low": 0.05,
+   "high": 0.12,
+   "robots": [
+    7,
+    7
+   ],
+   "payback": [
+    16.9277,
+    35.8112
+   ],
+   "extra_cost": [
+    282068.0,
+    415348.0
+   ],
+   "width": 133280.0,
+   "base_extra_cost": 339188.0
+  },
+  {
+   "key": "wage",
+   "low": 12.71,
+   "high": 18,
+   "robots": [
+    7,
+    7
+   ],
+   "payback": [
+    21.8701,
+    13.2724
+   ],
+   "extra_cost": [
+    339188.0,
+    212456.0
+   ],
+   "width": 126732.0,
+   "base_extra_cost": 339188.0
+  },
+  {
+   "key": "t_hand",
+   "low": 6,
+   "high": 14,
+   "robots": [
+    6,
+    8
+   ],
+   "payback": [
+    18.729,
+    25.6892
+   ],
+   "extra_cost": [
+    287932.0,
+    390445.0
+   ],
+   "width": 102513.0,
+   "base_extra_cost": 339188.0
+  },
+  {
+   "key": "price_station",
+   "low": 6000,
+   "high": 25000,
+   "robots": [
+    7,
+    7
+   ],
+   "payback": [
+    19.8545,
+    27.1707
+   ],
+   "extra_cost": [
+    306968.0,
+    408998.0
+   ],
+   "width": 102030.0,
+   "base_extra_cost": 339188.0
+  },
+  {
+   "key": "life",
+   "low": 6,
+   "high": 10,
+   "robots": [
+    7,
+    7
+   ],
+   "payback": [
+    21.8701,
+    21.8701
+   ],
+   "extra_cost": [
+    388098.0,
+    290279.0
+   ],
+   "width": 97818.3,
+   "base_extra_cost": 339188.0
+  },
+  {
+   "key": "care_h",
+   "low": 0.5,
+   "high": 3,
+   "robots": [
+    7,
+    7
+   ],
+   "payback": [
+    19.888,
+    36.3692
+   ],
+   "extra_cost": [
+    319690.0,
+    417182.0
+   ],
+   "width": 97491.5,
+   "base_extra_cost": 339188.0
+  },
+  {
+   "key": "t_tote",
+   "low": 3,
+   "high": 8,
+   "robots": [
+    7,
+    7
+   ],
+   "payback": [
+    18.3565,
+    30.6782
+   ],
+   "extra_cost": [
+    301742.0,
+    395358.0
+   ],
+   "width": 93616.1,
+   "base_extra_cost": 339188.0
+  },
+  {
+   "key": "aisle_manual",
+   "low": 1.0,
+   "high": 1.6,
+   "robots": [
+    7,
+    7
+   ],
+   "payback": [
+    28.3004,
+    18.3929
+   ],
+   "extra_cost": [
+    383640.0,
+    302203.0
+   ],
+   "width": 81436.8,
+   "base_extra_cost": 339188.0
+  },
+  {
+   "key": "walk",
+   "low": 0.6,
+   "high": 1.0,
+   "robots": [
+    7,
+    7
+   ],
+   "payback": [
+    17.6368,
+    25.574
+   ],
+   "extra_cost": [
+    292231.0,
+    367522.0
+   ],
+   "width": 75291.3,
+   "base_extra_cost": 339188.0,
+   "manual_rate": [
+    114.04,
+    129.719
+   ]
+  },
+  {
+   "key": "t_setup",
+   "low": 60,
+   "high": 240,
+   "robots": [
+    7,
+    7
+   ],
+   "payback": [
+    29.4359,
+    19.4078
+   ],
+   "extra_cost": [
+    389472.0,
+    314368.0
+   ],
+   "width": 75104.2,
+   "base_extra_cost": 339188.0,
+   "manual_rate": [
+    135.136,
+    118.242
+   ]
+  },
+  {
+   "key": "cover_days",
+   "low": 5,
+   "high": 20,
+   "robots": [
+    7,
+    8
+   ],
+   "payback": [
+    25.3275,
+    20.9795
+   ],
+   "extra_cost": [
+    330490.0,
+    405233.0
+   ],
+   "width": 74742.7,
+   "base_extra_cost": 339188.0
+  },
+  {
+   "key": "soft_fee",
+   "low": 0.1,
+   "high": 0.2,
+   "robots": [
+    7,
+    7
+   ],
+   "payback": [
+    18.7957,
+    26.147
+   ],
+   "extra_cost": [
+    307188.0,
+    371188.0
+   ],
+   "width": 64000.0,
+   "base_extra_cost": 339188.0
+  },
+  {
+   "key": "paid_ratio",
+   "low": 0.75,
+   "high": 0.9,
+   "robots": [
+    7,
+    7
+   ],
+   "payback": [
+    17.8115,
+    24.1644
+   ],
+   "extra_cost": [
+    294609.0,
+    357763.0
+   ],
+   "width": 63153.5,
+   "base_extra_cost": 339188.0
+  },
+  {
+   "key": "install",
+   "low": 0.1,
+   "high": 0.25,
+   "robots": [
+    7,
+    7
+   ],
+   "payback": [
+    21.0615,
+    23.4874
+   ],
+   "extra_cost": [
+    319413.0,
+    378738.0
+   ],
+   "width": 59325.0,
+   "base_extra_cost": 339188.0
+  },
+  {
+   "key": "t_fork",
+   "low": 5,
+   "high": 12,
+   "robots": [
+    7,
+    8
+   ],
+   "payback": [
+    21.7753,
+    25.6892
+   ],
+   "extra_cost": [
+    338336.0,
+    390445.0
+   ],
+   "width": 52109.2,
+   "base_extra_cost": 339188.0
+  },
+  {
+   "key": "acc",
+   "low": 0.3,
+   "high": 1.0,
+   "robots": [
+    8,
+    7
+   ],
+   "payback": [
+    25.5794,
+    21.8384
+   ],
+   "extra_cost": [
+    389687.0,
+    338904.0
+   ],
+   "width": 50783.1,
+   "base_extra_cost": 339188.0
+  },
+  {
+   "key": "carry",
+   "low": 4,
+   "high": 7,
+   "robots": [
+    8,
+    7
+   ],
+   "payback": [
+    25.5893,
+    21.8656
+   ],
+   "extra_cost": [
+    389756.0,
+    339147.0
+   ],
+   "width": 50608.3,
+   "base_extra_cost": 339188.0
+  },
+  {
+   "key": "v_lift",
+   "low": 0.4,
+   "high": 0.6,
+   "robots": [
+    8,
+    7
+   ],
+   "payback": [
+    25.5631,
+    21.8504
+   ],
+   "extra_cost": [
+    389574.0,
+    339012.0
+   ],
+   "width": 50562.0,
+   "base_extra_cost": 339188.0
+  },
+  {
+   "key": "run_h",
+   "low": 6,
+   "high": 8,
+   "robots": [
+    8,
+    7
+   ],
+   "payback": [
+    25.5249,
+    21.8701
+   ],
+   "extra_cost": [
+    389308.0,
+    339188.0
+   ],
+   "width": 50120.0,
+   "base_extra_cost": 339188.0
+  },
+  {
+   "key": "uptime",
+   "low": 0.9,
+   "high": 0.98,
+   "robots": [
+    8,
+    7
+   ],
+   "payback": [
+    25.5249,
+    21.8701
+   ],
+   "extra_cost": [
+    389308.0,
+    339188.0
+   ],
+   "width": 50120.0,
+   "base_extra_cost": 339188.0
+  },
+  {
+   "key": "units_tote",
+   "low": 30,
+   "high": 120,
+   "robots": [
+    8,
+    7
+   ],
+   "payback": [
+    16.4321,
+    34.0532
+   ],
+   "extra_cost": [
+    336112.0,
+    377506.0
+   ],
+   "width": 41394.6,
+   "base_extra_cost": 339188.0
+  },
+  {
+   "key": "aisle_robot",
+   "low": 1.0,
+   "high": 1.27,
+   "robots": [
+    7,
+    7
+   ],
+   "payback": [
+    20.6828,
+    24.2352
+   ],
+   "extra_cost": [
+    327958.0,
+    358280.0
+   ],
+   "width": 30322.4,
+   "base_extra_cost": 339188.0
+  },
+  {
+   "key": "t_unit",
+   "low": 0.3,
+   "high": 1.0,
+   "robots": [
+    7,
+    7
+   ],
+   "payback": [
+    21.7544,
+    23.7095
+   ],
+   "extra_cost": [
+    338148.0,
+    363510.0
+   ],
+   "width": 25361.8,
+   "base_extra_cost": 339188.0,
+   "manual_rate": [
+    128.471,
+    112.179
+   ]
+  },
+  {
+   "key": "batch_wait_min",
+   "low": 10,
+   "high": 60,
+   "robots": [
+    7,
+    7
+   ],
+   "payback": [
+    19.7225,
+    22.2277
+   ],
+   "extra_cost": [
+    317885.0,
+    342335.0
+   ],
+   "width": 24449.9,
+   "base_extra_cost": 339188.0,
+   "manual_rate": [
+    118.939,
+    124.016
+   ]
+  },
+  {
+   "key": "fill",
+   "low": 0.8,
+   "high": 0.9,
+   "robots": [
+    7,
+    7
+   ],
+   "payback": [
+    22.1362,
+    21.8701
+   ],
+   "extra_cost": [
+    353106.0,
+    339188.0
+   ],
+   "width": 13917.7,
+   "base_extra_cost": 339188.0
+  },
+  {
+   "key": "price_charger",
+   "low": 2000,
+   "high": 5000,
+   "robots": [
+    7,
+    7
+   ],
+   "payback": [
+    21.6345,
+    22.3507
+   ],
+   "extra_cost": [
+    335608.0,
+    346348.0
+   ],
+   "width": 10740.0,
+   "base_extra_cost": 339188.0
+  },
+  {
+   "key": "kw",
+   "low": 0.4,
+   "high": 0.8,
+   "robots": [
+    7,
+    7
+   ],
+   "payback": [
+    21.6523,
+    22.2865
+   ],
+   "extra_cost": [
+    337220.0,
+    342844.0
+   ],
+   "width": 5623.36,
+   "base_extra_cost": 339188.0
+  },
+  {
+   "key": "kwh_price",
+   "low": 0.18,
+   "high": 0.35,
+   "robots": [
+    7,
+    7
+   ],
+   "payback": [
+    21.6554,
+    22.2566
+   ],
+   "extra_cost": [
+    337248.0,
+    342585.0
+   ],
+   "width": 5337.31,
+   "base_extra_cost": 339188.0
+  },
+  {
+   "key": "level_pitch",
+   "low": 0.4,
+   "high": 0.45,
+   "robots": [
+    7,
+    7
+   ],
+   "payback": [
+    21.8645,
+    21.8786
+   ],
+   "extra_cost": [
+    339138.0,
+    339264.0
+   ],
+   "width": 126.298,
+   "base_extra_cost": 339188.0
+  },
+  {
+   "key": "v",
+   "low": 1.2,
+   "high": 1.8,
+   "robots": [
+    7,
+    7
+   ],
+   "payback": [
+    21.8811,
+    21.8671
+   ],
+   "extra_cost": [
+    339287.0,
+    339161.0
+   ],
+   "width": 125.684,
+   "base_extra_cost": 339188.0
+  },
+  {
+   "key": "charge_h",
+   "low": 1.5,
+   "high": 2,
+   "robots": [
+    7,
+    7
+   ],
+   "payback": [
+    21.8701,
+    21.8701
+   ],
+   "extra_cost": [
+    339188.0,
+    339188.0
+   ],
+   "width": 0.0,
+   "base_extra_cost": 339188.0
+  },
+  {
+   "key": "station_util",
+   "low": 0.75,
+   "high": 0.9,
+   "robots": [
+    7,
+    7
+   ],
+   "payback": [
+    21.8701,
+    21.8701
+   ],
+   "extra_cost": [
+    339188.0,
+    339188.0
+   ],
+   "width": 0.0,
+   "base_extra_cost": 339188.0
+  },
+  {
+   "key": "t_refill",
+   "low": 30,
+   "high": 90,
+   "robots": [
+    7,
+    7
+   ],
+   "payback": [
+    21.8701,
+    21.8701
+   ],
+   "extra_cost": [
+    339188.0,
+    339188.0
+   ],
+   "width": 0.0,
+   "base_extra_cost": 339188.0
+  },
+  {
+   "key": "night_extra",
+   "low": 0,
+   "high": 0.3,
+   "robots": [
+    7,
+    7
+   ],
+   "payback": [
+    21.8701,
+    21.8701
+   ],
+   "extra_cost": [
+    339188.0,
+    339188.0
+   ],
+   "width": 0.0,
+   "base_extra_cost": 339188.0
+  }
+ ],
+ "robots_base": 7,
+ "manual_rate_range": [
+  98.9453,
+  148.822
+ ],
+ "all_at_once": {
+  "draws": 4000,
+  "within_5_years": 0.0,
+  "within_life": 0.00675,
+  "never": 0.0475,
+  "median_payback": 24.254,
+  "robots_p5": 6.0,
+  "robots_p95": 9.0
+ },
+ "all_at_once_double_volume": {
+  "draws": 4000,
+  "within_5_years": 0.0,
+  "within_life": 0.01275,
+  "never": 0.0425,
+  "median_payback": 21.3231,
+  "robots_p5": 13.0,
+  "robots_p95": 18.0
+ },
+ "grid": {
+  "volumes": [
+   0.5,
+   1,
+   2,
+   3,
+   5
+  ],
+  "lines_day": [
+   774.185,
+   1548.37,
+   3096.74,
+   4645.11,
+   7741.85
+  ],
+  "manual_rates": [
+   40,
+   50,
+   60,
+   80,
+   100,
+   120,
+   140
+  ],
+  "payback": {
+   "one_shift": [
+    [
+     4.66865,
+     3.06577,
+     2.73856,
+     2.56159,
+     2.71317
+    ],
+    [
+     6.42215,
+     4.11238,
+     3.69318,
+     3.44337,
+     3.67764
+    ],
+    [
+     8.56736,
+     5.32409,
+     4.81126,
+     4.46894,
+     4.81987
+    ],
+    [
+     14.709,
+     8.42835,
+     7.74049,
+     7.11949,
+     7.87866
+    ],
+    [
+     25.8106,
+     12.9634,
+     12.1954,
+     11.0528,
+     12.7234
+    ],
+    [
+     51.9502,
+     20.2147,
+     19.7879,
+     17.4972,
+     21.5629
+    ],
+    [
+     187.811,
+     33.6659,
+     35.634,
+     29.9852,
+     42.8048
+    ]
+   ],
+   "two_shifts": [
+    [
+     3.77615,
+     2.36371,
+     1.90047,
+     1.64994,
+     1.6976
+    ],
+    [
+     5.1444,
+     3.14863,
+     2.51907,
+     2.17263,
+     2.24832
+    ],
+    [
+     6.78287,
+     4.04386,
+     3.21719,
+     2.75434,
+     2.86876
+    ],
+    [
+     11.2695,
+     6.27346,
+     4.92243,
+     4.13987,
+     4.37943
+    ],
+    [
+     18.6851,
+     9.37475,
+     7.21788,
+     5.92953,
+     6.40226
+    ],
+    [
+     33.2883,
+     13.9831,
+     10.4741,
+     8.33033,
+     9.25088
+    ],
+    [
+     75.354,
+     21.5498,
+     15.454,
+     11.7197,
+     13.5606
+    ]
+   ]
+  }
+ },
+ "ladder": [
+  {
+   "what": "现在的样子",
+   "robots": 7,
+   "stations": 2,
+   "invest": 534825.0,
+   "saving": 24454.6,
+   "payback": 21.8701,
+   "lines_day": 1548.37,
+   "verdict": "不建议买"
+  },
+  {
+   "what": "单量翻三倍",
+   "robots": 24,
+   "stations": 6,
+   "invest": 1332350.0,
+   "saving": 70138.5,
+   "payback": 18.996,
+   "lines_day": 4645.11,
+   "verdict": "不建议买"
+  },
+  {
+   "what": "再改成两班",
+   "robots": 13,
+   "stations": 3,
+   "invest": 913462.0,
+   "saving": 103647.0,
+   "payback": 8.81319,
+   "lines_day": 4645.11,
+   "verdict": "不建议买"
+  },
+  {
+   "what": "再加上人工一小时只能拣 60 行（仓大、走路多）",
+   "robots": 13,
+   "stations": 3,
+   "invest": 913462.0,
+   "saving": 331645.0,
+   "payback": 2.75434,
+   "lines_day": 4645.11,
+   "verdict": "值得买"
+  }
+ ],
+ "simulated_only": {
+  "note": "拣货台同时开的箱数、时间波动只影响仿真"
+ }
+}

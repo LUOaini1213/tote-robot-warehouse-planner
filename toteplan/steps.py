@@ -248,16 +248,17 @@ def step_scale() -> None:
                                   "invest": c["invest"]})
     ok = [t for t in out["two_shifts"] if t["pass_rate"] >= PASS]
     out["two_shifts_chosen"] = min(ok, key=lambda t: t["total"]) if ok else None
-    for k in (3, 5):
-        f = evaluate({**x, "lines_day": x["lines_day"] * k})
+    for k in (3, 5):                                    # how many robots does the simulation want where the formula was never fitted?
+        x_k = {**x, "lines_day": x["lines_day"] * k}
+        f = evaluate(x_k)
         need = runs.positions_needed(w, p, k)
-        job = {"kind": "robot", "positions": need, "aisles": f["aisles"], "stations": f["stations"], "chargers": f["chargers"], "robots": f["robots"],
-               "busiest": BUSY // 2, "grow": float(k), "stock": float(k)}
-        less = {**job, "robots": round(f["robots"] * 0.85)}
-        r, q = run_jobs([job, less])
-        out["volume"].append({"volume": k, "lines_day": x["lines_day"] * k, "aisles": f["aisles"], "stations": f["stations"], "robots": f["robots"],
-                              "pass_rate": r["pass_rate"], "robots_less": less["robots"], "pass_rate_less": q["pass_rate"],
-                              "positions_formula": f["positions_needed"], "positions_counted": need})
+        tries = [up(f["robots"] * q) for q in (1, 1.08, 1.16, 1.24)]
+        jobs = [{"kind": "robot", "positions": need, "aisles": f["aisles"], "stations": f["stations"], "chargers": chargers_for(n, p), "robots": n,
+                 "busiest": BUSY, "grow": float(k), "stock": float(k)} for n in tries]
+        rows = [{"robots": n, "pass_rate": r["pass_rate"], "payback": evaluate({**x_k, "robots": n})["payback"]} for n, r in zip(tries, run_jobs(jobs))]
+        enough = next((r for r in rows if r["pass_rate"] >= PASS), None)
+        out["volume"].append({"volume": k, "lines_day": x_k["lines_day"], "aisles": f["aisles"], "stations": f["stations"], "formula_robots": f["robots"],
+                              "tries": rows, "enough": enough, "positions_formula": f["positions_needed"], "positions_counted": need})
     write_json(RESULTS / "scale.json", out)
 
 
