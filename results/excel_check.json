@@ -1,0 +1,11 @@
+{
+ "cases": 301,
+ "largest_difference": 1.13344e-11,
+ "formulas": 295,
+ "spreadsheet_program": {
+  "program": "Microsoft Excel 16.0",
+  "cases": 20,
+  "largest_difference": 1.51293e-14,
+  "sha256": "0d448c1325185c8fec5e07f03b10aaaa2fdddb1a8018c6a8c29e57ba027bf9cf"
+ }
+}

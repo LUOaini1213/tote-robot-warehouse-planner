@@ -1,0 +1,22 @@
+{
+ "planned": {
+  "rack_bays": 140,
+  "stations": 2,
+  "refill_stations": 1,
+  "chargers": 2,
+  "robots": 7
+ },
+ "drawn": {
+  "rack_bays": 140,
+  "stations": 2,
+  "refill_stations": 1,
+  "chargers": 2,
+  "robots": 7
+ },
+ "positions_per_bay": 45,
+ "positions": 6300,
+ "hall_mm": [
+  27000,
+  27500
+ ]
+}
