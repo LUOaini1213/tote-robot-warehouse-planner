@@ -115,7 +115,7 @@
 | Excel 的公式和 Python 比，301 组输入，另有 20 组用 Excel 软件打开算；网页也比了 301 组 | 结果相同 |
 | 图纸上的货架、机器人、拣货台、充电桩数一遍 | 和方案相同 |
 | 换 4 组随机数再跑推荐方案 | 4 次都是 95.3% 的日子按时做完，没赶上的日子不完全一样 |
-| 故意改坏 32 处代码 | 32 处被测试发现，共 90 个测试 |
+| 故意改坏 32 处代码 | 32 处被测试发现，共 91 个测试 |
 
 ## 没算进去的
 
@@ -151,7 +151,7 @@ This project takes two years of real orders from a UK wholesale and online retai
 - **It works.** 7 robots and 2 picking stations finish the orders received by 16:00 before 18:00 on 95.3% of the days in year one, replayed with the real arrival times in a discrete-event simulation. On the second year, opened only after the plan was fixed, it is 92.1%. That misses the 95% target set beforehand: the plan has no spare capacity, and 20 of the 24 late days came after August 2011, when volume had grown. The larger plan copes (100%).
 - **It does not pay here.** About £535k of investment (equipment prices are assumptions) against a net saving of £24k a year: 22 years. More volume alone does not change that, because the robots grow with it.
 - **When it would.** Manual picking below about 77 lines per working hour (payback within 8 years), better with a second shift.
-- **Checks.** Queueing formulas (largest gap 4.4%), 301 input sets compared between Python, the Excel formulas and the web page, the drawing counted against the plan, 32 of 32 deliberately broken lines caught by 90 tests.
+- **Checks.** Queueing formulas (largest gap 4.4%), 301 input sets compared between Python, the Excel formulas and the web page, the drawing counted against the plan, 32 of 32 deliberately broken lines caught by 91 tests.
 - **Limits.** No product sizes in the data, invoice times stand in for order times, equipment prices are assumed with ranges.
 
 Open [`index.html`](index.html) for the replay and the calculator; the client proposal is in [English](docs/proposal_en.pdf) and [Chinese](docs/proposal_zh.pdf).

@@ -2,7 +2,7 @@
 import pytest
 
 from toteplan import steps
-from toteplan.common import SPLIT_DAY
+from toteplan.common import ORDERS, SPLIT_DAY
 from toteplan.planner import evaluate, verdict
 
 
@@ -76,3 +76,41 @@ def test_simulating_some_days_again_gives_the_committed_numbers():
                 assert [r["lines"], round(r["early_done_h"], 2), r["ok"]] == rows[day][1:], day
             else:
                 assert r["early_done_h"] == pytest.approx(late[day], rel=1e-5) and not r["ok"], day
+
+
+def test_demand_facts_counted_another_way():
+    """Plain loops over the committed files; no code shared with toteplan.demand."""
+    import csv
+    import gzip
+    from bisect import bisect_right
+    from collections import Counter, defaultdict
+    with gzip.open(ORDERS / "orders.csv.gz", "rt", encoding="utf-8") as f:
+        when = {r["order"]: r["time"] for r in csv.DictReader(f) if r["time"] < SPLIT_DAY}
+    days = sorted({t[:10] for t in when.values()})
+    lines, units, hours, orders, bulk, bulk_units, total = Counter(), 0, Counter(), defaultdict(set), 0, 0, 0
+    with gzip.open(ORDERS / "lines.csv.gz", "rt", encoding="utf-8") as f:
+        next(f)
+        for row in f:
+            order, _, qty = row.split(",")
+            if order not in when:
+                continue
+            day, clock, qty = when[order][:10], when[order][11:16], int(qty)
+            if clock >= "18:00":                                      # picked on the next trading day
+                k = bisect_right(days, day)
+                if k == len(days):
+                    continue
+                day = days[k]
+            total += 1
+            if qty >= 60:
+                bulk, bulk_units = bulk + 1, bulk_units + qty
+                continue
+            lines[day] += 1
+            units += qty
+            orders[day].add(order)
+            if "08:00" < clock < "18:00":
+                hours[day, clock[:2]] += 1
+    d, n = steps.load("demand"), sum(lines.values())
+    assert (len(days), n, max(lines.values()), max(hours.values())) == (d["trading_days"], d["lines"], d["lines_per_day"]["max"], d["lines_per_hour"]["max"])
+    assert n / len(days) == pytest.approx(d["lines_per_day"]["mean"], rel=1e-5) and units / n == pytest.approx(d["units_per_line"], rel=1e-5)
+    assert sum(map(len, orders.values())) / len(days) == pytest.approx(d["orders_per_day"]["mean"], rel=1e-5)
+    assert bulk / total == pytest.approx(d["bulk_line_share"], rel=1e-5) and bulk_units / (bulk_units + units) == pytest.approx(d["bulk_unit_share"], rel=1e-5)
