@@ -40,8 +40,8 @@ svg text{font-family:inherit}
 <p class="lead">Client: a UK wholesale and online retailer (example on real, public order data) &nbsp; Wenjie Luo &nbsp; 2026-12-24</p>
 <div class="box">
 <p class="big">At today's volume we do not recommend buying the system.</p>
-<p>It would do the job: 7 robots and 2 picking stations finish all orders received by 16:00 before 18:00 on 95.3% of the days in year one. But it does not pay: the investment is about £535k, the yearly saving only £24k, so the payback is 22 years. We assume the equipment lasts 8 years.</p>
-<p>Do something much cheaper first: move the best sellers to the aisles next to the start point. The same people then pick 9% more lines per hour, worth about £6k a year before the hours spent on moving stock. Section 6 says what would have to change before robots make sense.</p>
+<p>It would do the job: 7 robots and 2 picking stations finish all orders received by 16:00 before 18:00 on 95.3% of the days in year one (simulated). But it does not pay: the investment is about £535k, the yearly saving only £24k, so the payback is 22 years. We assume the equipment lasts 8 years.</p>
+<p>Do something much cheaper first: move the best sellers to the aisles next to the start point. Compared with random placing, the same people then pick 9% more lines per hour, worth about £6k a year before the hours spent on moving stock. Section 6 says what would have to change before robots make sense.</p>
 </div>
 <h2>1. What your orders look like</h2>
 <div class="cols"><div>
@@ -69,7 +69,7 @@ svg text{font-family:inherit}
 <tr><td>Recommended</td><td>7</td><td>2</td><td>6,300</td><td>535</td><td>95.3%</td><td>92.1%</td><td>over 2,673 lines a day</td></tr>
 <tr><td>Room to grow</td><td>11</td><td>3</td><td>7,560</td><td>717</td><td>100%</td><td>100%</td><td>over 1.5 × volume</td></tr></table>
 <p>The limits come from year one. A smaller day can be late too when large orders arrive just before the cut-off: on one day in year two, 1,400 of the 2,245 lines came between 15:00 and 16:00 and the recommended plan finished at 18:20.</p>
-<div class="foot"><span>Worked example on public data and public parameters. Equipment prices are assumptions, not quotes.</span><span>1 / 2</span></div>
+<div class="foot"><span>Worked example. Order data: Online Retail II (UCI, CC BY 4.0). Equipment prices are assumptions, not quotes.</span><span>1 / 2</span></div>
 </div>
 
 <div class="page">
@@ -79,7 +79,7 @@ svg text{font-family:inherit}
 <tr><td>Tote positions (140 rack bays, 9 levels)</td><td>6,300</td></tr><tr><td>Robots</td><td>7</td></tr>
 <tr><td>Picking stations, plus refill station</td><td>2 + 1</td></tr><tr><td>Chargers</td><td>2</td></tr>
 <tr><td>Floor (without bulk and packing areas)</td><td>27.0 × 27.5 m</td></tr></table>
-<p><b>Does it cope?</b> We replayed every day of year one with your real orders. On 14 of 299 days the work was late; the worst day finished at 21:17. Half of the orders are picked within 9 minutes of arriving.</p>
+<p><b>Does it cope?</b> We replayed every day of year one with your real orders. On 14 of 299 days the work was late; the worst day finished at 21:17. Half of the orders are picked within about 9 minutes of arriving.</p>
 <p><b>And the year after?</b> With the plan fixed, we replayed year two and changed nothing afterwards: 92.1% of the days were on time. That misses the 95% target set beforehand: the plan has no spare capacity, and 20 of the 24 late days came after August 2011, when volume had grown. The larger plan copes (100%).</p>
 </div></div>
 <h2>5. Compared with a manual warehouse</h2>
@@ -96,7 +96,7 @@ svg text{font-family:inherit}
 <li><b>Slow manual picking.</b> With everything else unchanged, the system pays back within 8 years if one person picks fewer than 77 lines per working hour, and within 5 years below 57. Our model says you reach 123. Please measure it on site.</li>
 <li><b>Dearer labour.</b> Payback within 8 years needs an hourly wage of about £27 instead of £12.71.</li>
 <li><b>A second shift.</b> If orders may be picked in the evening and leave the next morning, 4 robots are enough and the payback drops to 15 years. Not enough on its own.</li>
-<li>More volume alone does not help: the robots grow with it and the payback stays about the same.</li>
+<li>More volume alone is not enough: three times the orders need 27 robots, and the payback is still about 15 years.</li>
 </ul>
 <h2>7. Not verified yet, and what we need from you</h2>
 <ul>

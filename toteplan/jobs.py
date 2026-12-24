@@ -57,7 +57,7 @@ def run_job(job: dict) -> dict:
     else:
         from .planner import manual_shape
         lay = manual_shape(job["positions"], p)
-        rows = site.manual_days(lay, job["pickers"], days, policy=job.get("policy"))
+        rows = site.manual_days(lay, job["pickers"], days, policy=job.get("policy"), grow=job.get("grow", 1.0))
     out = report(rows, n)
     if job["kind"] == "manual":
         lines = sum(r["lines"] for r in rows)

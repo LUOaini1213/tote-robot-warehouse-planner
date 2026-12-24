@@ -2,6 +2,7 @@ import json
 import random
 import re
 import shutil
+import subprocess
 
 import pytest
 
@@ -29,6 +30,22 @@ def test_page_was_built_from_the_current_results():
     data = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', HTML, re.S)[1])
     assert data == json.loads(json.dumps(outputs.page_data(), ensure_ascii=False))
     assert outputs.page_script() in HTML
+    assert outputs.page_html() == HTML, "build the page again: python scripts/run_all.py --only page"
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="needs Node")
+def test_page_writes_numbers_the_way_the_documents_do():
+    """The small functions that turn results into words, taken out of the page and run on their own."""
+    lines = [ln for ln in HTML.splitlines() if re.match(r"const (n0|n1|pct|money|rmb|years|verdict) = ", ln)]
+    assert len(lines) == 7
+    ask = "[money(534825), money(-1980), rmb(534825), years(22.24), years(null), years(101), pct(0.953177), pct(1)," \
+          "...[5, 5.01, 8, 8.01, null].map((v) => verdict(v, 8)[0])]"
+    done = subprocess.run([shutil.which("node"), "-e", "const D = {fx: 9.1};\n" + "\n".join(lines) + f"\nconsole.log(JSON.stringify({ask}))"],
+                          capture_output=True, text=True, encoding="utf-8", check=True)
+    assert json.loads(done.stdout) == ["53.5 万英镑", "−0.2 万英镑", "约 487 万元人民币", "22.2 年", "回不了本", "100 年以上", "95.3%", "100%",
+                                       "值得买", "看条件", "看条件", "不建议买", "不建议买"]
+    for hours, shifts, each in re.findall(r'班（(\d+) 小时）", (\d), (\d+)\]', HTML):
+        assert int(hours) == int(shifts) * int(each)
 
 
 def test_formulas_are_written_once():

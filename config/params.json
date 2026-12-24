@@ -18,7 +18,7 @@
   "kw":             {"zh": "机器人平均耗电", "en": "Average power of a working robot", "unit": "千瓦", "base": 0.54, "low": 0.4, "high": 0.8, "kind": "推算", "source": "S04", "why": "48 伏 × 60 安 × 1.5 小时 ÷ 8 小时"},
   "uptime":         {"zh": "机器人不在修的时间比例", "en": "Robot uptime", "unit": "", "base": 0.95, "low": 0.9, "high": 0.98, "kind": "假设", "source": "", "why": ""},
 
-  "t_tote":         {"zh": "拣货台换一个料箱", "en": "Tote exchange at the station", "unit": "秒", "base": 5, "low": 3, "high": 8, "kind": "公开", "source": "S05", "why": "论文取 5–8 秒"},
+  "t_tote":         {"zh": "拣货台换一个料箱", "en": "Tote exchange at the station", "unit": "秒", "base": 5, "low": 3, "high": 8, "kind": "公开", "source": "S05", "why": "论文里工人处理一个料箱一共 5–8 秒；这里只当作换箱的时间，拣货另算"},
   "t_line":         {"zh": "拣货台拣一行（第一件）", "en": "Pick one line at the station (first unit)", "unit": "秒", "base": 8, "low": 6, "high": 12, "kind": "公开", "source": "S06", "why": ""},
   "t_unit":         {"zh": "同一行每多拿一件", "en": "Each further unit of a line", "unit": "秒", "base": 0.5, "low": 0.3, "high": 1.0, "kind": "假设", "source": "", "why": "两种仓一样"},
   "t_cv":           {"zh": "拣货时间的波动（标准差除以平均）", "en": "Variation of picking times (sd / mean)", "unit": "", "base": 0.3, "low": 0, "high": 0.5, "kind": "假设", "source": "", "why": "只用在仿真里，两种仓一样"},
@@ -27,7 +27,7 @@
   "t_refill":       {"zh": "补满一个料箱", "en": "Refill one tote", "unit": "秒", "base": 45, "low": 30, "high": 90, "kind": "假设", "source": "", "why": "两种仓一样"},
   "t_refill_walk":  {"zh": "人工仓补一个料箱多走的路", "en": "Extra walking per refill in the manual warehouse", "unit": "秒", "base": 30, "low": 0, "high": 60, "kind": "假设", "source": "", "why": ""},
 
-  "walk":           {"zh": "人推车走路速度", "en": "Walking speed with a cart", "unit": "米/秒", "base": 0.8, "low": 0.6, "high": 1.0, "kind": "公开", "source": "S07", "why": "48 米/分钟"},
+  "walk":           {"zh": "人推车走路速度", "en": "Walking speed with a cart", "unit": "米/秒", "base": 0.8, "low": 0.6, "high": 1.0, "kind": "推算", "source": "S07", "why": "论文取每分钟 48 个长度单位（一个货位宽 1 个单位），这里按 1 个单位等于 1 米算"},
   "t_line_manual":  {"zh": "人在货架前拣一行（第一件）", "en": "Pick one line at the shelf (first unit)", "unit": "秒", "base": 15, "low": 10, "high": 20, "kind": "假设", "source": "S07", "why": "论文取 10 秒；另加 5 秒找货位、扫码、放进对应的箱子"},
   "t_setup":        {"zh": "每趟拣货的准备时间", "en": "Set-up time per picking tour", "unit": "秒", "base": 180, "low": 60, "high": 240, "kind": "公开", "source": "S07", "why": ""},
   "cart_boxes":     {"zh": "一趟拣几个出货箱", "en": "Order boxes per cart", "unit": "个", "base": 8, "low": 4, "high": 12, "kind": "假设", "source": "", "why": ""},

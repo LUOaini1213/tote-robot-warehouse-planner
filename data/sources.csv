@@ -5,7 +5,7 @@ S03,料箱机器人规格表（另一家经销商）,"速度 1.5 m/s；升降 0.
 S04,公开招标文件（2026 年，2 台料箱机器人）,"速度不低于 1.5 m/s；续航不低于 8 小时；充电不超过 1.5 小时；充电器 48 V 60 A；这一包（2 台机器人、软件、货架、教学资源）最高限价 85 万元",第一章采购需求；第五章技术参数第 1 项,https://zfcg.henan.gov.cn/cmsweb35rc67w/henan/rootfiles/2026/09/02/e5d8ad412c6247f7a16e457f344334fc.pdf,2026-12-24
 S05,论文：一次背多个料箱的机器人系统,"从货架取一个料箱平均 5 秒；工人处理一个料箱 5–8 秒",仿真参数一节,https://arxiv.org/html/2407.06394v1,2026-12-24
 S06,论文：仓储机器人调度规则（2018）,"最高速度 1.5 m/s；加速和减速 0.5 m/s²；拣一件 8 秒；在拣货台处理一件共 15 秒",第 21–22 页参数表,https://arxiv.org/pdf/1801.06703,2026-12-24
-S07,论文：人工拣货分批（2009）,"推车走路 48 米/分钟；找到并取一件 10 秒；每趟准备 3 分钟",第 17 页,https://journals.ub.ovgu.de/index.php/FEMM-WPS/article/view/204/202,2026-12-24
+S07,论文：人工拣货分批（2009）,"走路每分钟 48 个长度单位（一个货位宽 1 个单位，没有写是几米）；找到并取一件 10 秒；每趟准备 3 分钟",第 17 页表 6.1；同页正文写 30 秒走 10 个单位，和表里的 48 对不上，这里取表里的数,https://journals.ub.ovgu.de/index.php/FEMM-WPS/article/view/204/202,2026-12-24
 S08,人工拣货效率的行业参考（英国）,每人每小时 80–120 行,"A reasonable baseline for a manually operated ecommerce warehouse is 80 to 120 lines",https://pallitegroup.com/en/news/ecommerce-pick-rate-benchmarks/,2026-12-24
 S09,货到人拣货台效率（真实项目，5168 个料箱、3 个拣货台）,每台每小时 200–350 次,"designed to support between 200–350 picks per hour per workstation",https://www.dematic.com/en-au/insights/case-studies/goods-to-person-fulfillment-system-increases-productivity---accu/,2026-12-24
 S10,英国法定最低时薪（21 岁以上，2026 年 4 月起）；雇主国民保险 15%，起征点每年 5000 英镑,12.71 英镑/小时,National Living Wage；secondary threshold,https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027,2026-12-24

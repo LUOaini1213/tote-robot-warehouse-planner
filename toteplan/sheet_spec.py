@@ -67,7 +67,7 @@ ROWS = [
     ("charge_loss", "白天充电占去的时间", "", "MAX(0,{hours}-{run_h})/(1+{run_h}/{charge_h})/{hours}"),
     ("robots_exact", "机器人（一刻不停地干时）", "台", "{moves}/({rate}*{uptime}*(1-{charge_loss}))"),
     ("robots", "机器人", "台", "IF({robots_set}>0,{robots_set}," + UP.format("{robots_exact}/{robot_util}") + ")"),
-    ("chargers", "充电桩", "个", "MAX(1," + UP.format("{robots}*{charge_h}/({run_h}+{charge_h})") + ")"),
+    ("chargers", "充电桩（两班多备一个）", "个", "MAX(1," + UP.format("{robots}*{charge_h}/({run_h}+{charge_h})") + ")+{shifts}-1"),
     ("#", "四、要几个拣货台", "", ""),
     ("t_station", "拣货台一行要", "秒", "{t_tote}/{hits}+{t_line}+{t_unit}*({units_line}-1)"),
     ("stations", "拣货台", "个", "IF({stations_set}>0,{stations_set},MAX(1," + UP.format("{flow}*{t_station}/3600/{station_util}") + "))"),

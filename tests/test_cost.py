@@ -27,3 +27,8 @@ def test_drawing_all_at_once():
     b = cost.draw_many({**base, "wage": 60, "manual_rate": 40}, {"wage": (50, 90)}, 200, 1)
     assert a["within_5_years"] <= a["within_life"] <= 1 and a["within_5_years"] == 0
     assert b["within_life"] == 1.0
+    six = {**base, "wage": cost.needed_value(base, "wage", 12, 300, 6.5)}   # pays back after 6.5 years: too late for 5, in time for 8
+    c = cost.draw_many(six, {"wage": (six["wage"] * 0.99, six["wage"] * 1.01)}, 50, 1)
+    assert (c["within_5_years"], c["within_life"], c["never"]) == (0, 1, 0)
+    even = [cost.draw_many(base, {"wage": (12.71, 60)}, 400, 1, even=q)["within_life"] for q in (False, True)]
+    assert even[1] > even[0] + 0.1                                    # without the peak at today's value, far-off wages come up more often

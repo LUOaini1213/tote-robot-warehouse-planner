@@ -3,56 +3,63 @@
   {
    "stations": 1,
    "robots": 3,
+   "chargers": 2,
    "pass_rate": 0.852843,
    "worst_done_h": 41.8474,
-   "total": 1359380.0,
-   "invest": 388775.0
+   "total": 1364750.0,
+   "invest": 392225.0
   },
   {
    "stations": 1,
    "robots": 4,
+   "chargers": 2,
    "pass_rate": 0.953177,
    "worst_done_h": 31.2347,
-   "total": 1409500.0,
-   "invest": 420975.0
+   "total": 1414870.0,
+   "invest": 424425.0
   },
   {
    "stations": 1,
    "robots": 5,
+   "chargers": 3,
    "pass_rate": 0.986622,
    "worst_done_h": 24.7032,
-   "total": 1464990.0,
-   "invest": 456625.0
+   "total": 1470360.0,
+   "invest": 460075.0
   },
   {
    "stations": 2,
    "robots": 3,
+   "chargers": 2,
    "pass_rate": 0.852843,
    "worst_done_h": 41.4675,
-   "total": 1380860.0,
-   "invest": 402575.0
+   "total": 1386230.0,
+   "invest": 406025.0
   },
   {
    "stations": 2,
    "robots": 4,
+   "chargers": 2,
    "pass_rate": 0.949833,
    "worst_done_h": 30.6921,
-   "total": 1430980.0,
-   "invest": 434775.0
+   "total": 1436350.0,
+   "invest": 438225.0
   },
   {
    "stations": 2,
    "robots": 5,
+   "chargers": 3,
    "pass_rate": 0.993311,
    "worst_done_h": 25.8294,
-   "total": 1486470.0,
-   "invest": 470425.0
+   "total": 1491840.0,
+   "invest": 473875.0
   }
  ],
  "volume": [
   {
    "volume": 2,
    "lines_day": 3096.74,
+   "manual_rate": 114.081,
    "aisles": 19,
    "stations": 4,
    "refill_stations": 2,
@@ -61,28 +68,28 @@
     {
      "robots": 15,
      "pass_rate": 0.923077,
-     "payback": 22.8946
+     "payback": 17.8833
     },
     {
      "robots": 16,
      "pass_rate": 0.956522,
-     "payback": 25.0106
+     "payback": 19.2963
     },
     {
      "robots": 17,
      "pass_rate": 0.959866,
-     "payback": 27.3812
+     "payback": 20.8387
     },
     {
      "robots": 18,
      "pass_rate": 0.979933,
-     "payback": 30.0556
+     "payback": 22.5293
     }
    ],
    "enough": {
     "robots": 16,
     "pass_rate": 0.956522,
-    "payback": 25.0106
+    "payback": 19.2963
    },
    "positions_formula": 9014,
    "positions_counted": 8823
@@ -90,6 +97,7 @@
   {
    "volume": 3,
    "lines_day": 4645.11,
+   "manual_rate": 105.811,
    "aisles": 28,
    "stations": 6,
    "refill_stations": 2,
@@ -98,43 +106,88 @@
     {
      "robots": 24,
      "pass_rate": 0.926421,
-     "payback": 19.8632
+     "payback": 13.0003
     },
     {
      "robots": 25,
      "pass_rate": 0.943144,
-     "payback": 21.0335
+     "payback": 13.6056
     },
     {
      "robots": 26,
      "pass_rate": 0.946488,
-     "payback": 22.2867
+     "payback": 14.2383
     },
     {
      "robots": 27,
      "pass_rate": 0.956522,
-     "payback": 23.6318
+     "payback": 14.9002
     }
    ],
    "enough": {
     "robots": 27,
     "pass_rate": 0.956522,
-    "payback": 23.6318
+    "payback": 14.9002
    },
    "positions_formula": 12078,
    "positions_counted": 11785
+  },
+  {
+   "volume": 5,
+   "lines_day": 7741.85,
+   "manual_rate": 93.275,
+   "aisles": 46,
+   "stations": 9,
+   "refill_stations": 3,
+   "formula_robots": 45,
+   "tries": [
+    {
+     "robots": 45,
+     "pass_rate": 0.916388,
+     "payback": 11.1775
+    },
+    {
+     "robots": 49,
+     "pass_rate": 0.926421,
+     "payback": 12.3603
+    },
+    {
+     "robots": 53,
+     "pass_rate": 0.936455,
+     "payback": 13.658
+    },
+    {
+     "robots": 57,
+     "pass_rate": 0.963211,
+     "payback": 15.0881
+    }
+   ],
+   "enough": {
+    "robots": 57,
+    "pass_rate": 0.963211,
+    "payback": 15.0881
+   },
+   "positions_formula": 18204,
+   "positions_counted": 17811
   }
  ],
+ "two_shifts_one_charger": {
+  "robots": 4,
+  "stations": 1,
+  "pass_rate": 0.936455
+ },
  "two_shifts_formula": {
   "robots": 4,
-  "stations": 1
+  "stations": 1,
+  "chargers": 2
  },
  "two_shifts_chosen": {
   "stations": 1,
   "robots": 4,
+  "chargers": 2,
   "pass_rate": 0.953177,
   "worst_done_h": 31.2347,
-  "total": 1409500.0,
-  "invest": 420975.0
+  "total": 1414870.0,
+  "invest": 424425.0
  }
 }

@@ -24,6 +24,12 @@ def up(x: float) -> int:
     return math.ceil(x - 1e-9)
 
 
+def chargers_for(robots: int, p: dict, shifts: int = 1) -> int:
+    """Enough plugs for the robots' share of charging time. One more with two shifts: the robots then have no night to
+    fill up, and in the simulation four of them with a single plug miss the service rule (see steps.step_scale)."""
+    return max(1, up(robots * p["charge_h"] / (p["run_h"] + p["charge_h"]))) + int(shifts) - 1
+
+
 def labour_cost(p: dict) -> float:
     """What one hour of actual work costs the employer: pay, National Insurance, pension, paid holiday."""
     pay = p["wage"] * p["week_hours"] * 52
@@ -82,7 +88,7 @@ def evaluate(x: dict) -> dict:
     r["charge_loss"] = max(0, r["hours"] - x["run_h"]) / (1 + x["run_h"] / x["charge_h"]) / r["hours"]
     r["robots_exact"] = r["moves"] / (r["rate"] * x["uptime"] * (1 - r["charge_loss"]))
     r["robots"] = int(x.get("robots") or up(r["robots_exact"] / x["robot_util"]))
-    r["chargers"] = int(x.get("chargers") or max(1, up(r["robots"] * x["charge_h"] / (x["run_h"] + x["charge_h"]))))
+    r["chargers"] = int(x.get("chargers") or chargers_for(r["robots"], x, x["shifts"]))
     # 5. stations
     r["t_station"] = x["t_tote"] / x["hits"] + x["t_line"] + x["t_unit"] * (x["units_line"] - 1)
     r["stations"] = int(x.get("stations") or max(1, up(r["flow"] * r["t_station"] / 3600 / x["station_util"])))

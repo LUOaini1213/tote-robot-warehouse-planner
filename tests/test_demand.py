@@ -27,6 +27,8 @@ def test_needed_pace_by_hand():
     # from 08:00: 180 lines in 10 h; from 14:00: 80 lines in 4 h
     assert demand.needed_pace(w, 18, 0).tolist() == [pytest.approx(20.0)]
     assert demand.needed_pace(w, 18, 1).tolist() == [pytest.approx(80 / 3)]
+    # as used: the last box gets 20 minutes, so the 80 lines of 14:00 have to be out by 17:40
+    assert demand.needed_pace(w).tolist() == [pytest.approx(80 / (3 + 40 / 60))]
 
 
 def _month_orders(qty_later):

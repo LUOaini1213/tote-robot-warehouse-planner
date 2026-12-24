@@ -1,6 +1,6 @@
 {
- "broken": 32,
- "caught": 32,
+ "broken": 49,
+ "caught": 49,
  "list": [
   {
    "no": 1,
@@ -225,6 +225,125 @@
    "file": "toteplan/facts.py",
    "caught": true,
    "by": "tests/test_texts.py::test_texts_are_the_ones_the_program_writes"
+  },
+  {
+   "no": 33,
+   "what": "仿真：机器人从不送修",
+   "file": "toteplan/runs.py",
+   "caught": true,
+   "by": "tests/test_storage.py::test_robots_in_repair_stay_out_for_the_day"
+  },
+  {
+   "no": 34,
+   "what": "订单：忙日速度不给最后一箱留时间",
+   "file": "toteplan/demand.py",
+   "caught": true,
+   "by": "tests/test_demand.py::test_needed_pace_by_hand"
+  },
+  {
+   "no": 35,
+   "what": "算账：夜班加价漏算",
+   "file": "toteplan/planner.py",
+   "caught": true,
+   "by": "tests/test_excel.py::test_sheet_works_out_the_same_as_python"
+  },
+  {
+   "no": 36,
+   "what": "算账：人工仓的租金按机器人仓的面积算",
+   "file": "toteplan/planner.py",
+   "caught": true,
+   "by": "tests/test_excel.py::test_sheet_works_out_the_same_as_python"
+  },
+  {
+   "no": 37,
+   "what": "仿真：补货时间减半",
+   "file": "toteplan/simulate.py",
+   "caught": true,
+   "by": "tests/test_simulate.py::test_two_refill_stations_share_the_work"
+  },
+  {
+   "no": 38,
+   "what": "选方案：达标线偷偷降到 90%",
+   "file": "toteplan/steps.py",
+   "caught": true,
+   "by": "tests/test_results.py::test_the_selection_rule_itself"
+  },
+  {
+   "no": 39,
+   "what": "选方案：达标的里面选了最贵的",
+   "file": "toteplan/steps.py",
+   "caught": true,
+   "by": "tests/test_results.py::test_the_selection_rule_itself"
+  },
+  {
+   "no": 40,
+   "what": "算账：单量变大，人工速度却不变",
+   "file": "toteplan/steps.py",
+   "caught": true,
+   "by": "tests/test_excel.py::test_volume_columns_use_the_picking_rate_of_that_volume"
+  },
+  {
+   "no": 41,
+   "what": "敏感性：8 年内回本数成 5 年内",
+   "file": "toteplan/cost.py",
+   "caught": true,
+   "by": "tests/test_cost.py::test_drawing_all_at_once"
+  },
+  {
+   "no": 42,
+   "what": "网页：万英镑少除了十倍",
+   "file": "templates/page.html",
+   "caught": true,
+   "by": "tests/test_page.py::test_page_was_built_from_the_current_results"
+  },
+  {
+   "no": 43,
+   "what": "网页：值得买的线从 5 年改成 7 年",
+   "file": "templates/page.html",
+   "caught": true,
+   "by": "tests/test_page.py::test_page_was_built_from_the_current_results"
+  },
+  {
+   "no": 44,
+   "what": "网页：两班按钮按 20 小时算",
+   "file": "templates/page.html",
+   "caught": true,
+   "by": "tests/test_page.py::test_page_was_built_from_the_current_results"
+  },
+  {
+   "no": 45,
+   "what": "回放：在走和在取放弄反",
+   "file": "toteplan/replay.py",
+   "caught": true,
+   "by": "tests/test_simulate.py::test_one_robot_per_aisle_two_per_station"
+  },
+  {
+   "no": 46,
+   "what": "缓存：改了参数还用旧结果",
+   "file": "toteplan/jobs.py",
+   "caught": true,
+   "by": "tests/test_data.py::test_finished_jobs_are_forgotten_when_code_or_parameters_change"
+  },
+  {
+   "no": 47,
+   "what": "清洗：取消的订单没有去掉",
+   "file": "scripts/fetch_data.py",
+   "caught": true,
+   "by": "tests/test_data.py::test_cleaning_rules"
+  },
+  {
+   "no": 48,
+   "what": "人工仓：16 点以后还在等凑满车",
+   "file": "toteplan/manual.py",
+   "caught": true,
+   "by": "tests/test_manual.py::test_full_cart_leaves_at_once_and_nobody_waits_after_four"
+  },
+  {
+   "no": 49,
+   "what": "粗算：两班不多备充电桩",
+   "file": "toteplan/planner.py",
+   "caught": true,
+   "by": "tests/test_planner.py::test_two_shifts_need_one_more_charger"
   }
  ]
 }

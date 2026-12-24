@@ -78,21 +78,25 @@ class Site:
 
     def grown_day(self, d: int, factor: float) -> dict:
         """Day d with ``factor`` times the orders. The extra orders are real ones from the trading days of the
-        two months around d whose number of lines is closest to day d, at their own time of day."""
+        two months around d whose number of lines is closest to day d, at their own time of day. Below 1,
+        every order of day d stays with that probability."""
         w = self.w
         lines = w.day_lines()
         near = [q for q in range(max(w.first, d - 30), min(len(w.days), d + 31)) if q != d and lines[q] > 0]
         near.sort(key=lambda q: (abs(int(lines[q]) - int(lines[d])), q))
         rng = np.random.default_rng([self.seed, d, 17])
-        rest, take = factor - 1.0, [np.arange(w.day_ptr[d], w.day_ptr[d + 1])]
+
+        def some(q: int, share: float) -> np.ndarray:           # the boxes of day q, or of a random share of its orders
+            boxes = np.arange(w.day_ptr[q], w.day_ptr[q + 1])
+            if share >= 1:
+                return boxes
+            ids, inv = np.unique(w.box_order[boxes], return_inverse=True)
+            return boxes[(rng.random(len(ids)) < share)[inv]]
+        rest, take = factor - 1.0, [some(d, factor)]
         for q in near:
             if rest <= 1e-9:
                 break
-            boxes = np.arange(w.day_ptr[q], w.day_ptr[q + 1])
-            if rest < 1:
-                ids, inv = np.unique(w.box_order[boxes], return_inverse=True)
-                boxes = boxes[(rng.random(len(ids)) < rest)[inv]]
-            take.append(boxes)
+            take.append(some(q, rest))
             rest -= 1
         pick = np.concatenate(take)
         pick = pick[np.argsort(w.box_t[pick], kind="stable")]
@@ -104,7 +108,7 @@ class Site:
     def robot_days(self, lay: dict, robots: int, days=None, **kw) -> list[dict]:
         return [self.robot_day(lay, robots, d, **kw) for d in (days if days is not None else self.w.sim_days())]
 
-    def manual_days(self, lay: dict, pickers: int, days=None, policy: str | None = None) -> list[dict]:
+    def manual_days(self, lay: dict, pickers: int, days=None, policy: str | None = None, grow: float = 1.0) -> list[dict]:
         policy, out = policy or self.policy, []
         for d in days if days is not None else self.w.sim_days():
             m = self.w.days[d][:7]
@@ -112,7 +116,11 @@ class Site:
             if key not in self.cache:
                 a, b = self.month[m]
                 self.cache[key] = self._fit(m, lambda p: manual.place_products(self.w, a, b, lay, p, policy, self.seed))  # noqa: B023
-            r = manual.ManualDay(boxes_of_day(self.w, d), self.cache[key], lay, pickers, self.p, [self.seed, d, 13]).run()
+            where, free = self.cache[key]
+            boxes = boxes_of_day(self.w, d) if grow == 1.0 else self.grown_day(d, grow)
+            if grow != 1.0:
+                where = manual.add_places(where, free, boxes["sku"], np.random.default_rng([self.seed, d, 19]))
+            r = manual.ManualDay(boxes, where, lay, pickers, self.p, [self.seed, d, 13]).run()
             r["day"] = self.w.days[d]
             out.append(r)
         return out

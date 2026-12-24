@@ -67,6 +67,17 @@ def tool_inputs() -> dict:
     return {k: x[k] for k in keep}
 
 
+def picking_pace() -> dict:
+    """{volume: how fast the people pick there, compared with today}, from the simulation of the manual warehouse."""
+    m = steps.load("manual")
+    return {q["volume"]: q["lines_per_hour"] / m["manual_rate"] for q in m["by_volume"]}
+
+
+def workbook():
+    """The calculation sheet as the committed results make it."""
+    return excel.build(tool_inputs(), picking_pace())
+
+
 def python_result(x: dict) -> dict:
     """planner.evaluate() for a set of sheet inputs."""
     y = {k: v for k, v in x.items() if not k.endswith("_set")}
@@ -131,13 +142,13 @@ def book_hash(path) -> str:
 
 def out_excel() -> None:
     base = tool_inputs()
-    excel.save(excel.build(base), XLSX)
+    excel.save(workbook(), XLSX)
     rng = random.Random(7)
     cases = [base] + [random_inputs(base, rng) for _ in range(300)]
     gaps = [worst_gap(a, python_result(x)) for a, x in zip(sheet_results(XLSX, cases), cases)]
     old = read_json(RESULTS / "excel_check.json").get("spreadsheet_program") if (RESULTS / "excel_check.json").exists() else None
     same_file = old is not None and old.get("sha256") == book_hash(XLSX)         # a check of another version of the file does not count
-    write_json(RESULTS / "excel_check.json", {"cases": len(cases), "largest_difference": max(gaps), "formulas": len(xlcalc.formula_cells(excel.build(base))),
+    write_json(RESULTS / "excel_check.json", {"cases": len(cases), "largest_difference": max(gaps), "formulas": len(xlcalc.formula_cells(workbook())),
                                               **({"spreadsheet_program": old} if same_file else {})})
 
 
@@ -187,12 +198,17 @@ def page_data() -> dict:
                    "mean_lines": steps.load("demand")["lines_per_day"]["mean"]})
 
 
-def out_page() -> None:
+def page_html() -> str:
+    """The page, built from the template, the shared formulas and the committed results."""
     t = (ROOT / "templates" / "page.html").read_text(encoding="utf-8")
     data = json.dumps(page_data(), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     html = t.replace("__JSFUNCS__\nfunction evaluate(x) {\n__FORMULAS__\n}", page_script()).replace("__DATA__", data)
     assert "__" not in re.sub(r'<script id="data".*?</script>', "", html, flags=re.S), "placeholder left in the page"
-    PAGE.write_text(html, encoding="utf-8", newline="\n")
+    return html
+
+
+def out_page() -> None:
+    PAGE.write_text(page_html(), encoding="utf-8", newline="\n")
 
 
 def node_results(cases: list[dict]) -> list[dict]:

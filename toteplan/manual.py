@@ -18,8 +18,8 @@ from .simulate import service_numbers
 
 
 def place_products(w, day: int, end: int, lay: dict, p: dict, policy: str, seed: int):
-    """(aisle, depth) of the picking place of every product. 'popular': best sellers fill the aisles next
-    to the start point; 'random': anywhere."""
+    """((aisle, depth) of the picking place of every product, (aisle, depth) of the places nobody uses).
+    'popular': best sellers fill the aisles next to the start point; 'random': anywhere."""
     from .storage import place
 
     class Shelves:                                              # the same interface as storage.Rack
@@ -33,7 +33,22 @@ def place_products(w, day: int, end: int, lay: dict, p: dict, policy: str, seed:
     cost = np.abs(np.asarray(lay["aisle_x"])[Shelves.aisle] - mid)
     loc = place(w, day, end, Shelves, cost, p, policy, seed)
     first = np.array([q[0] if q else -1 for q in loc])
-    return np.where(first >= 0, Shelves.aisle[first], -1), np.where(first >= 0, Shelves.y[first], 0.0)
+    free = np.setdiff1d(np.arange(Shelves.n), [s for q in loc for s in q])
+    return (np.where(first >= 0, Shelves.aisle[first], -1), np.where(first >= 0, Shelves.y[first], 0.0)), (Shelves.aisle[free], Shelves.y[free])
+
+
+def add_places(where, free, needed: list[int], rng):
+    """Orders borrowed from another month may ask for products without a shelf: give each one of the free places."""
+    from .storage import NoRoom
+    aisle, y = where
+    needed = np.unique(needed)
+    missing = needed[aisle[needed] < 0]
+    if len(missing) > len(free[0]):
+        raise NoRoom("no free shelf for borrowed products")
+    pick = rng.permutation(len(free[0]))[:len(missing)]
+    aisle, y = aisle.copy(), y.copy()
+    aisle[missing], y[missing] = free[0][pick], free[1][pick]
+    return aisle, y
 
 
 def tour_metres(aisle: np.ndarray, y: np.ndarray, lay: dict) -> float:

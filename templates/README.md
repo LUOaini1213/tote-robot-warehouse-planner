@@ -1,7 +1,7 @@
 # 料箱机器人仓，值不值得上？
 
 拿一家英国批发零售商两年的真实订单（公开数据），算出料箱机器人仓要几台机器人、占多大地方、几年回本，并画成图纸、做成能自己改数的测算表和网页。
-结果是能做、但不划算：{{r_robots}} 台机器人、{{r_stations}} 个拣货台，第一年 {{r_pass1}} 的日子能按时做完，可是要 {{payback}} 年才回本，所以不建议买；人工本来就拣得慢（一小时不到 {{need_manual_rate_5}} 行）的仓，才可能 5 年内回本，开两班会更快。
+结果是能做、但不划算：在电脑仿真里，{{r_robots}} 台机器人、{{r_stations}} 个拣货台让第一年 {{r_pass1}} 的日子按时做完（第二年只有 {{r_pass2}}，没到 95% 的目标），可是要 {{payback}} 年才回本，所以不建议买；人工本来就拣得慢（一小时不到 {{need_manual_rate_5}} 行）的仓，才可能 5 年内回本。
 最大的局限：设备价钱和商品大小查不到公开数据，是假设的，只给了范围；拿到真实报价后要重算。
 
 双击 [`index.html`](index.html) 就能打开网页，不用联网：可以看机器人怎么干完最忙的一小时，也可以换成自己的数算一算。
@@ -23,11 +23,11 @@
 
 ## 结论
 
-1. **做得到。** 要 {{r_robots}} 台机器人、{{r_stations}} 个拣货台、{{r_chargers}} 个充电桩、{{r_positions}} 个料箱位，占地 {{r_area}} 平方米，比人工仓少 {{area_saved}}。拿第一年每一天的真实订单放一遍，{{r_pass1}} 的日子能把 16 点前到的订单在 18 点前拣完。
+1. **做得到。** 要 {{r_robots}} 台机器人、{{r_stations}} 个拣货台、{{r_chargers}} 个充电桩、{{r_positions}} 个料箱位，占地 {{r_area}} 平方米，比人工仓少 {{area_saved}}。把第一年每一天的真实订单放进仿真跑一遍，{{r_pass1}} 的日子能把 16 点前到的订单在 18 点前拣完。
 2. **不划算。** 一次投入约 {{r_invest}} 万英镑（约 {{r_invest_rmb}} 万元）。每年省下人工和租金 {{gross_saved}} 万英镑，其中 {{upkeep}} 万又花在维护、软件和电费上，净省 {{r_saving}} 万。{{payback}} 年才回本，而设备按 {{life}} 年算。
-3. **原因是机器人有一半时间闲着。** 设备要按忙日买，算下来全年只有 {{busy}} 的时间在干活：一台机器人一直有活时一小时能搬约 {{rate}} 箱，全年摊下来只搬 {{rate_year}} 箱（平常单少，一趟也背不满）。而这家客户一张订单有很多行，人推着车一小时也能拣 {{m_rate}} 行，走的冤枉路不多。
-4. **单量变大也没用。** 单量涨到 3 倍，机器人要从 {{r_robots}} 台加到 {{v3_robots}} 台，还是要 {{v3_payback}} 年。真正管用的是：人工一小时只能拣 60 行左右（仓大、走路多），再加上开两班，这时约 {{grid60two}} 年回本。
-5. **先做便宜的。** 把热销商品放到离起点近的通道，同样的人一小时多拣 {{place_gain}}，一年省约 {{place_saving}} 万英镑（没有扣掉每月调整货位的工时）。
+3. **原因是机器人有一半时间闲着。** 设备要按忙日买，算下来全年只有 {{busy}} 的时间在干活（排队等的时间也算在内）：一台机器人一直有活时一小时能搬约 {{rate}} 箱，全年摊下来只搬 {{rate_year}} 箱（平常单少，一趟也背不满）。而这家客户一张订单有很多行，人推着车一小时也能拣 {{m_rate}} 行，走的冤枉路不多。
+4. **光靠单量变大不够。** 单量涨到 3 倍，机器人要从 {{r_robots}} 台加到 {{v3_robots}} 台；仓也变大，人工多走路，一小时从 {{m_rate}} 行慢到 {{v3_rate}} 行。这时约 {{v3_payback}} 年回本，还是超过 {{life}} 年。真正管用的是：人工一小时只能拣 60 行左右（仓大、走路多），再加上开两班，这时约 {{grid60two}} 年回本。
+5. **先做便宜的。** 把热销商品放到离起点近的通道，和随便放比，同样的人一小时多拣 {{place_gain}}，一年省约 {{place_saving}} 万英镑（没有扣掉每月调整货位的工时）。
 
 ## 订单长什么样
 
@@ -37,10 +37,11 @@
 | 一天多少订单行 | {{day_mean}} | {{day_p95}} | {{day_max}} |
 | 一小时多少订单行 | {{hour_mean}} | {{hour_p95}} | {{hour_max}} |
 
+- 早上 8 点开门；18 点以后来的订单，算到下一个营业日。
 - 一张订单平均 {{per_order}} 行，一行 {{units_line}} 件；卖得最好的两成商品占 {{top20}} 的订单行；平均每天补 {{refills}} 个料箱。
 - 一行 60 件以上的走整箱区，不算在内：占 {{bulk_lines}} 的行、{{bulk_units}} 的件数。
 
-**按哪个高峰买设备？** 不按最忙的一小时，按「忙日里来得及做完的速度」。先算出每一天要多快才赶得上，再取 95% 的日子都不超过的那个数，是一小时 {{pace}} 行。最忙的一小时来了 {{hour_max}} 行，其中 {{big_share}} 来自 {{big_orders}} 张 {{big_size}} 行以上的大订单，晚一点拣完也不耽误发货。
+**按哪个高峰买设备？** 不按最忙的一小时，按「忙日里来得及做完的速度」。先算出每一天要多快才赶得上，再取 95% 的日子都不超过的那个数，是一小时 {{pace}} 行（最后一箱从开始找货到拣完约要 20 分钟，也留出来了）。最忙的一小时来了 {{hour_max}} 行，其中 {{big_share}} 来自 {{big_orders}} 张 {{big_size}} 行以上的大订单，晚一点拣完也不耽误发货。
 
 | 按什么配 | 一小时多少行 | 机器人 | 拣货台 | 投资（万英镑） | 第一年按时做完的日子 |
 |---|---:|---:|---:|---:|---:|
@@ -91,10 +92,10 @@
 
 - 人工一小时拣不到 {{need_manual_rate_life}} 行，{{life}} 年内能回本；拣不到 {{need_manual_rate_5}} 行，5 年内能回本。
 - 时薪从 {{wage}} 英镑涨到 {{need_wage_life}} 英镑，{{life}} 年内能回本。
-- 晚上也开一班，{{two_robots}} 台机器人就够，{{two_payback}}回本，还是不够。
+- 晚上也开一班，{{two_robots}} 台机器人就够，约 {{two_payback}}回本，还是不够。
 - 机器人降价帮助有限：{{price_sentence}}
 
-把每个数在范围里从低到高逐个改一遍，影响最大的依次是：{{top1}}、{{top2}}、{{top3}}。{{flip_sentence}}所有数一起随机变 {{mcn}} 次，{{life}} 年内能回本的只占 {{mclife}}。
+把每个数在范围里从低到高逐个改一遍，影响最大的依次是：{{top1}}、{{top2}}、{{top3}}。{{flip_sentence}}单量和班次不变，其余 {{mcinputs}} 个数一起随机变 {{mcn}} 次（离现在的值越近，抽中的机会越大），{{life}} 年内能回本的只占 {{mclife}}；换成范围里每个值机会一样，也只占 {{mceven}}。
 
 ## 怎么算的
 
@@ -113,7 +114,7 @@
 | 仿真和排队论公式比，{{queue_cases}} 种情况 | 最多差 {{queue_gap}}，事先定的标准是 5% |
 | 粗算公式和仿真比，{{formula_cases}} 种没用来校准的配置 | 最多差 {{formula_gap}}，标准是 15% |
 | 订单进多少出多少、料箱送回多少、机器人的时间加起来 | 全部对得上 |
-| 单量 2 倍和 3 倍、改成两班时，公式给的台数对不对 | {{volume_sentence}} |
+| 单量 2 倍、3 倍、5 倍，或者改成两班时，公式给的台数对不对 | {{volume_sentence}} |
 | Excel 的公式和 Python 比，{{excel_cases}} 组输入，另有 {{excel_real}} 组用 Excel 软件打开算；网页也比了 {{page_cases}} 组 | 结果相同 |
 | 图纸上的货架、机器人、拣货台、充电桩数一遍 | 和方案相同 |
 | 换 4 组随机数再跑推荐方案 | {{seeds}} |
@@ -122,7 +123,8 @@
 ## 没算进去的
 
 - 商品的尺寸和重量数据里没有；一个料箱装 60 件是假设。
-- 订单时间用的是发票时间，不一定是客户下单的时间。
+- 订单是 2009 到 2011 年的，时间用的是发票时间，不一定是客户下单的时间；人工、电价和租金用的是 2026 年的数。
+- 省下的场地按能退租或者转租算。退不掉的话，每年只净省 {{no_space_saving}} 万英镑，要 {{no_space_payback}}才回本。
 - 仿真没有算前面通道的拥挤、去充电的路和缺货，所以机器人在这里比实际快一点，实际多半更不划算。
 - 16 点截单、18 点拣完是这里自己定的标准，换成客户真正的发货时间要重算。
 - 只算了取箱高度 4 米的一类机器人。更高的省地更多，价钱和速度要另算。人工仓也没有考虑搭阁楼。
@@ -134,9 +136,9 @@
 ```bash
 python -m venv .venv
 .venv/Scripts/python -m pip install -r requirements.txt   # Windows；其他系统用 .venv/bin/python
-.venv/Scripts/python scripts/run_all.py                   # 重算全部，2 个进程约 26 分钟，中断了能接着跑
-.venv/Scripts/python -m pytest                            # 测试，约半分钟
-.venv/Scripts/python scripts/mutation_test.py             # 故意改坏代码，看测试能不能发现，约 5 分钟
+.venv/Scripts/python scripts/run_all.py                   # 重算全部，2 个进程约半小时（电脑忙时要一两个小时），中断了能接着跑
+.venv/Scripts/python -m pytest                            # 测试，约一分钟
+.venv/Scripts/python scripts/mutation_test.py             # 故意改坏代码，看测试能不能发现，约 10 分钟
 node scripts/render.cjs                                   # 可选：重新打印 PDF 和截图，需要 Playwright
 ```
 
@@ -151,7 +153,7 @@ node scripts/render.cjs                                   # 可选：重新打�
 This project takes two years of real orders from a UK wholesale and online retailer (UCI Online Retail II) and works out what a tote-robot warehouse would need: tote positions, robots, stations, chargers, floor plan, cost and payback, compared with people picking from shelves.
 
 - **It works.** {{r_robots}} robots and {{r_stations}} picking stations finish the orders received by 16:00 before 18:00 on {{r_pass1}} of the days in year one, replayed with the real arrival times in a discrete-event simulation. On the second year, opened only after the plan was fixed, it is {{r_pass2}}. {{second_verdict_en}}
-- **It does not pay here.** About £{{r_invest_k}}k of investment (equipment prices are assumptions) against a net saving of £{{saving_k}}k a year: {{payback}} years. More volume alone does not change that, because the robots grow with it.
+- **It does not pay here.** About £{{r_invest_k}}k of investment (equipment prices are assumptions) against a net saving of £{{saving_k}}k a year: {{payback}} years. More volume alone is not enough: at three times the orders the plan needs {{v3_robots}} robots and still takes about {{v3_payback}} years.
 - **When it would.** Manual picking below about {{need_manual_rate_life}} lines per working hour (payback within {{life}} years), better with a second shift.
 - **Checks.** Queueing formulas (largest gap {{queue_gap}}), {{excel_cases}} input sets compared between Python, the Excel formulas and the web page, the drawing counted against the plan, {{mut_caught}} of {{mut_all}} deliberately broken lines caught by {{tests}} tests.
 - **Limits.** No product sizes in the data, invoice times stand in for order times, equipment prices are assumed with ranges.

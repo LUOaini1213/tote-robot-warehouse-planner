@@ -727,5 +727,57 @@
   "area": 1125.35
  },
  "manual_rate": 123.338,
- "saving_by_placing": 0.0824807
+ "saving_by_placing": 0.0824807,
+ "by_volume": [
+  {
+   "volume": 0.5,
+   "pickers": 2,
+   "positions": 4613,
+   "area": 957.0,
+   "lines_per_hour": 125.38,
+   "metres_per_line": 4.96024,
+   "lines_per_tour": 39.9939,
+   "pass_rate": 1.0
+  },
+  {
+   "volume": 1.5,
+   "pickers": 5,
+   "positions": 7363,
+   "area": 1393.2,
+   "lines_per_hour": 118.185,
+   "metres_per_line": 6.79958,
+   "lines_per_tour": 45.8525,
+   "pass_rate": 1.0
+  },
+  {
+   "volume": 2,
+   "pickers": 6,
+   "positions": 8823,
+   "area": 1595.3,
+   "lines_per_hour": 114.081,
+   "metres_per_line": 7.75149,
+   "lines_per_tour": 46.9504,
+   "pass_rate": 0.993311
+  },
+  {
+   "volume": 3,
+   "pickers": 9,
+   "positions": 11785,
+   "area": 2040.0,
+   "lines_per_hour": 105.811,
+   "metres_per_line": 9.74237,
+   "lines_per_tour": 47.4183,
+   "pass_rate": 0.959866
+  },
+  {
+   "volume": 5,
+   "pickers": 17,
+   "positions": 17811,
+   "area": 2958.15,
+   "lines_per_hour": 93.275,
+   "metres_per_line": 13.4161,
+   "lines_per_tour": 47.7357,
+   "pass_rate": 0.9699
+  }
+ ]
 }

@@ -5,6 +5,7 @@ import pytest
 
 from toteplan import excel, outputs, xlcalc
 from toteplan.common import read_json, ROOT
+from toteplan.planner import evaluate
 from toteplan.sheet_spec import ROWS
 
 
@@ -47,7 +48,7 @@ def test_verdict_cell_uses_the_same_lines(cases):
 
 
 def test_workbook_in_the_repository_is_the_one_the_code_builds():
-    fresh, saved = excel.build(outputs.tool_inputs()), openpyxl.load_workbook(outputs.XLSX)
+    fresh, saved = outputs.workbook(), openpyxl.load_workbook(outputs.XLSX)
     assert fresh.sheetnames == saved.sheetnames
     for ws in fresh:
         for row in ws.iter_rows():
@@ -77,6 +78,21 @@ def test_stored_values_are_what_the_formulas_give():
     for sheet, cell in cells:
         v, w = calc.get(sheet, cell), shown[sheet][cell].value
         assert v == w if isinstance(v, str) else w == pytest.approx(v, rel=1e-9), (sheet, cell)
+
+
+def test_volume_columns_use_the_picking_rate_of_that_volume():
+    """The small table 'what if the volume changes' has to say what planner.py says for that volume and that picking rate."""
+    from toteplan import steps
+    book = openpyxl.load_workbook(outputs.XLSX, data_only=True)
+    calc, main, (_, rows) = book[excel.CALC], book[excel.MAIN], excel.cells(outputs.XLSX)
+    x, rate = steps.inputs(), {}
+    for c, k in zip("CDEFG", excel.VOLUMES):
+        want = evaluate(steps.at_volume(x, k))
+        for key in ("robots", "invest", "saving", "payback", "manual_h"):
+            assert calc[f"{c}{rows[key]}"].value == pytest.approx(want[key], rel=1e-5), (k, key)
+        rate[k] = calc[f"{c}{excel.HEAD['manual_rate']}"].value
+    assert rate[1] > rate[1.5] > rate[2] > rate[3]                          # a bigger building means more walking
+    assert [main[f"J{17 + i}"].value for i in range(5)] == [rate[k] for k in sorted(rate)]
 
 
 def test_changing_the_three_main_inputs_changes_the_answer():

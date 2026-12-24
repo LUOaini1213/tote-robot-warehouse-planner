@@ -19,6 +19,31 @@ def test_order_tables_add_up():
     assert (first, len(ln) - first) == (474763, 517196)
 
 
+def test_cleaning_rules():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("fetch_data", ROOT / "scripts" / "fetch_data.py")
+    f = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(f)
+    rows = {(0, "489434", "85048", 12, 6.95): None, (0, "C489449", "22087", -12, 2.95): "cancelled", (0, "489597", "POST", 1, 18.0): "not_goods",
+            (0, "489598", "GIFT_0001_20", 1, 20.0): "not_goods", (0, "489600", "21000", 0, 1.0): "quantity_not_positive", (0, "489601", "21000", -3, 1.0): "quantity_not_positive",
+            (0, "489602", "21000", 3, 0.0): "price_not_positive", (1, "536365", "85123A", 6, 2.55): "sheet_overlap", (1, "540000", "85123A", 6, 2.55): None}
+    for (sheet, inv, code, qty, price), want in rows.items():
+        assert f.rule(sheet, inv, code, qty, price, {"536365"}) == want, inv
+
+
+def test_finished_jobs_are_forgotten_when_code_or_parameters_change(tmp_path, monkeypatch):
+    import shutil
+    from toteplan import jobs
+    for d in ("config", "toteplan"):
+        shutil.copytree(ROOT / d, tmp_path / d, ignore=shutil.ignore_patterns("__pycache__"))
+    monkeypatch.setattr(jobs, "ROOT", tmp_path)
+    seen = [jobs.code_hash()]
+    for f in ("config/params.json", "toteplan/simulate.py", "toteplan/manual.py"):
+        (tmp_path / f).write_text((tmp_path / f).read_text(encoding="utf-8") + "\n", encoding="utf-8")
+        seen.append(jobs.code_hash())
+    assert len(set(seen)) == 4
+
+
 def test_every_parameter_says_where_it_comes_from():
     with open(ROOT / "data" / "sources.csv", encoding="utf-8", newline="") as f:
         src = {r["id"]: r for r in csv.DictReader(f)}

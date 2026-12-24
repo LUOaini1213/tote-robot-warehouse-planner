@@ -95,8 +95,10 @@ def test_one_robot_per_aisle_two_per_station():
         spans = sorted(q[1:] for q in inside if q[0] == x)
         for (_, e0, i0), (s1, _, i1) in zip(spans, spans[1:]):
             assert i0 == i1 or s1 >= e0 - 1e-6, f"two robots in the aisle at x = {x}"
-    handling = [f for f in d.film if f[1] == 2]
-    assert handling
+    # the replay on the page: 1 = driving, 2 = moving totes, 3 = waiting. The seconds must be those the simulation booked
+    for state, kinds in ((1, ("move",)), (2, ("handle",)), (3, ("wait_aisle", "wait_dock"))):
+        seen = sum(min(b, d.env.now) - a for _, s, a, b in d.film if s == state)
+        assert seen == pytest.approx(sum(q[k] for q in d.acct for k in kinds), rel=0.02), state
 
 
 def test_robots_must_charge():
@@ -183,6 +185,9 @@ def test_a_grown_day_is_made_of_real_orders():
     lines = w.day_lines()
     assert len(twice["sku"]) == lines[d] + min((int(lines[q]) for q in range(28) if q != d), key=lambda v: abs(v - lines[d]))
     assert all(a <= b for a, b in zip(more["t"], more["t"][1:]))
+    halves = [site.grown_day(q, 0.5)["order"] for q in range(28)]     # below 1: some of the day's own orders, about half in the long run
+    days = [simulate.boxes_of_day(w, q)["order"] for q in range(28)]
+    assert all(set(a) <= set(b) for a, b in zip(halves, days)) and 0.4 < sum(map(len, halves)) / sum(map(len, days)) < 0.6
 
 
 def test_report_counts_unsimulated_days_as_passed():

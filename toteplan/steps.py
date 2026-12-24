@@ -9,7 +9,7 @@ from . import cost, demand, runs, selfcheck
 from . import layout as L
 from .common import RESULTS, load_params, read_json, write_json
 from .jobs import run_jobs
-from .planner import ROBOT_UTIL, evaluate, manual_shape, up, verdict
+from .planner import ROBOT_UTIL, chargers_for, evaluate, manual_shape, up, verdict
 
 BUSY = 60                       # days simulated while searching; the final plans run on every day
 PASS, PASS_BASIC, GROWTH = 0.95, 0.80, 1.5
@@ -110,6 +110,9 @@ def step_formula() -> None:
 
 
 # ---- 4. manual warehouse ---------------------------------------------------------------------------
+OTHER_VOLUMES = (0.5, 1.5, 2, 3, 5)
+
+
 def step_manual() -> None:
     d = load("demand")
     pos = d["storage"]["positions_needed"]
@@ -125,6 +128,17 @@ def step_manual() -> None:
     out["layout"] = {k: lay[k] for k in ("aisles", "bays", "positions", "rack_width", "rack_length", "hall_w", "hall_d", "area")}
     out["manual_rate"] = out["popular"]["chosen"]["lines_per_hour"]
     out["saving_by_placing"] = 1 - out["random"]["chosen"]["lines_per_hour"] / out["popular"]["chosen"]["lines_per_hour"]
+    # more orders need more stock and a bigger building, so people walk further: how fast do they pick then?
+    w, p, n = demand.prepare("design"), load_params(), out["popular"]["chosen"]["pickers"]
+    jobs = [{"kind": "manual", "positions": runs.positions_needed(w, p, k), "pickers": up(n * k), "policy": "popular", "grow": float(k), "stock": float(k)}
+            for k in OTHER_VOLUMES]
+    out["by_volume"] = []
+    for k, j, r in zip(OTHER_VOLUMES, jobs, run_jobs(jobs)):
+        while r["pass_rate"] < PASS:                                        # hold the people to the same service rule as the robots
+            j = {**j, "pickers": j["pickers"] + 1}
+            r = run_jobs([j])[0]
+        out["by_volume"].append({"volume": k, "pickers": j["pickers"], "positions": j["positions"], "area": manual_shape(j["positions"], p)["area"],
+                                 **{q: r[q] for q in ("lines_per_hour", "metres_per_line", "lines_per_tour", "pass_rate")}})
     write_json(RESULTS / "manual.json", out)
 
 
@@ -140,14 +154,22 @@ def inputs(**change) -> dict:
     return {**x, **change}
 
 
-def chargers_for(robots: int, p: dict) -> int:
-    return max(1, up(robots * p["charge_h"] / (p["run_h"] + p["charge_h"])))
+def at_volume(x: dict, k: float) -> dict:
+    """The same customer with k times the orders. The people pick at the rate simulated for that volume, not at today's."""
+    m = load("manual")
+    rate = 1.0 if k == 1 else next(q["lines_per_hour"] for q in m["by_volume"] if q["volume"] == k) / m["manual_rate"]
+    return {**x, "lines_day": x["lines_day"] * k, "manual_rate": x["manual_rate"] * rate}
 
 
 def price_of(x: dict, aisles: int, stations: int, robots: int, positions: int) -> dict:
     """evaluate() with the simulated configuration instead of the formula's own."""
     y = {**x, "aisles": aisles, "stations": stations, "robots": robots, "positions_set": positions}
     return evaluate(y)
+
+
+def cheapest(table: list[dict], rule: float) -> dict:
+    """The selection rule of docs/design_zh.md: lowest cost over the whole life among those that meet the service rule."""
+    return min((t for t in table if t["pass_rate"] >= rule), key=lambda t: t["total"])
 
 
 def step_search() -> None:
@@ -165,8 +187,8 @@ def step_search() -> None:
         table.append({"aisles": a, "stations": s, "robots": n, "chargers": chargers_for(n, p), "pass_rate": r["pass_rate"],
                       "days_failed": r["days_failed"], "days_simulated": r["days_simulated"], "worst_done_h": r["worst_done_h"], "area": c["area"],
                       "positions": c["positions"], "invest": c["invest"], "total": c["robot_total"], "lines_per_visit": r["lines_per_visit"]})
-    good = min((t for t in table if t["pass_rate"] >= PASS), key=lambda t: t["total"])
-    basic = min((t for t in table if t["pass_rate"] >= PASS_BASIC and t["aisles"] == good["aisles"]), key=lambda t: t["total"])
+    good = cheapest(table, PASS)
+    basic = cheapest([t for t in table if t["aisles"] == good["aisles"]], PASS_BASIC)
     hits = next(t for t in table if t is good)["lines_per_visit"]
     # design basis: what each way of reading 'the peak' would have bought
     d = load("demand")
@@ -198,10 +220,10 @@ def step_growth() -> None:
              "grow": GROWTH, "stock": GROWTH} for a, s, n in grid]
     table = []
     for (a, s, n), r in zip(grid, run_jobs(jobs)):
-        c = evaluate({**x, "lines_day": x["lines_day"] * GROWTH, "aisles": a, "stations": s, "robots": n})
+        c = evaluate({**at_volume(x, GROWTH), "aisles": a, "stations": s, "robots": n})
         table.append({"aisles": a, "stations": s, "robots": n, "chargers": chargers_for(n, p), "pass_rate": r["pass_rate"],
                       "days_failed": r["days_failed"], "positions": c["positions"], "area": c["area"], "total": c["robot_total"]})
-    good = min((t for t in table if t["pass_rate"] >= PASS), key=lambda t: t["total"])
+    good = cheapest(table, PASS)
     write_json(RESULTS / "growth.json", {"volume": GROWTH, "positions_needed": pos, "table": table, "chosen": good})
 
 
@@ -257,25 +279,28 @@ def step_scale() -> None:
     out = {"two_shifts": [], "volume": []}
     f = evaluate({**x, "shifts": 2, "hours_shift": 8, "aisles": a})
     grid = [(s, n) for s in (1, 2) for n in range(max(2, f["robots"] - 1), f["robots"] + 2)]
-    res = run_jobs([{"kind": "robot", "positions": pos, "aisles": a, "stations": s, "chargers": chargers_for(n, p) + 1, "robots": n, "busiest": BUSY,
-                     "close_h": 24} for s, n in grid])
-    out["two_shifts_formula"] = {"robots": f["robots"], "stations": f["stations"]}
+    two = [{"kind": "robot", "positions": pos, "aisles": a, "stations": s, "chargers": chargers_for(n, p, 2), "robots": n, "busiest": BUSY,
+            "close_h": 24} for s, n in grid]
+    res = run_jobs(two)
+    single = run_jobs([{**two[1], "chargers": 1}])[0]                   # the formula's fleet with a single plug: is the extra one needed?
+    out["two_shifts_one_charger"] = {"robots": two[1]["robots"], "stations": two[1]["stations"], "pass_rate": single["pass_rate"]}
+    out["two_shifts_formula"] = {"robots": f["robots"], "stations": f["stations"], "chargers": f["chargers"]}
     for (s, n), r in zip(grid, res):
         c = evaluate({**x, "shifts": 2, "hours_shift": 8, "aisles": a, "stations": s, "robots": n})
-        out["two_shifts"].append({"stations": s, "robots": n, "pass_rate": r["pass_rate"], "worst_done_h": r["worst_done_h"], "total": c["robot_total"],
+        out["two_shifts"].append({"stations": s, "robots": n, "chargers": c["chargers"], "pass_rate": r["pass_rate"], "worst_done_h": r["worst_done_h"], "total": c["robot_total"],
                                   "invest": c["invest"]})
     ok = [t for t in out["two_shifts"] if t["pass_rate"] >= PASS]
     out["two_shifts_chosen"] = min(ok, key=lambda t: t["total"]) if ok else None
-    for k in (2, 3):                                    # how many robots does the simulation want where the formula was never fitted?
-        x_k = {**x, "lines_day": x["lines_day"] * k}
+    for k, more in ((2, (0, 1, 2, 3)), (3, (0, 1, 2, 3)), (5, (0, 4, 8, 12))):      # how many robots does the simulation want where the formula was never fitted?
+        x_k = at_volume(x, k)
         f = evaluate(x_k)
         need = runs.positions_needed(w, p, k)
-        tries = [f["robots"] + q for q in range(4)]
+        tries = [f["robots"] + q for q in more]
         jobs = [{"kind": "robot", "positions": need, "aisles": f["aisles"], "stations": f["stations"], "chargers": chargers_for(n, p), "robots": n,
                  "refills": f["refill_stations"], "busiest": BUSY, "grow": float(k), "stock": float(k)} for n in tries]
         rows = [{"robots": n, "pass_rate": r["pass_rate"], "payback": evaluate({**x_k, "robots": n})["payback"]} for n, r in zip(tries, run_jobs(jobs))]
         enough = next((r for r in rows if r["pass_rate"] >= PASS), None)
-        out["volume"].append({"volume": k, "lines_day": x_k["lines_day"], "aisles": f["aisles"], "stations": f["stations"],
+        out["volume"].append({"volume": k, "lines_day": x_k["lines_day"], "manual_rate": x_k["manual_rate"], "aisles": f["aisles"], "stations": f["stations"],
                               "refill_stations": f["refill_stations"], "formula_robots": f["robots"],
                               "tries": rows, "enough": enough, "positions_formula": f["positions_needed"], "positions_counted": need})
     write_json(RESULTS / "scale.json", out)
@@ -292,8 +317,7 @@ def step_cost() -> None:
     out = {"plans": {}, "fx": fx}
     for name in ("basic", "recommended", "growth"):
         s = plans[name]
-        r = evaluate({**x, "aisles": s["aisles"], "stations": s["stations"], "robots": s["robots"], "chargers": s["chargers"],
-                      "lines_day": x["lines_day"] * s["designed_for"]})
+        r = evaluate({**at_volume(x, s["designed_for"]), "aisles": s["aisles"], "stations": s["stations"], "robots": s["robots"], "chargers": s["chargers"]})
         out["plans"][name] = {**{k: r[k] for k in MONEY}, "verdict": verdict(r["payback"], x["life"]), "volume": s["designed_for"]}
     rec = plans["recommended"]
     fixed = {"aisles": rec["aisles"], "stations": rec["stations"], "robots": rec["robots"], "chargers": rec["chargers"]}
@@ -345,13 +369,17 @@ def step_sensitivity() -> None:
                        "extra_cost": [extra(a), extra(b)], "width": abs(extra(a) - extra(b)), "base_extra_cost": extra(base), "manual_rate": rates[k],
                        "part_of": None if k == "t_unit" else "manual_rate"})
     # the picking rate of the people as one number: the public benchmark of 80 to 120 lines per paid hour (S08)
-    swings += cost.swing(x, {"lines_day": (x["lines_day"] * 0.5, x["lines_day"] * 2), "manual_rate": (80 / x["paid_ratio"], 120 / x["paid_ratio"])})
+    swings += cost.swing(x, {"manual_rate": (80 / x["paid_ratio"], 120 / x["paid_ratio"])})
+    half, twice = at_volume(x, 0.5), at_volume(x, 2)                # another volume means another building, so the people pick at another rate
+    swings.append({**cost.compare("lines_day", x, half, twice), "manual_rate": [half["manual_rate"], twice["manual_rate"]]})
     swings.sort(key=lambda r: -r["width"])
     slow, fast = min(min(v) for v in rates.values()), max(max(v) for v in rates.values())
-    many = {**{k: v for k, v in ranges.items()}, "manual_rate": (slow, fast)}
+    many = {**ranges, "manual_rate": (slow, fast)}
+    slower = twice["manual_rate"] / x["manual_rate"]
     out = {"swings": swings, "robots_base": base["robots"], "manual_rate_range": [slow, fast],
            "all_at_once": cost.draw_many(x, many, 4000, 11, integers=("carry",)),
-           "all_at_once_double_volume": cost.draw_many({**x, "lines_day": 2 * x["lines_day"]}, many, 4000, 11, integers=("carry",))}
+           "all_at_once_even": cost.draw_many(x, many, 4000, 11, integers=("carry",), even=True), "all_at_once_inputs": len(many),
+           "all_at_once_double_volume": cost.draw_many(twice, {**many, "manual_rate": (slow * slower, fast * slower)}, 4000, 11, integers=("carry",))}
     # when would it be worth it? picking rate of the people x volume, for one and two shifts
     vol, rate = (0.5, 1, 1.5, 2, 3), (40, 50, 60, 80, 100, 120, 140)
     grid = {}
@@ -361,7 +389,7 @@ def step_sensitivity() -> None:
     # favourable conditions, added one after another
     ladder, y = [], dict(x)
     ladder.append({"what": "现在的样子", **_brief(y)})
-    for what, ch in (("单量涨到 3 倍", {"lines_day": x["lines_day"] * 3}), ("再改成两班", {"shifts": 2, "hours_shift": 8}),
+    for what, ch in (("单量涨到 3 倍（仓变大，人工也变慢）", at_volume(x, 3)), ("再改成两班", {"shifts": 2, "hours_shift": 8}),
                      ("再加上人工一小时只能拣 60 行（仓大、走路多）", {"manual_rate": 60})):
         y = {**y, **ch}
         ladder.append({"what": what, **_brief(y)})

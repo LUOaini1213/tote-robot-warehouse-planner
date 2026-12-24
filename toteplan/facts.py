@@ -218,6 +218,7 @@ def facts() -> dict:
              life=f"{p['life']:g}", fx=n2(fx), price_robot=wan(p["price_robot"]), price_robot_rmb=n0(p["price_robot"] * fx / 1e4), price_robot_k=kilo(p["price_robot"]),
              price_low=wan(table["price_robot"]["low"]), price_high=wan(table["price_robot"]["high"]), kinds_assumed=n0(sum(q["kind"] == "假设" for q in table.values())),
              kinds_public=n0(sum(q["kind"] != "假设" for q in table.values())), no_space_payback=years(money["without_space_value"]["payback"]),
+             no_space_saving=wan(money["without_space_value"]["saving"]),
              random_payback=years(slow["robot_payback_against_random"]))
     for k in ("manual_rate", "wage"):
         for t in ("5", f"{p['life']:g}"):
@@ -230,7 +231,8 @@ def facts() -> dict:
     top = [q for q in sens["swings"] if not q.get("part_of")]        # not the single steps of manual picking, but the rate as a whole
     f.update(top1=name_of(top[0]["key"]), top2=name_of(top[1]["key"]), top3=name_of(top[2]["key"]),
              mc5=pct(sens["all_at_once"]["within_5_years"]), mclife=pct(sens["all_at_once"]["within_life"]), mcn=n0(sens["all_at_once"]["draws"]),
-             mclife2=pct(sens["all_at_once_double_volume"]["within_life"]))
+             mclife2=pct(sens["all_at_once_double_volume"]["within_life"]), mcinputs=n0(sens["all_at_once_inputs"]),
+             mceven=pct(sens["all_at_once_even"]["within_life"]))
     for i, q in enumerate(sens["ladder"]):
         f.update({f"step{i}_robots": n0(q["robots"]), f"step{i}_payback": years(q["payback"]), f"step{i}_invest": wan(q["invest"]), f"step{i}_verdict": q["verdict"]})
 
@@ -242,11 +244,10 @@ def facts() -> dict:
     f.update(two_robots=n0(t["robots"]), two_stations=n0(t["stations"]), two_pass=pct(t["pass_rate"]), two_invest=wan(two["invest"]), two_payback=years(two["payback"]),
              two_formula=n0(scale["two_shifts_formula"]["robots"]))
     for q in scale["volume"]:
-        e = q["enough"]
-        must(e is not None, f"one of the tried fleets is enough at {q['volume']} times the volume")
+        e = q["enough"] or q["tries"][-1]                               # the largest fleet that was tried, if none was enough
+        must(q["enough"] is not None or q["volume"] > 3, f"one of the tried fleets is enough at {q['volume']} times the volume")
         f.update({f"v{q['volume']}_formula": n0(q["formula_robots"]), f"v{q['volume']}_robots": n0(e["robots"]), f"v{q['volume']}_payback": n0(e["payback"]),
-                  f"v{q['volume']}_pass": pct(e["pass_rate"]), f"v{q['volume']}_first": pct(q["tries"][0]["pass_rate"]),
-                  f"v{q['volume']}_short": pct(e["robots"] / q["formula_robots"] - 1, 0)})
+                  f"v{q['volume']}_pass": pct(e["pass_rate"]), f"v{q['volume']}_rate": n0(q["manual_rate"])})
 
     # second year
     d2 = check["demand"]
@@ -282,14 +283,19 @@ def facts() -> dict:
                            f"一台要从 {f['price_robot']} 万英镑降到约 {n0(cheap)} 英镑，{f['life']} 年内才回得了本。")
     flips = [name_of(q["key"]) for q in top if min(q["extra_cost"]) < 0]
     f["flip_sentence"] = ("单独改就能翻盘的有：" + "、".join(flips) + "。") if flips else "没有哪一个单独改了就能翻盘。"
-    must(min(q["enough"]["payback"] for q in scale["volume"]) > p["life"], "a bigger volume still does not pay back within the life")
-    v2, v3 = scale["volume"]
-    must(t["robots"] == scale["two_shifts_formula"]["robots"], "with two shifts the simulation wants as many robots as the formula")
+    v2, v3, v5 = scale["volume"]
+    must(min(q["enough"]["payback"] for q in (v2, v3)) > p["life"], "two or three times the volume still does not pay back within the life")
+    must(v3["enough"]["payback"] < c["payback"] and v3["manual_rate"] < v2["manual_rate"] < m["manual_rate"], "with more orders people pick more slowly and the payback gets shorter")
+    must(t["robots"] == scale["two_shifts_formula"]["robots"] and t["chargers"] == scale["two_shifts_formula"]["chargers"], "with two shifts the simulation wants what the formula says")
+    one = scale["two_shifts_one_charger"]
+    must(one["pass_rate"] < 0.95 and t["chargers"] == 2, "with two shifts a single charger is not enough")
     short = v3["enough"]["robots"] - v3["formula_robots"]
     must(short >= v2["enough"]["robots"] - v2["formula_robots"] >= 0 and short > 0, "the formula falls short more at three times the volume than at twice")
     f["formula_short"] = f"3 倍时少 {short} 台"
-    f["volume_sentence"] = (f"两班：都是 {f['two_formula']} 台。单量 2 倍：公式 {f['v2_formula']} 台，仿真要 {f['v2_robots']} 台。3 倍：公式 {f['v3_formula']} 台，仿真要 {f['v3_robots']} 台"
-                            + f"。单量大时公式会少算，{f['formula_short']}")
+    five = f"仿真要 {f['v5_robots']} 台左右" if v5["enough"] else f"仿真里加到 {f['v5_robots']} 台还只有 {f['v5_pass']} 的日子按时"
+    f["volume_sentence"] = (f"两班：都是 {f['two_formula']} 台，配 {t['chargers']} 个充电桩（只配 1 个时只有 {pct(one['pass_rate'])}，不够）。"
+                            f"单量 2 倍：公式 {f['v2_formula']} 台，仿真要 {f['v2_robots']} 台。3 倍：公式 {f['v3_formula']} 台，仿真要 {f['v3_robots']} 台。"
+                            f"5 倍：公式 {f['v5_formula']} 台，{five}。单量越大公式少算得越多，所以测算表和网页只在 1 到 3 倍内能参考")
     f["svg_hours"] = svg_hours(d["lines_by_hour_share"])
     full = L.robot_layout(r["positions"], r["aisles"], r["stations"], r["chargers"], p)
     f["svg_plan"] = svg_plan(full, r["robots"], {
@@ -312,6 +318,10 @@ def facts() -> dict:
 
 
 # ---- sentences for the page ------------------------------------------------------------------------
+def v3_short(f: dict) -> int:
+    return int(f["v3_robots"]) - int(f["v3_formula"])
+
+
 def page_text(f: dict) -> dict:
     money, sens, plans, film = (steps.load(k) for k in ("cost", "sensitivity", "plans", "film"))
     x = steps.inputs()
@@ -327,22 +337,24 @@ def page_text(f: dict) -> dict:
     must(bool(good), "somewhere in the grid buying is worth it")
     flips = [s for s in sens["swings"] if min(s["extra_cost"]) < 0]
     if flips:
-        swing = f"逐个把一个数改到范围的最低和最高，别的不动，看 {f['life']} 年里机器人仓比人工仓多花多少。单独改就能翻盘的只有：" + "、".join(name_of(s["key"]) for s in flips) + "。"
+        swing = f"逐个把一个数改到范围的最低和最高，别的不动（单量一变，仓的大小和人工速度跟着变），看 {f['life']} 年里机器人仓比人工仓多花多少。单独改就能翻盘的只有：" + "、".join(name_of(s["key"]) for s in flips) + "。"
     else:
-        swing = f"逐个把一个数改到范围的最低和最高，别的不动，看 {f['life']} 年里机器人仓比人工仓多花多少。没有哪一个单独改了就能翻盘。"
+        swing = f"逐个把一个数改到范围的最低和最高，别的不动（单量一变，仓的大小和人工速度跟着变），看 {f['life']} 年里机器人仓比人工仓多花多少。没有哪一个单独改了就能翻盘。"
     filmed = next(r for r in plans["recommended"]["day_rows"] if r[0] == film["day"])
     must(filmed[3], "the filmed day was finished in time")
     late = {r[0][5:] for r in plans["recommended"]["day_rows"] if not r[3]}
     must(all("11-01" <= q <= "12-10" for q in late), "the late days are in November and early December")
     return {
-        "why": f"能做，但不划算。{f['r_robots']} 台机器人能让 {f['r_pass1']} 的日子按时做完，可是一天平均只有 {f['day_mean']} 行订单，机器人只有 {f['busy']} 的时间在干活；"
+        "why": f"能做，但不划算。电脑仿真里，{f['r_robots']} 台机器人能让第一年 {f['r_pass1']} 的日子按时做完，可是一天平均只有 {f['day_mean']} 行订单，机器人只有 {f['busy']} 的时间在干活；"
                f"人推着小车一小时也能拣 {f['m_rate']} 行。每年省下的人工和租金是 {f['gross_saved']} 万英镑，其中 {f['upkeep']} 万又花在维护、软件和电费上。",
         "hour": f"{film['day']} 这天有 {n0(filmed[1])} 行订单，比第一年 95% 的日子都忙。{film['hour']} 点到 {film['hour'] + 1} 点来了 {n0(film['lines_in_hour'])} 行，"
                 f"当场拣完 {n0(film['done_in_hour'])} 行，剩下的随后补上：16 点前到的订单，{clock(filmed[2])} 全部拣完。",
         "year": f"2009 年 12 月到 2010 年 11 月，{f['days1']} 个营业日，每根柱子是一天。平均 {f['day_mean']} 行，最忙 {f['day_max']} 行。推荐方案没赶上的 {f['r_fail1']} 天都在 11 月和 12 月初；要让每一天都赶上，就得为这几天多买机器人，平常闲得更厉害。",
-        "when": "单量涨几倍也不够：订单多了，机器人也要跟着加。真正管用的是两件事：人工本来就拣得慢（仓大、走路多），再加上每天开两班，让机器人多干几个小时。",
+        "when": f"光靠单量变大不够：机器人要跟着加，单量 3 倍时还要约 {f['v3_payback']} 年回本。真正管用的是两件事：人工本来就拣得慢（仓大、走路多），再加上每天开两班，让机器人多干几个小时。",
+        "heat_note": f"格子里是用公式算的回本年数。单量 3 倍那一列，公式会少算 {v3_short(f)} 台机器人，实际再久一点。框起来的是最接近这家客户现在情况的格子，其余条件不变。",
         "swing": swing,
-        "calc_note": f"公式用仿真核对过每天 {f['day_mean']} 行的 1 到 3 倍，单量大时机器人会少算，{f['formula_short']}。超出这个范围只能当参考。",
+        "calc_note": f"单量变大，仓也变大，人工要多走路：仿真里单量 2 倍时一小时拣 {f['v2_rate']} 行，3 倍时 {f['v3_rate']} 行。改单量时，请把人工速度也一起改。"
+                     f"公式用仿真核对过每天 {f['day_mean']} 行的 1 到 3 倍，单量大时机器人会少算，{f['formula_short']}。超出这个范围只能当参考。",
         "plan_note": f"按时做完：当天 16 点前到的订单，18 点前全部拣完。预留增长方案按单量是现在的 {f['growth']} 倍来配；也可以先买推荐方案的 {f['r_robots']} 台机器人，货架和场地按它留好，以后再加 {f['g_extra']} 台。",
         "limit": plan_limits(plans),
         "limits": [

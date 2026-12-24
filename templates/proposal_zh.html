@@ -5,8 +5,8 @@
 <p class="lead">客户：一家英国批发零售商（示例，用公开的真实订单做）　方案：Wenjie Luo　2026-12-24</p>
 <div class="box">
 <p class="big">按现在的单量，不建议买断这套系统。</p>
-<p>它做得到：{{r_robots}} 台机器人、{{r_stations}} 个拣货台，第一年里 {{r_pass1}} 的日子能把 16 点前到的订单在 18 点前拣完。但它不划算：一次要投 {{r_invest}} 万英镑（约 {{r_invest_rmb}} 万元），每年只省 {{r_saving}} 万英镑，{{payback}} 年才回本，设备按 {{life}} 年算早就该换了。</p>
-<p>先做一件花钱很少的事：把热销商品搬到离起点最近的通道。同样的人，一小时能多拣 {{place_gain}}，一年省约 {{place_saving}} 万英镑（没扣每月调整货位的工时）。等第六节里的条件变了，再来谈机器人。</p>
+<p>它做得到：{{r_robots}} 台机器人、{{r_stations}} 个拣货台，电脑仿真里，第一年 {{r_pass1}} 的日子能把 16 点前到的订单在 18 点前拣完。但它不划算：一次要投 {{r_invest}} 万英镑（约 {{r_invest_rmb}} 万元），每年只省 {{r_saving}} 万英镑，{{payback}} 年才回本，设备按 {{life}} 年算早就该换了。</p>
+<p>先做一件花钱很少的事：把热销商品搬到离起点最近的通道。和随便放比，同样的人一小时能多拣 {{place_gain}}，一年省约 {{place_saving}} 万英镑（没扣每月调整货位的工时）。等第六节里的条件变了，再来谈机器人。</p>
 </div>
 <h2>一、你们的订单长什么样</h2>
 <div class="cols"><div>
@@ -34,7 +34,7 @@
 <tr><td>推荐</td><td>{{r_robots}}</td><td>{{r_stations}}</td><td>{{r_positions}}</td><td>{{r_invest}}</td><td>{{r_pass1}}</td><td>{{r_pass2}}</td><td>一天超过 {{r_first_fail}} 行</td></tr>
 <tr><td>预留增长</td><td>{{g_robots}}</td><td>{{g_stations}}</td><td>{{g_positions}}</td><td>{{g_invest}}</td><td>{{g_pass1}}</td><td>{{g_pass2}}</td><td>单量超过现在的 {{g_volume}} 倍</td></tr></table>
 <p>行数按第一年算。行数不多、大订单赶在截单前一起来，也会晚：第二年有一天只有 {{few_lines}} 行，可是 {{few_last}} 行在 15 点到 16 点才来，推荐方案做到 {{few_done}}。</p>
-<div class="foot"><span>示例方案，用公开数据和公开参数做。设备价钱是假设，不是报价。</span><span>1 / 2</span></div>
+<div class="foot"><span>示例方案。订单数据：Online Retail II（UCI，CC BY 4.0）。设备价钱是假设，不是报价。</span><span>1 / 2</span></div>
 </div>
 
 <div class="page">
@@ -44,7 +44,7 @@
 <tr><td>料箱位（{{r_racks}} 组货架，{{r_levels}} 层）</td><td>{{r_positions}} 个</td></tr><tr><td>机器人</td><td>{{r_robots}} 台</td></tr>
 <tr><td>拣货台，另加补货台</td><td>{{r_stations}} 个，1 个</td></tr><tr><td>充电桩</td><td>{{r_chargers}} 个</td></tr>
 <tr><td>场地（不含整箱区和打包区）</td><td>{{r_hall_w}} × {{r_hall_d}} 米</td></tr></table>
-<p><b>做得完吗？</b>用你们第一年每一天的真实订单在电脑里放了一遍：{{days1}} 天里有 {{r_fail1}} 天没赶上，最晚的一天 {{r_worst1}} 才拣完。一张订单从到仓到拣完，一半在 {{order_median}} 分钟以内。</p>
+<p><b>做得完吗？</b>用你们第一年每一天的真实订单在电脑里放了一遍：{{days1}} 天里有 {{r_fail1}} 天没赶上，最晚的一天 {{r_worst1}} 才拣完。一张订单从到仓到拣完，一半只要约 {{order_median}} 分钟。</p>
 <p><b>第二年呢？</b>方案定好以后，才拿第二年的真实订单放一遍，看完没有再改方案：{{r_pass2}} 的日子按时做完，{{second_verdict}}</p>
 </div></div>
 <h2>五、和人工仓比一比</h2>
@@ -60,8 +60,8 @@
 <ul>
 <li><b>人工拣得慢</b>：别的不变，一个人一小时拣不到 {{need_manual_rate_life}} 行，{{life}} 年内能回本；拣不到 {{need_manual_rate_5}} 行，5 年内能回本。模型里你们是 {{m_rate}} 行，请先在现场量一次。</li>
 <li><b>人工变贵</b>：时薪从 {{wage}} 英镑涨到 {{need_wage_life}} 英镑以上，{{life}} 年内能回本。</li>
-<li><b>多开一班</b>：订单可以晚上拣、第二天早上发的话，{{two_robots}} 台机器人就够，{{two_payback}}回本。单靠这一条还不够，要和上面两条一起看。</li>
-<li>只是单量变大没有用：机器人要跟着加，回本年数差不多。</li>
+<li><b>多开一班</b>：订单可以晚上拣、第二天早上发的话，{{two_robots}} 台机器人就够，约 {{two_payback}}回本。单靠这一条还不够，要和上面两条一起看。</li>
+<li>只是单量变大还不够：单量到 3 倍，机器人要加到 {{v3_robots}} 台，仍要约 {{v3_payback}} 年回本。</li>
 </ul>
 <h2>七、还没核实的，和要请你们给的</h2>
 <ul>

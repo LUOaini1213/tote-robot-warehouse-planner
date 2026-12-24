@@ -37,6 +37,14 @@ def test_too_much_stock_is_an_error_and_the_site_then_keeps_less():
     assert r["lines_done"] == 2 and site.squeezed["2010-04"] < 4000
 
 
+def test_robots_in_repair_stay_out_for_the_day():
+    w = month()
+    lay, _, _ = small_site(params())
+    day = w.days.index("2010-04-02")
+    assert [runs.Site(w, params(uptime=u)).robot_day(lay, 3, day)["robots_in"] for u in (1.0, 0.0)] == [3, 1]     # one robot is always kept
+    assert runs.Site(w, params(uptime=0.0)).robot_day(lay, 3, day, outages=False)["robots_in"] == 3
+
+
 def test_lift_seconds_in_the_site_are_there_and_back():
     w, p = month(), params()
     lay, own, _ = small_site(p)

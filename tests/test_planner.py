@@ -47,6 +47,12 @@ def test_flow_robots_and_stations_by_hand():
     assert r["chargers"] == math.ceil(r["robots"] * 2 / 9)
 
 
+def test_two_shifts_need_one_more_charger():
+    one, two = planner.evaluate(x(robots=4)), planner.evaluate(x(robots=4, shifts=2, hours_shift=8))
+    assert one["chargers"] == 1 and two["chargers"] == 2
+    assert two["equip"] - one["equip"] == params()["price_charger"] + (two["stations"] - one["stations"]) * params()["price_station"]
+
+
 def test_refill_stations_grow_with_the_volume():
     # 175 totes a day, twice that on a busy day, 45 s each, ten hours, 85% busy: 0.51 of a person
     assert [planner.evaluate(x(lines_day=1500 * k))["refill_stations"] for k in (1, 1.9, 2, 4)] == [1, 1, 2, 3]

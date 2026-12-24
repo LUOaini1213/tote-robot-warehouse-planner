@@ -91,9 +91,15 @@ def _w(ws, cell, v, bold=False, size=10, color=INK, fill=None, num=None, align=N
     return c
 
 
-def build(x: dict) -> openpyxl.Workbook:
-    """x: base inputs (steps.inputs()), with *_set overrides (0 = formula)."""
+HEAD = {"lines_day": 7, "manual_rate": 8}       # inputs that change from column to column, with their row on the calculation sheet
+FIRST_ROW = 9                                   # where the formulas start
+
+
+def build(x: dict, pace: dict | None = None) -> openpyxl.Workbook:
+    """x: base inputs (steps.inputs()), with *_set overrides (0 = formula). ``pace`` {volume: picking rate of the people at
+    that volume, compared with today}: more orders need a bigger building, and there people walk further."""
     x = {"aisles_set": 0, "robots_set": 0, "stations_set": 0, **x}
+    pace = {1: 1.0, **(pace or {})}
     book = openpyxl.Workbook()
     main, more, calc, src, help_ = book.active, book.create_sheet(MORE), book.create_sheet(CALC), book.create_sheet(SRC), book.create_sheet(HELP)
     main.title = MAIN
@@ -148,19 +154,23 @@ def build(x: dict) -> openpyxl.Workbook:
 
     # the calculation, one column per volume
     _w(calc, "A1", "计算过程", True, 14)
-    _w(calc, "A2", "每一行都是公式。C 列是你的方案，右边几列只把订单量乘上第 5 行的倍数。", color=SOFT)
+    _w(calc, "A2", "每一行都是公式。C 列是你的方案；右边几列把订单量乘上第 5 行，把人工速度乘上第 6 行（仿真算的：单量大，仓也大，人走得更远）。", color=SOFT)
     _w(calc, "A4", "", fill=F_HEAD)
     _w(calc, "B4", "单位", True, fill=F_HEAD)
     cols = [get_column_letter(3 + i) for i in range(len(VOLUMES))]
     for c, v in zip(cols, VOLUMES):
         _w(calc, f"{c}4", "你的方案" if v == 1 else "单量变化", True, fill=F_HEAD, align="right")
         _w(calc, f"{c}5", v, color="1F4E9E", fill=None if v == 1 else F_IN, num='0.0"倍"', align="right")
-        _w(calc, f"{c}6", f"={where['lines_day']}*{c}5", num="#,##0", align="right")
+        _w(calc, f"{c}6", pace.get(v, 1.0), color="1F4E9E", fill=None if v == 1 else F_IN, num="0%", align="right")
+        for k, row in HEAD.items():
+            _w(calc, f"{c}{row}", f"={where[k]}*{c}{5 if k == 'lines_day' else 6}", num=fmt(k), align="right")
     _w(calc, "A5", "订单量是现在的几倍")
-    _w(calc, "A6", "平均每天多少订单行")
-    _w(calc, "B6", "行", color=SOFT)
+    _w(calc, "A6", "人工速度是现在的几成")
+    for k, row in HEAD.items():
+        _w(calc, f"A{row}", label(k)[0])
+        _w(calc, f"B{row}", label(k)[1], color=SOFT)
     rows: dict[str, int] = {}
-    r = 7
+    r = FIRST_ROW
     for key, zh, unit, f in ROWS:
         if key == "#":
             _w(calc, f"A{r}", zh, True, color=SOFT)
@@ -172,7 +182,7 @@ def build(x: dict) -> openpyxl.Workbook:
             def ref(n, c=c):
                 if n.endswith("_set") and c != "C":             # numbers fixed by hand belong to your own plan only
                     return "0"
-                return f"{c}$6" if n == "lines_day" else f"{c}{rows[n]}" if n in rows else where[n]
+                return f"{c}${HEAD[n]}" if n in HEAD else f"{c}{rows[n]}" if n in rows else where[n]
             _w(calc, f"{c}{r}", excel(f, ref), num=fmt(key), align="right")
         for col in ["A", "B", *cols]:
             calc[f"{col}{r}"].border = EDGE
@@ -206,15 +216,16 @@ def build(x: dict) -> openpyxl.Workbook:
         for col in "ABC":
             main[f"{col}{rr}"].border = EDGE
     _w(main, "E15", "单量变了会怎样", True, 12)
-    for col, t in zip("EFGHI", ("每天订单行", "机器人（台）", "投资（英镑）", "每年省（英镑）", "几年回本")):
+    for col, t in zip("EFGHIJ", ("每天订单行", "机器人（台）", "投资（英镑）", "每年省（英镑）", "几年回本", "人工一小时拣几行")):
         _w(main, f"{col}16", t, True, fill=F_HEAD, align="right")
     order = sorted(range(len(VOLUMES)), key=lambda i: VOLUMES[i])
     for j, i in enumerate(order):
         rr, c = 17 + j, cols[i]
-        _w(main, f"E{rr}", f"='{CALC}'!{c}6", num="#,##0", align="right")
+        for col, k in (("E", "lines_day"), ("J", "manual_rate")):
+            _w(main, f"{col}{rr}", f"='{CALC}'!{c}{HEAD[k]}", num="#,##0", align="right")
         for col, k in zip("FGHI", ("robots", "invest", "saving", "payback")):
             _w(main, f"{col}{rr}", out(k, c), num=fmt(k), align="right")
-        for col in "EFGHI":
+        for col in "EFGHIJ":
             main[f"{col}{rr}"].border = EDGE
     ch = BarChart()
     ch.type, ch.grouping, ch.overlap, ch.gapWidth = "bar", "stacked", 100, 60
@@ -253,8 +264,9 @@ def build(x: dict) -> openpyxl.Workbook:
         ("3. 「计算过程」里每一步都是公式，可以顺着看。想自己指定台数，在「其他参数」最下面填；填 0 就按公式算。", False),
         ("看结果时要知道", True), ("1. 这是粗算。它和仿真的产量相差多少，见仓库 README 里的核对表。", False),
         ("2. 公式只用仿真核对过每天约 1500 到 4600 行、一班或两班的情况。单量越大，机器人越容易少算（约一成），超出这个范围只能当参考。", False),
-        ("3. 一行要 60 件以上的整箱订单不算在内；打包、收货、退货也不算，两种仓都一样。", False),
-        ("4. 回本年限没有算贷款利息和涨价。5 年以内算值得买；超过设备寿命（8 年，假设）算不建议买。", False),
+        ("3. 单量变大，仓也变大，人工要多走路、会变慢。「单量变了会怎样」那张小表已经按仿真的结果放慢了；自己改订单量时，请把人工速度也一起改。", False),
+        ("4. 一行要 60 件以上的整箱订单不算在内；打包、收货、退货也不算，两种仓都一样。", False),
+        ("5. 回本年限没有算贷款利息和涨价。5 年以内算值得买；超过设备寿命（8 年，假设）算不建议买。", False),
         ("几个不好懂的数", True),
         ("忙日倍数：忙的那天要赶在收工前拣完，每小时要拣的行数是平均每小时的几倍。没有订单明细时先用表里的数。", False),
         ("旺季是平均的几倍：旺季时每天出多少件，除以全年平均每天出多少件。用来算旺季要多放几箱货。", False),
@@ -264,12 +276,12 @@ def build(x: dict) -> openpyxl.Workbook:
         _w(help_, f"A{1 + i}", t, b, 12 if b else 10, wrap=True)
     help_.column_dimensions["A"].width = 100
 
-    for ws, widths in ((main, dict(A=30, B=14, C=14, D=3, E=26, F=14, G=14, H=15, I=12)), (more, dict(A=38, B=13, C=16, D=9, E=52)),
+    for ws, widths in ((main, dict(A=30, B=14, C=14, D=3, E=26, F=14, G=14, H=15, I=12, J=18)), (more, dict(A=38, B=13, C=16, D=9, E=52)),
                        (calc, {"A": 38, "B": 10, **{c: 14 for c in cols}}), (src, dict(A=34, B=60, C=60, D=16, E=8, F=16, G=60))):
         for c, w in widths.items():
             ws.column_dimensions[c].width = w
         ws.sheet_view.showGridLines = False
-    calc.freeze_panes, more.freeze_panes, src.freeze_panes = "C7", "A5", "A4"
+    calc.freeze_panes, more.freeze_panes, src.freeze_panes = f"C{FIRST_ROW}", "A5", "A4"
     for ws in book:
         ws.page_setup.orientation, ws.page_setup.fitToWidth, ws.page_setup.fitToHeight = "landscape", 1, 0
         ws.sheet_properties.pageSetUpPr = openpyxl.worksheet.properties.PageSetupProperties(fitToPage=True)
@@ -290,7 +302,7 @@ def cells(book_path: Path) -> tuple[dict, dict]:
                 where[back[row[0].value]] = (sheet, row[1].coordinate)
     rows = {}
     spec = [(k, zh) for k, zh, _, _ in ROWS]
-    r = 7
+    r = FIRST_ROW
     for k, zh in spec:
         if book[CALC][f"A{r}"].value != zh:
             raise ValueError(f"row {r} of {CALC} is not {zh}")

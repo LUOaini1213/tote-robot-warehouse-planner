@@ -5,8 +5,8 @@
 <p class="lead">Client: a UK wholesale and online retailer (example on real, public order data) &nbsp; Wenjie Luo &nbsp; 2026-12-24</p>
 <div class="box">
 <p class="big">At today's volume we do not recommend buying the system.</p>
-<p>It would do the job: {{r_robots}} robots and {{r_stations}} picking stations finish all orders received by 16:00 before 18:00 on {{r_pass1}} of the days in year one. But it does not pay: the investment is about £{{r_invest_k}}k, the yearly saving only £{{saving_k}}k, so the payback is {{payback}} years. We assume the equipment lasts {{life}} years.</p>
-<p>Do something much cheaper first: move the best sellers to the aisles next to the start point. The same people then pick {{place_gain}} more lines per hour, worth about £{{place_saving_k}}k a year before the hours spent on moving stock. Section 6 says what would have to change before robots make sense.</p>
+<p>It would do the job: {{r_robots}} robots and {{r_stations}} picking stations finish all orders received by 16:00 before 18:00 on {{r_pass1}} of the days in year one (simulated). But it does not pay: the investment is about £{{r_invest_k}}k, the yearly saving only £{{saving_k}}k, so the payback is {{payback}} years. We assume the equipment lasts {{life}} years.</p>
+<p>Do something much cheaper first: move the best sellers to the aisles next to the start point. Compared with random placing, the same people then pick {{place_gain}} more lines per hour, worth about £{{place_saving_k}}k a year before the hours spent on moving stock. Section 6 says what would have to change before robots make sense.</p>
 </div>
 <h2>1. What your orders look like</h2>
 <div class="cols"><div>
@@ -34,7 +34,7 @@
 <tr><td>Recommended</td><td>{{r_robots}}</td><td>{{r_stations}}</td><td>{{r_positions}}</td><td>{{r_invest_k}}</td><td>{{r_pass1}}</td><td>{{r_pass2}}</td><td>over {{r_first_fail}} lines a day</td></tr>
 <tr><td>Room to grow</td><td>{{g_robots}}</td><td>{{g_stations}}</td><td>{{g_positions}}</td><td>{{g_invest_k}}</td><td>{{g_pass1}}</td><td>{{g_pass2}}</td><td>over {{g_volume}} × volume</td></tr></table>
 <p>The limits come from year one. A smaller day can be late too when large orders arrive just before the cut-off: on one day in year two, {{few_last}} of the {{few_lines}} lines came between 15:00 and 16:00 and the recommended plan finished at {{few_done}}.</p>
-<div class="foot"><span>Worked example on public data and public parameters. Equipment prices are assumptions, not quotes.</span><span>1 / 2</span></div>
+<div class="foot"><span>Worked example. Order data: Online Retail II (UCI, CC BY 4.0). Equipment prices are assumptions, not quotes.</span><span>1 / 2</span></div>
 </div>
 
 <div class="page">
@@ -44,7 +44,7 @@
 <tr><td>Tote positions ({{r_racks}} rack bays, {{r_levels}} levels)</td><td>{{r_positions}}</td></tr><tr><td>Robots</td><td>{{r_robots}}</td></tr>
 <tr><td>Picking stations, plus refill station</td><td>{{r_stations}} + 1</td></tr><tr><td>Chargers</td><td>{{r_chargers}}</td></tr>
 <tr><td>Floor (without bulk and packing areas)</td><td>{{r_hall_w}} × {{r_hall_d}} m</td></tr></table>
-<p><b>Does it cope?</b> We replayed every day of year one with your real orders. On {{r_fail1}} of {{days1}} days the work was late; the worst day finished at {{r_worst1}}. Half of the orders are picked within {{order_median}} minutes of arriving.</p>
+<p><b>Does it cope?</b> We replayed every day of year one with your real orders. On {{r_fail1}} of {{days1}} days the work was late; the worst day finished at {{r_worst1}}. Half of the orders are picked within about {{order_median}} minutes of arriving.</p>
 <p><b>And the year after?</b> With the plan fixed, we replayed year two and changed nothing afterwards: {{r_pass2}} of the days were on time. {{second_verdict_en}}</p>
 </div></div>
 <h2>5. Compared with a manual warehouse</h2>
@@ -61,7 +61,7 @@
 <li><b>Slow manual picking.</b> With everything else unchanged, the system pays back within {{life}} years if one person picks fewer than {{need_manual_rate_life}} lines per working hour, and within 5 years below {{need_manual_rate_5}}. Our model says you reach {{m_rate}}. Please measure it on site.</li>
 <li><b>Dearer labour.</b> Payback within {{life}} years needs an hourly wage of about £{{need_wage_life}} instead of £{{wage}}.</li>
 <li><b>A second shift.</b> If orders may be picked in the evening and leave the next morning, {{two_robots}} robots are enough and the payback drops to {{two_payback_n}} years. Not enough on its own.</li>
-<li>More volume alone does not help: the robots grow with it and the payback stays about the same.</li>
+<li>More volume alone is not enough: three times the orders need {{v3_robots}} robots, and the payback is still about {{v3_payback}} years.</li>
 </ul>
 <h2>7. Not verified yet, and what we need from you</h2>
 <ul>
