@@ -1,0 +1,23 @@
+id,what,value_used,quote_or_place,url,accessed
+S01,订单数据,全部订单行,"Online Retail II, CC BY 4.0",https://archive.ics.uci.edu/dataset/502/online+retail+ii,2026-10-21
+S02,料箱机器人规格表（5 种型号）,"背箱 5–7 个；速度 1.5–1.8 m/s；升降 0.5 m/s；取箱高度 0.27–4.0 m；巷道 1.0–1.27 m；充一次用 6–8 小时；充电不超过 2 小时",规格表 Rated speed / Bin quantity / Picking height / Aisle width / Charging time,https://www.oskon.com.tr/en/mobile-robot/ctu,2026-12-24
+S03,料箱机器人规格表（另一家经销商）,"速度 1.5 m/s；升降 0.5 m/s；巷道 1.1 m；续航 6–8 小时；充电不超过 1.5–2 小时",第 1 页规格表,https://prostech.vn/wp-content/uploads/2022/04/Carton-robots-TDS.pdf,2026-12-24
+S04,公开招标文件（2026 年，2 台料箱机器人）,"速度不低于 1.5 m/s；续航不低于 8 小时；充电不超过 1.5 小时；充电器 48 V 60 A；这一包（2 台机器人、软件、货架、教学资源）最高限价 85 万元",第一章采购需求；第五章技术参数第 1 项,https://zfcg.henan.gov.cn/cmsweb35rc67w/henan/rootfiles/2026/09/02/e5d8ad412c6247f7a16e457f344334fc.pdf,2026-12-24
+S05,论文：一次背多个料箱的机器人系统,"从货架取一个料箱平均 5 秒；工人处理一个料箱 5–8 秒",仿真参数一节,https://arxiv.org/html/2407.06394v1,2026-12-24
+S06,论文：仓储机器人调度规则（2018）,"最高速度 1.5 m/s；加速和减速 0.5 m/s²；拣一件 8 秒；在拣货台处理一件共 15 秒",第 21–22 页参数表,https://arxiv.org/pdf/1801.06703,2026-12-24
+S07,论文：人工拣货分批（2009）,"推车走路 48 米/分钟；找到并取一件 10 秒；每趟准备 3 分钟",第 17 页,https://journals.ub.ovgu.de/index.php/FEMM-WPS/article/view/204/202,2026-12-24
+S08,人工拣货效率的行业参考（英国）,每人每小时 80–120 行,"A reasonable baseline for a manually operated ecommerce warehouse is 80 to 120 lines",https://pallitegroup.com/en/news/ecommerce-pick-rate-benchmarks/,2026-12-24
+S09,货到人拣货台效率（真实项目，5168 个料箱、3 个拣货台）,每台每小时 200–350 次,"designed to support between 200–350 picks per hour per workstation",https://www.dematic.com/en-au/insights/case-studies/goods-to-person-fulfillment-system-increases-productivity---accu/,2026-12-24
+S10,英国法定最低时薪（21 岁以上，2026 年 4 月起）；雇主国民保险 15%，起征点每年 5000 英镑,12.71 英镑/小时,National Living Wage；secondary threshold,https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027,2026-12-24
+S11,英国雇主养老金最低缴费,按每年 6240 英镑以上的部分交 3%,"3%; £6,240 to £50,270 a year before tax",https://www.gov.uk/workplace-pensions/what-you-your-employer-and-the-government-pay,2026-12-24
+S12,英国法定带薪假,每年 28 天（5.6 周）,at least 28 days' paid annual leave,https://www.gov.uk/holiday-entitlement-rights,2026-12-24
+S13,英国非居民电价（2026 年三季度，含气候税）,24.18 便士/千瓦时,"the average electricity price including CCL was 24.18 pence per kWh",https://assets.publishing.service.gov.uk/media/6b2299f2151adcdc01d0c938/Quarterly_Energy_Prices_December_2026.pdf,2026-12-24
+S14,英格兰和威尔士工业用房的官方评估租金（2023 年名册）,42 英镑/平方米/年,"the Industry sector did not change from £42",https://www.gov.uk/government/statistics/non-domestic-rating-business-floorspace-march-2026/non-domestic-rating-business-floorspace-statistical-commentary,2026-12-24
+S15,同上，2026 年重估涨幅,21.1%,"total percentage increase ... in the Industry Sector across England and Wales was 21.1%",https://www.gov.uk/government/statistics/non-domestic-rating-change-in-rateable-value-of-rating-lists-england-and-wales-2026-revaluation-draft-list/non-domestic-rating-reval-2026-draft-list-statistical-commentary,2026-12-24
+S16,英镑兑人民币（英国政府领事汇率，2026 年 12 月）,1 英镑 = 9.10 元,China 9.10,https://www.gov.uk/csv-preview/6b0d9b54c29db7468056c298/consular-exchange-rates-December-2026.csv,2026-12-24
+M01,英国零售里网上销售的占比（2026 年 11 月，季节调整后）,29.8%,"rose from 29.2% in October 2026 to 29.8% in November 2026",https://www.ons.gov.uk/businessindustryandtrade/retailindustry/bulletins/retailsales/november2026,2026-12-24
+M02,英国网上零售额同比（2026 年 11 月）,+11.6%,"were 11.6% higher compared with November 2025",https://www.ons.gov.uk/businessindustryandtrade/retailindustry/bulletins/retailsales/november2026,2026-12-24
+M03,全球运输和物流类服务机器人销量（2024 和 2025 年）,9.7 万台到 11.7 万台,Executive Summary 第 4 页图：97 / 117 ('000 of units),https://ifr.org/img/worldrobotics/Executive_Summary_WR_2026_-_Service_Robots.pdf,2026-12-24
+M04,机器人租用（按月或按次付费）,2025 年高两位数增长,"RaaS continued to gain importance with a high double-digit growth rate",https://ifr.org/img/worldrobotics/Executive_Summary_WR_2026_-_Service_Robots.pdf,2026-12-24
+M05,英国运输和仓储类经营场所数量,2021 年比 2011 年多 88%,"88% higher than in 2011",https://cy.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/articles/theriseoftheukwarehouseandthegoldenlogisticstriangle/2022-04-11,2026-12-24
+M06,英国法定最低时薪的历史,"2019 年 4 月 8.21 英镑，2026 年 4 月 12.71 英镑，2027 年 4 月 13.21 英镑",National Living Wage 表,https://www.gov.uk/national-minimum-wage-rates/previous-rates,2026-12-24

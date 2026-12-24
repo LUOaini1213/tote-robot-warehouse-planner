@@ -1,0 +1,18 @@
+{
+ "source": "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip",
+ "sha256_zip": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+ "licence": "CC BY 4.0",
+ "accessed": "2026-10-21",
+ "rows_in": 1067371,
+ "removed": {
+  "sheet_overlap": 22523,
+  "cancelled": 19165,
+  "not_goods": 4720,
+  "quantity_not_positive": 3391,
+  "price_not_positive": 2578
+ },
+ "rows_kept": 1014994,
+ "orders": 39516,
+ "order_lines": 991959,
+ "products": 4722
+}
