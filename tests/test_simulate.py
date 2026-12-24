@@ -40,7 +40,7 @@ def test_lift_time_is_there_and_back():
 
 
 def test_same_product_for_two_boxes_needs_one_tote():
-    d, r, _, _ = run([(0, 1, [(5, 1)]), (0, 2, [(5, 1), (90, 1)])])
+    _, r, _, _ = run([(0, 1, [(5, 1)]), (0, 2, [(5, 1), (90, 1)])])
     assert r["lines_done"] == 3 and r["visits"] == 2
 
 
@@ -81,7 +81,7 @@ def test_two_refill_stations_share_the_work():
 
 
 def test_one_robot_per_aisle_two_per_station():
-    d, _, lay, _ = busy_day(robots=6, kind=Filmed)
+    d, _, _, _ = busy_day(robots=6, kind=Filmed)
     inside, docked = [], []
     for i, path in enumerate(d.trace):
         for a, b in zip(path, path[1:]):

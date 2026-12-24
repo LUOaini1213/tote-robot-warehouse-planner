@@ -9,7 +9,7 @@ from . import cost, demand, runs, selfcheck
 from . import layout as L
 from .common import RESULTS, load_params, read_json, write_json
 from .jobs import run_jobs
-from .planner import ROBOT_UTIL, evaluate, up, verdict
+from .planner import ROBOT_UTIL, evaluate, manual_shape, up, verdict
 
 BUSY = 60                       # days simulated while searching; the final plans run on every day
 PASS, PASS_BASIC, GROWTH = 0.95, 0.80, 1.5
@@ -121,7 +121,7 @@ def step_manual() -> None:
             r["pickers"] = n
         ok = next(r for r in res if r["pass_rate"] >= PASS)
         out[policy] = {"by_pickers": res, "chosen": ok}
-    lay = runs.manual_shape(pos, load_params())
+    lay = manual_shape(pos, load_params())
     out["layout"] = {k: lay[k] for k in ("aisles", "bays", "positions", "rack_width", "rack_length", "hall_w", "hall_d", "area")}
     out["manual_rate"] = out["popular"]["chosen"]["lines_per_hour"]
     out["saving_by_placing"] = 1 - out["random"]["chosen"]["lines_per_hour"] / out["popular"]["chosen"]["lines_per_hour"]
@@ -320,8 +320,7 @@ def step_cost() -> None:
 
 # ---- 9. sensitivity --------------------------------------------------------------------------------
 def step_sensitivity() -> None:
-    x, p = inputs(), load_params()
-    m = load("manual")
+    x, m = inputs(), load("manual")
     skip = {"hours_shift", "shifts", "fx", "levels", "shelf_levels", "slots", "t_cv", "walk", "t_line_manual", "t_setup", "cart_boxes", "batch_wait_min",
             "pension_rate", "week_hours"}
     ranges = cost.free_ranges(skip)

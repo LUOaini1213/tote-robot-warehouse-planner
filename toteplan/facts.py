@@ -15,7 +15,8 @@ from .excel import label
 from .planner import evaluate
 
 # clearer names where the label in the parameter table is too short to stand alone
-NAMES = {"manual_rate": "人工一小时拣几行", "price_robot": "机器人单价", "lines_day": "单量（一半到两倍）", "price_software": "软件和对接的费用", "rent": "租金", "price_position": "一个料箱位的价钱", "t_refill_walk": "人工补货多走的路", "t_line": "拣货台拣一行的时间",
+NAMES = {"manual_rate": "人工一小时拣几行", "price_robot": "机器人单价", "lines_day": "单量（一半到两倍）", "price_software": "软件和对接的费用",
+         "rent": "租金", "price_position": "一个料箱位的价钱", "t_refill_walk": "人工补货多走的路", "t_line": "拣货台拣一行的时间",
          "maint": "每年的维护费", "wage": "时薪", "t_unit": "多拿一件的时间", "t_hand": "拣货台交接料箱的时间", "price_station": "一个拣货台的价钱"}
 
 
@@ -370,7 +371,7 @@ def checks() -> list[list[str]]:
     return [
         ["仿真程序", f"和排队论公式比 {f['queue_cases']} 种情况", f"最多差 {f['queue_gap']}（事先定的标准是 5%）"],
         ["粗算公式", f"和仿真比 {f['formula_cases']} 种没有用来校准的配置", f"最多差 {f['formula_gap']}（标准是 15%）"],
-        ["推荐方案", "定好以后，拿第二年的真实订单只跑一次", second],
+        ["推荐方案", "定好以后才打开第二年的真实订单，看完没有再改", second],
         ["测算表和这个网页", f"各拿 {f['excel_cases']} 组输入和 Python 比，另有 {f['excel_real']} 组用 Excel 软件打开算", "结果一样"],
         ["图纸", "数一遍图上的货架、机器人、拣货台、充电桩", "和方案一样"],
         ["检查本身", f"故意改坏 {f['mut_all']} 处代码", f"{f['mut_caught']} 处被测试发现"]]

@@ -163,13 +163,11 @@ def out_film() -> None:
 
 def swing_rows() -> list[dict]:
     from .facts import name_of, value_text
-    s, x = steps.load("sensitivity"), steps.inputs()
     out = []
-    for r in [q for q in s["swings"] if not q.get("part_of")][:10]:
+    for r in [q for q in steps.load("sensitivity")["swings"] if not q.get("part_of")][:10]:
         name = name_of(r["key"])
         out.append({"name": name, "low_text": value_text(r["key"], r["low"]), "high_text": value_text(r["key"], r["high"]),
                     **{k: r[k] for k in ("extra_cost", "base_extra_cost", "robots")}})
-    assert x
     return out
 
 

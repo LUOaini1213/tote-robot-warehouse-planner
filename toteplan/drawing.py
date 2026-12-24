@@ -183,8 +183,7 @@ def _sheet(doc, lay: dict, robots: int, info: dict) -> None:
     ps = doc.layouts.get("Layout1")
     ps.page_setup(size=(594, 420), margins=(0, 0, 0, 0), units="mm")
     _rect(ps, 10, 10, 584, 410, "SHEET", lineweight=70)
-    w, h = lay["hall_w"] * MM, lay["hall_d"] * MM
-    cx, cy = w / 2 + 900, (lay["rack_length"] - L.FRONT_LANE - L.STATION_DEPTH) * MM / 2 + 200
+    cx, cy = lay["hall_w"] * MM / 2 + 900, (lay["rack_length"] - L.FRONT_LANE - L.STATION_DEPTH) * MM / 2 + 200
     pw, ph = 400, 340
     ps.add_viewport(center=(215, 235), size=(pw, ph), view_center_point=(cx, cy), view_height=ph * info["scale"], status=2)
     ex = (lay["hall_w"] + 12) * MM + BAY_W * MM / 2 + 200

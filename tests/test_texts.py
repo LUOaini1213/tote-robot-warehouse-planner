@@ -1,5 +1,8 @@
 """Every number in the README and the documents comes from results/, and the printed files show the same."""
 import re
+import unicodedata
+from collections import Counter
+from html import unescape
 
 import pytest
 
@@ -74,12 +77,12 @@ def test_printed_documents(name, pages):
             "sales_sheet_zh": ("day_mean", "m_rate", "payback", "one_less", "rent_limit"), "market_note_zh": ("need_wage_life", "rent_limit", "payback")}[name]
     for k in keys:
         assert f[k].replace(" ", "") in text, k
-    # the PDF is a print of the current HTML: compare all numbers in reading order
+    # the PDF is a print of the current HTML: the same letters, digits and characters, whatever their order on the page
     html = (ROOT / "docs" / "src" / f"{name}.html").read_text(encoding="utf-8")
     words = re.sub(r"<style>.*?</style>|<title>.*?</title>|<[^>]+>", " ", html, flags=re.S)
     listed = "".join(str(i + 1) for q in re.findall(r"<ol.*?</ol>", html, re.S) for i in range(q.count("<li>")))      # the printer adds these
-    digits = lambda s: sorted(re.findall(r"\d", s))  # noqa: E731
-    assert digits(words + listed) == digits(text), "print the documents again: node scripts/render.cjs docs"
+    signs = lambda s: Counter(c for c in unicodedata.normalize("NFKC", unescape(s)) if c.isalnum())  # noqa: E731
+    assert signs(words + listed) == signs(text), "print the documents again: node scripts/render.cjs docs"
 
 
 def test_counts_of_tests_and_breakages_are_true(request):

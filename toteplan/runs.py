@@ -6,7 +6,7 @@ import numpy as np
 from . import layout as L
 from . import manual, storage
 from .demand import CLOSE_H, OPEN_H, Work, month_starts, storage_need
-from .planner import manual_shape, up
+from .planner import up
 from .simulate import Day, boxes_of_day, refills_of_day, summarise
 
 
@@ -178,7 +178,7 @@ def robot_numbers(rows: list[dict]) -> dict:
     }
 
 
-def saturation(site: Site, lay: dict, robots: int, days, seconds_cap: float = 1e9) -> dict:
+def saturation(site: Site, lay: dict, robots: int, days) -> dict:
     """Totes per robot and hour when there is always work: all boxes of the given days wait at opening time."""
     w = site.w
     parts = [boxes_of_day(w, d) for d in days]

@@ -63,7 +63,7 @@
 
 每个方案都是「达标的配置里，8 年总花费最少的」。人工仓要 3 个人，按时做完的日子第一年是 100%，第二年 95.7%。
 
-**第二年检验。** 方案定好以后，才打开第二年的订单，只跑一次。第二年平均每天多了 7% 的订单行，忙日要赶的速度快了 28%。推荐方案按时做完的日子是 92.1%，没有达到事先定的 95%。它只按第一年的单量配，没有余量：没赶上的 24 天里，有 20 天在单量大涨的 2011 年 9 月以后。预留增长方案在第二年是 100%，够用。
+**第二年检验。** 方案定好以后，才打开第二年的订单；看了结果，没有再改方案。第二年平均每天多了 7% 的订单行，忙日要赶的速度快了 28%。推荐方案按时做完的日子是 92.1%，没有达到事先定的 95%。它只按第一年的单量配，没有余量：没赶上的 24 天里，有 20 天在单量大涨的 2011 年 9 月以后。预留增长方案在第二年是 100%，够用。
 
 ![平面布置图](drawings/layout.png)
 
@@ -146,7 +146,7 @@ node scripts/render.cjs                                   # 可选：重新打�
 
 This project takes two years of real orders from a UK wholesale and online retailer (UCI Online Retail II) and works out what a tote-robot warehouse would need: tote positions, robots, stations, chargers, floor plan, cost and payback, compared with people picking from shelves.
 
-- **It works.** 7 robots and 2 picking stations finish the orders received by 16:00 before 18:00 on 95.3% of the days in year one, replayed with the real arrival times in a discrete-event simulation. On the untouched second year, run once, it is 92.1%. That misses the 95% target set beforehand: the plan has no spare capacity, and 20 of the 24 late days came after August 2011, when volume had grown. The larger plan copes (100%).
+- **It works.** 7 robots and 2 picking stations finish the orders received by 16:00 before 18:00 on 95.3% of the days in year one, replayed with the real arrival times in a discrete-event simulation. On the second year, opened only after the plan was fixed, it is 92.1%. That misses the 95% target set beforehand: the plan has no spare capacity, and 20 of the 24 late days came after August 2011, when volume had grown. The larger plan copes (100%).
 - **It does not pay here.** About £535k of investment (equipment prices are assumptions) against a net saving of £24k a year: 22 years. More volume alone does not change that, because the robots grow with it.
 - **When it would.** Manual picking below about 78 lines per working hour (payback within 8 years), better with a second shift.
 - **Checks.** Queueing formulas (largest gap 4.4%), 301 input sets compared between Python, the Excel formulas and the web page, the drawing counted against the plan, 32 of 32 deliberately broken lines caught by 88 tests.

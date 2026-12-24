@@ -15,8 +15,6 @@ LOOK = 60           # as in the simulation: a robot chooses its trip from this m
 AISLE_PER_ROBOT = 1.3
 RATE_GUESS = 50     # totes per robot and hour, only used to pick the number of aisles
 
-DEMAND_KEYS = ("lines_day", "peak_1", "peak_2", "season_ratio", "units_line", "skus", "spare_per_sku", "days_year")
-MODEL_KEYS = ("eta", "hits", "robot_util", "manual_rate")
 ROBOT_UTIL = 0.85   # plan robots 85% full: orders come unevenly, so a fully booked fleet is late. Checked in steps.step_scale
 
 

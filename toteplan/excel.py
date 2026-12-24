@@ -283,7 +283,7 @@ def cells(book_path: Path) -> tuple[dict, dict]:
         for row in book[sheet].iter_rows(min_row=5, max_col=2):
             if row[0].value in back and row[1].fill.fgColor.rgb == "00FFF6D6":
                 where[back[row[0].value]] = (sheet, row[1].coordinate)
-    rows, section = {}, 0
+    rows = {}
     spec = [(k, zh) for k, zh, _, _ in ROWS]
     r = 7
     for k, zh in spec:

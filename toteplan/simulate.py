@@ -253,7 +253,7 @@ class Day:
         return None
 
     def robot(self, i: int, x: float):
-        env, p, acct = self.env, self.p, self.acct[i]
+        env, p = self.env, self.p
         t_fork, carry = p["t_fork"], int(p["carry"])
         full = p["run_h"] * 3600
         rate = full / (p["charge_h"] * 3600)                    # working seconds gained per second of charging
@@ -295,7 +295,7 @@ class Day:
             s, picks = job if job else (None, [])
             stops: dict[int, list] = {}                         # aisle -> [(depth, seconds, slot, product to put back or -1)]
             aisle, y, lift = self.slot_aisle, self.slot_y, self.slot_lift
-            for r, slot in picks:
+            for _, slot in picks:
                 t = t_fork + lift[slot]
                 if back:                                        # put one back into the place just emptied
                     stops.setdefault(aisle[slot], []).append((y[slot], 2 * t, slot, back.pop()))
@@ -318,8 +318,8 @@ class Day:
                     yield from self.wait(i, "wait_aisle", turn)
                     if note:
                         note((env.now, x, 0.0, len(picks)))
-                    t0, at, todo = env.now, -LANE_GAP, sorted(stops.pop(a))
-                    for yy, h, slot, sku in todo:
+                    at = -LANE_GAP
+                    for yy, h, slot, sku in sorted(stops.pop(a)):
                         if yy != at:
                             yield from self.spend(i, "move", self.move(yy - at))
                             at = yy

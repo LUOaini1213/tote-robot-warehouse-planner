@@ -63,7 +63,7 @@
 
 每个方案都是「达标的配置里，{{life}} 年总花费最少的」。人工仓要 {{m_people}} 个人，按时做完的日子第一年是 {{m_pass1}}，第二年 {{m_pass2}}。
 
-**第二年检验。** 方案定好以后，才打开第二年的订单，只跑一次。第二年平均每天多了 {{day_up}} 的订单行，忙日要赶的速度快了 {{pace_up}}。推荐方案按时做完的日子是 {{r_pass2}}，{{second_verdict}}
+**第二年检验。** 方案定好以后，才打开第二年的订单；看了结果，没有再改方案。第二年平均每天多了 {{day_up}} 的订单行，忙日要赶的速度快了 {{pace_up}}。推荐方案按时做完的日子是 {{r_pass2}}，{{second_verdict}}
 
 ![平面布置图](drawings/layout.png)
 
@@ -146,7 +146,7 @@ node scripts/render.cjs                                   # 可选：重新打�
 
 This project takes two years of real orders from a UK wholesale and online retailer (UCI Online Retail II) and works out what a tote-robot warehouse would need: tote positions, robots, stations, chargers, floor plan, cost and payback, compared with people picking from shelves.
 
-- **It works.** {{r_robots}} robots and {{r_stations}} picking stations finish the orders received by 16:00 before 18:00 on {{r_pass1}} of the days in year one, replayed with the real arrival times in a discrete-event simulation. On the untouched second year, run once, it is {{r_pass2}}. {{second_verdict_en}}
+- **It works.** {{r_robots}} robots and {{r_stations}} picking stations finish the orders received by 16:00 before 18:00 on {{r_pass1}} of the days in year one, replayed with the real arrival times in a discrete-event simulation. On the second year, opened only after the plan was fixed, it is {{r_pass2}}. {{second_verdict_en}}
 - **It does not pay here.** About £{{r_invest_k}}k of investment (equipment prices are assumptions) against a net saving of £{{saving_k}}k a year: {{payback}} years. More volume alone does not change that, because the robots grow with it.
 - **When it would.** Manual picking below about {{need_manual_rate_life}} lines per working hour (payback within {{life}} years), better with a second shift.
 - **Checks.** Queueing formulas (largest gap {{queue_gap}}), {{excel_cases}} input sets compared between Python, the Excel formulas and the web page, the drawing counted against the plan, {{mut_caught}} of {{mut_all}} deliberately broken lines caught by {{tests}} tests.
