@@ -4,7 +4,7 @@
 结果是能做、但不划算：在电脑仿真里，7 台机器人、2 个拣货台让第一年 95.3% 的日子按时做完（第二年只有 92.1%，没到 95% 的目标），可是要 22 年才回本，所以不建议买；人工本来就拣得慢（一小时不到 57 行）的仓，才可能 5 年内回本。
 最大的局限：设备价钱和商品大小查不到公开数据，是假设的，只给了范围；拿到真实报价后要重算。
 
-双击 [`index.html`](index.html) 就能打开网页，不用联网：可以看机器人怎么干完最忙的一小时，也可以换成自己的数算一算。
+打开[在线网页](https://luoaini1213.github.io/tote-robot-warehouse-planner/)，或者下载后双击 [`index.html`](index.html)，不用联网：可以看机器人怎么干完最忙的一小时，也可以换成自己的数算一算。
 
 ![网页截图](docs/img/page_desktop.png)
 
@@ -146,7 +146,7 @@ node scripts/render.cjs                                   # 可选：重新打�
 
 ## 数据和许可
 
-订单：Chen, D. (2012). *Online Retail II*. UCI Machine Learning Repository. <https://doi.org/10.24432/C5CG6D>，CC BY 4.0；`data/orders/` 是清洗整理后的版本，同样按 CC BY 4.0 使用。代码是 MIT 许可。这是个人练习项目，用 AI 助手协助写代码和文字，结果都由程序算出并经过上面的检查；不是给任何公司做的，也不代表设备厂家的报价。
+订单：Chen, D. (2012). *Online Retail II*. UCI Machine Learning Repository. <https://doi.org/10.24432/C5CG6D>，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；`data/orders/` 是清洗整理后的版本，同样按 CC BY 4.0 使用。代码是 MIT 许可。这是个人练习项目，用 AI 助手协助写代码和文字，结果都由程序算出并经过上面的检查；不是给任何公司做的，也不代表设备厂家的报价。
 
 ## English summary
 
@@ -158,4 +158,4 @@ This project takes two years of real orders from a UK wholesale and online retai
 - **Checks.** Queueing formulas (largest gap 4.4%), 301 input sets compared between Python, the Excel formulas and the web page, the drawing counted against the plan, 49 of 49 deliberately broken lines caught by 101 tests.
 - **Limits.** No product sizes in the data, invoice times stand in for order times, equipment prices are assumed with ranges.
 
-Open [`index.html`](index.html) for the replay and the calculator; the client proposal is in [English](docs/proposal_en.pdf) and [Chinese](docs/proposal_zh.pdf).
+Open the [web page](https://luoaini1213.github.io/tote-robot-warehouse-planner/) for the replay and the calculator; the client proposal is in [English](docs/proposal_en.pdf) and [Chinese](docs/proposal_zh.pdf).
